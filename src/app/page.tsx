@@ -3,18 +3,11 @@ import { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getSiteSettings } from "@/lib/settings";
 import HeroSection from "@/components/home/HeroSection";
-import TrustSection from "@/components/home/TrustSection";
-import ServicesSection from "@/components/home/ServicesSection";
-import TechEcosystemSection from "@/components/home/TechEcosystemSection";
-import WhyUsSection from "@/components/home/WhyUsSection";
+import CorePillarsHome from "@/components/home/CorePillarsHome";
+import CampaignPromoBanner from "@/components/home/CampaignPromoBanner";
 import { ComparisonMatrixSection } from "@/components/home/ComparisonMatrixSection";
-import IndustryVerticalsSection from "@/components/home/IndustryVerticalsSection";
-import ProcessSection from "@/components/home/ProcessSection";
 import SelectedWorkSection from "@/components/home/SelectedWorkSection";
-import SeoKnowledgeTabs from "@/components/home/SeoKnowledgeTabs";
-import GlobalPresenceSection from "@/components/home/GlobalPresenceSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
-import AiCapabilitySection from "@/components/home/AiCapabilitySection";
 import FaqAccordion, { FaqItem } from "@/components/common/FaqAccordion";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 
@@ -27,11 +20,12 @@ export async function generateMetadata(): Promise<Metadata> {
     process.env.NEXT_PUBLIC_APP_URL ||
     process.env.NEXT_PUBLIC_SITE_URL ||
     "https://ae.birdhillstech.com";
+
   return {
-    title: settings.site_title || "Bird Hills Tech Dubai | Enterprise Web Engineering, Branding & Digital Growth in UAE",
+    title: settings.site_title || "Bird Hills Tech Dubai | UAE Cloud Hosting, .ae Domains & Custom Software",
     description:
       settings.site_description ||
-      "Enterprise web development, custom software, digital marketing, local cloud hosting, and AI business automation in Dubai and the UAE.",
+      "Enterprise web development, official .ae domains, sub-15ms GCC cloud hosting, bespoke software engineering, and Google Maps 3-Pack marketing in Dubai.",
     alternates: {
       canonical: canonicalUrl,
       languages: {
@@ -46,62 +40,59 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Bird Hills Tech Dubai",
       locale: "en_AE",
       type: "website",
+      images: [
+        {
+          url: "/images/generated/hero_datacenter_3d.jpg",
+          width: 1200,
+          height: 630,
+          alt: "Bird Hills Tech Dubai Enterprise Cloud & Software",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: settings.site_title,
       description: settings.site_description,
+      images: ["/images/generated/hero_datacenter_3d.jpg"],
     },
   };
 }
 
 const DEFAULT_HOMEPAGE_FAQS: FaqItem[] = [
   {
-    question: "Why should our company invest in custom Next.js web development over WordPress?",
+    question: "How does Bird Hills Tech guarantee industry-leading website speed in Dubai?",
     answer:
-      "Next.js delivers lightning-fast page loads, zero runtime bloat, and enterprise security that traditional templates cannot match. In competitive global markets, a slow website loses high-intent prospects quickly. Furthermore, our builds guarantee full intellectual property and source code ownership with zero dependency on third-party plugin licensing.",
+      "We engineer every page with strict performance budgets using modern server-side rendering (SSR), image optimization, and low-latency GCC edge NVMe caching. We compile type-safe TypeScript directly into lean bundles yielding sub-0.8s Largest Contentful Paint (LCP) and sub-15ms regional latency.",
     category: "Technology",
   },
   {
-    question: "How does Bird Hills Tech guarantee industry-leading website performance?",
+    question: "How does the .ae domain and cloud hosting setup work with WHMCS?",
     answer:
-      "We engineer every page with strict performance budgets using modern server-side rendering (SSR), image optimization, and low-latency global edge caching. We eliminate unoptimized third-party tracking scripts and compile type-safe TypeScript directly into lean, edge-cached bundles.",
-    category: "Technology",
-  },
-  {
-    question: "Can you help our business dominate Google Maps 3-Pack and regional search?",
-    answer:
-      "Yes. Our local and regional SEO practice manages the entire lifecycle: resolving category roadblocks, geo-grid ranking expansion across key commercial zones, local citation syndication, and structured review generation.",
-    category: "Marketing",
-  },
-  {
-    question: "How do your digital marketing services ensure commercial ROI rather than vanity metrics?",
-    answer:
-      "Unlike agencies that report superficial clicks and impressions, our growth practice tracks closed-loop revenue pipeline. We focus on high-intent commercial keywords and decision-makers on Google, LinkedIn, and Meta, tying every dollar directly to verified CRM opportunities and Customer Acquisition Cost (CAC) targets.",
-    category: "Marketing",
-  },
-  {
-    question: "Do we own 100% of the code, designs, and database upon project completion?",
-    answer:
-      "Absolutely. We operate with a strict zero-vendor-lock-in policy. Upon final milestone sign-off, full intellectual property, Figma design systems, database schemas, and Git code repositories are permanently transferred to your organization.",
-    category: "General",
-  },
-  {
-    question: "What is your typical project timeline from kickoff to production launch?",
-    answer:
-      "Standard corporate web platforms are delivered within 2 to 4 weeks through structured discovery, prototyping, and engineering sprints. Custom SaaS portals, multi-language enterprise web applications, and customer portals typically require 4 to 8 weeks with dedicated weekly sprint demonstrations.",
-    category: "General",
-  },
-  {
-    question: "Where are your servers located, and how is corporate data secured?",
-    answer:
-      "We provide low-latency cloud infrastructure deployed across Tier-3/4 global edge nodes, guaranteeing sub-second global latency, enterprise DDoS protection, and full compliance with international data protection and privacy standards.",
+      "Our infrastructure is integrated directly with WHMCS and our Namecheap / official accredited registry backend. When you register a .ae or .com domain or order a cloud hosting plan, provisioning is automated instantly with DNSSEC security, free Let's Encrypt SSL, and dedicated client portal management.",
     category: "Infrastructure",
   },
   {
-    question: "Can we schedule an introductory strategy consultation?",
+    question: "Do we get full intellectual property and source code ownership for custom software in UAE?",
     answer:
-      "Yes. You can book an executive video consultation or discovery session directly through our website scheduler or connect with our leadership team on WhatsApp.",
+      "Yes, 100%. Upon project milestone completion, you receive full intellectual property ownership, Figma design files, and complete GitHub repository access with zero proprietary software lock-in.",
+    category: "Commercial",
+  },
+  {
+    question: "Can you migrate our existing website to your Dubai cloud hosting with zero downtime?",
+    answer:
+      "Yes. Every hosting plan includes free white-glove website and database migration handled directly by our senior systems engineers. We replicate files and databases on a staging node and switch DNS with zero service interruption.",
+    category: "Infrastructure",
+  },
+  {
+    question: "What is included in the UAE 4-month Special Campaign Offer?",
+    answer:
+      "Our special growth campaign includes 1 year free domain registration (.ae / .com), free automated wildcard SSL certificates, and free zero-downtime website migration when you deploy any NVMe Cloud Hosting or Custom Software package in the UAE.",
+    category: "Campaign",
+  },
+  {
+    question: "How can we book an introductory consultation at your Dubai office or via video?",
+    answer:
+      "You can book a strategy video consultation directly through our website scheduler or connect with our leadership team on WhatsApp (+971 52 440 5785). Consultations can also be arranged at our office in Deira, Dubai.",
     category: "General",
   },
 ];
@@ -134,7 +125,7 @@ export default async function HomePage() {
     const dbFaqs = await prisma.fAQ.findMany({
       where: { active: true },
       orderBy: { sortOrder: "asc" },
-      take: 8,
+      take: 6,
     });
 
     if (dbFaqs && dbFaqs.length > 0) {
@@ -150,63 +141,39 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* SECTION 01 — HERO (AUTO-SLIDER) */}
+      {/* SECTION 01 — HIGH-IMPACT HERO WITH LIVE DOMAIN SEARCH (.AE & .COM) */}
       <HeroSection
         eyebrow={settingsMap["hero_eyebrow"]}
         headline={settingsMap["hero_headline"]}
         subcopy={settingsMap["hero_subcopy"]}
       />
 
-      {/* SECTION 02 — TRUST */}
-      <TrustSection
-        headline={settingsMap["trust_headline"]}
-        statement={settingsMap["trust_statement"]}
-      />
+      {/* SECTION 02 — THE 3 CORE PRACTICE AREAS IN UAE (HOSTING, SOFTWARE, MARKETING) */}
+      <CorePillarsHome region="ae" />
 
-      {/* SECTION 03 — SERVICES WITH DIRECT ACTIONS */}
-      <ServicesSection />
+      {/* SECTION 03 — LIMITED UAE 4-MONTH CAMPAIGN PROMOTION BANNER */}
+      <CampaignPromoBanner region="ae" />
 
-      {/* SECTION 04 — TECH STACK & ECOSYSTEM */}
-      <TechEcosystemSection />
-
-      {/* SECTION 05 — WHY BIRD HILLS TECH */}
-      <WhyUsSection />
-
-      {/* SECTION 06 — COMPARISON MATRIX: TRADITIONAL VS BIRD HILLS TECH (NEW) */}
-      <ComparisonMatrixSection />
-
-      {/* SECTION 07 — REGIONAL INDUSTRY VERTICALS */}
-      <IndustryVerticalsSection />
-
-      {/* SECTION 08 — PROCESS ROADMAP */}
-      <ProcessSection />
-
-      {/* SECTION 09 — SELECTED WORK */}
+      {/* SECTION 04 — SELECTED ENTERPRISE CASE STUDIES */}
       <SelectedWorkSection projects={projects} />
 
-      {/* SECTION 10 — SEO KNOWLEDGE & TECHNICAL PILLARS TAB HUB (NEW) */}
-      <SeoKnowledgeTabs />
+      {/* SECTION 05 — COMPARISON MATRIX: BIRD HILLS TECH VS TRADITIONAL */}
+      <ComparisonMatrixSection />
 
-      {/* SECTION 11 — STRATEGIC GLOBAL PRESENCE */}
-      <GlobalPresenceSection />
-
-      {/* SECTION 12 — CLIENT TESTIMONIALS (AUTO-SLIDER) */}
+      {/* SECTION 06 — CLIENT TESTIMONIALS */}
       <TestimonialsSection testimonials={testimonials} />
 
-      {/* SECTION 13 — AI CAPABILITY */}
-      <AiCapabilitySection />
-
-      {/* SECTION 14 — HOMEPAGE FAQ ACCORDION WITH SCHEMA MARKUP (NEW) */}
+      {/* SECTION 07 — STRUCTURED FAQ ACCORDION WITH SCHEMA MARKUP */}
       <FaqAccordion
         items={faqs}
         title="Frequently Asked Questions"
         eyebrow="DIRECT ANSWERS & TRANSPARENCY"
-        description="Clear, authoritative answers to help your leadership team evaluate technical architecture, timelines, commercial agreements, and global enterprise support."
+        description="Authoritative answers to help your leadership team evaluate technical architecture, domain hosting, WHMCS automation, and enterprise SLA support in Dubai and the UAE."
         theme="light"
         includeSchema={true}
       />
 
-      {/* SECTION 15 — FINAL CTA */}
+      {/* SECTION 08 — EXECUTIVE FINAL CONVERSION CTA */}
       <FinalCtaSection />
     </div>
   );
