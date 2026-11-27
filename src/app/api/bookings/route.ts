@@ -28,6 +28,9 @@ export async function POST(req: NextRequest) {
 
     const { name, company, email, phone, service, date, timeSlot, message } = result.data;
 
+    const siteDomain = process.env.NEXT_PUBLIC_SITE_URL || (process.env.NEXT_PUBLIC_REGION === "ae" ? "https://ae.birdhillstech.com" : "https://birdhillstech.com");
+    const regionTag = process.env.NEXT_PUBLIC_REGION === "ae" ? "UAE (ae.birdhillstech.com)" : "Global (birdhillstech.com)";
+
     // 1. Create Booking record
     const booking = await prisma.booking.create({
       data: {
@@ -38,9 +41,9 @@ export async function POST(req: NextRequest) {
         service,
         date,
         timeSlot,
-        message: message || null,
+        message: message ? `[${regionTag}] ${message}` : `[${regionTag}]`,
         status: "Pending",
-        notes: `Meeting requested for ${date} at ${timeSlot}.`,
+        notes: `Meeting requested on ${siteDomain} for ${date} at ${timeSlot}.`,
       },
     });
 
@@ -52,10 +55,10 @@ export async function POST(req: NextRequest) {
         email,
         phone,
         service,
-        source: "Booking",
+        source: `Booking [${process.env.NEXT_PUBLIC_REGION === "ae" ? "UAE" : "Global"}]`,
         status: "Qualified",
-        message: `Meeting requested for ${date} (${timeSlot}). Notes: ${message || "None"}`,
-        notes: `Direct consultation booking submitted on website. Booking ID: ${booking.id}`,
+        message: `Meeting requested for ${date} (${timeSlot}) on ${siteDomain}. Notes: ${message || "None"}`,
+        notes: `Direct consultation booking submitted on ${siteDomain}. Booking ID: ${booking.id}`,
       },
     });
 

@@ -8,7 +8,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     settings?.website?.replace(/\/$/, "") ||
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
-    "https://birdhillstech.com";
+    "https://ae.birdhillstech.com";
 
   if (!allowCrawling) {
     return {

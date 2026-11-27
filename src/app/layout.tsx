@@ -35,21 +35,27 @@ export async function generateMetadata(): Promise<Metadata> {
         "Bird Hills Tech",
       ];
 
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_URL || "https://ae.birdhillstech.com";
+
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://birdhillstech.com"),
+    metadataBase: new URL(siteUrl),
     title: {
       default: settings.site_title || "Bird Hills Tech Dubai | Enterprise Web Engineering, Branding & Digital Growth in UAE",
       template: "%s | Bird Hills Tech Dubai",
     },
     description:
       settings.site_description ||
-      "Bird Hills Tech delivers Digital Marketing, AI Business Automation, Web Development, Domain & Hosting Services for smarter, scalable business growth.",
+      "Bird Hills Tech delivers Digital Marketing, AI Business Automation, Web Development, Domain & Hosting Services for smarter, scalable business growth across Dubai and the UAE.",
     keywords: keywordsArray,
-    authors: [{ name: settings.company_name || "Bird Hills Tech" }],
-    creator: settings.company_name || "Bird Hills Tech",
-    publisher: settings.company_name || "Bird Hills Tech",
+    authors: [{ name: settings.company_name || "Bird Hills Tech Dubai" }],
+    creator: settings.company_name || "Bird Hills Tech Dubai",
+    publisher: settings.company_name || "Bird Hills Tech Dubai",
     alternates: {
-      canonical: "https://birdhillstech.com",
+      canonical: siteUrl,
+      languages: {
+        "en-AE": "https://ae.birdhillstech.com",
+        "x-default": "https://birdhillstech.com",
+      },
     },
     robots: allowCrawling
       ? {
@@ -75,19 +81,19 @@ export async function generateMetadata(): Promise<Metadata> {
         },
     openGraph: {
       type: "website",
-      locale: "en_US",
-      url: "https://birdhillstech.com",
-      siteName: settings.company_name || "Bird Hills Tech",
-      title: settings.site_title || "Bird Hills Tech | Digital Marketing & Web Development Agency",
+      locale: "en_AE",
+      url: siteUrl,
+      siteName: settings.company_name || "Bird Hills Tech Dubai",
+      title: settings.site_title || "Bird Hills Tech Dubai | Enterprise Web Engineering, Branding & Digital Growth in UAE",
       description:
         settings.site_description ||
-        "Bird Hills Tech delivers Digital Marketing, AI Business Automation, Web Development, Domain & Hosting Services for smarter, scalable business growth.",
+        "Bird Hills Tech delivers Digital Marketing, AI Business Automation, Web Development, Domain & Hosting Services for smarter, scalable business growth across Dubai and the UAE.",
       images: [
         {
           url: "/images/logo-icon.png",
           width: 512,
           height: 512,
-          alt: settings.company_name || "Bird Hills Tech",
+          alt: settings.company_name || "Bird Hills Tech Dubai",
         },
       ],
     },
@@ -117,20 +123,23 @@ export default async function RootLayout({
 }) {
   const settings = await getSiteSettings();
 
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_URL || "https://ae.birdhillstech.com";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": ["Organization", "ProfessionalService"],
-    name: settings.company_name || "Bird Hills Tech",
-    url: settings.website || "https://birdhillstech.com",
-    logo: "https://birdhillstech.com/images/logo-full.png",
-    image: "https://birdhillstech.com/images/logo-full.png",
+    name: settings.company_name || "Bird Hills Tech Dubai",
+    url: settings.website || siteUrl,
+    logo: `${siteUrl}/images/logo-full.png`,
+    image: `${siteUrl}/images/logo-full.png`,
     telephone: settings.phone,
     email: settings.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: settings.address || "Global Digital Operations & Worldwide Client Services",
-      addressRegion: "Global",
-      addressCountry: "US",
+      streetAddress: settings.address || "Deira - Stone Building - 122 7th A Street - Al Baraha - Dubai, UAE",
+      addressLocality: "Dubai",
+      addressRegion: "Dubai",
+      addressCountry: "AE",
     },
     openingHoursSpecification: [
       {

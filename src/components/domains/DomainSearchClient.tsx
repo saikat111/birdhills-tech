@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Zap,
 } from "lucide-react";
+import { getDomainRegisterUrl, getDomainTransferUrl } from "@/lib/whmcs";
 
 interface TldResult {
   tld: string;
@@ -244,20 +245,29 @@ export function DomainSearchClient() {
                     </div>
 
                     {r.status === "available" ? (
-                      <a
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] hover:brightness-105 text-white text-xs font-bold transition-all shadow-md shadow-[#C59B27]/20"
-                      >
-                        <span>Register Now</span>
-                        <ArrowRight size={13} />
-                      </a>
+                      <div className="flex items-center gap-1.5">
+                        <a
+                          href={getDomainRegisterUrl(fullDomain)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] hover:brightness-105 text-white text-xs font-bold transition-all shadow-md shadow-[#C59B27]/20"
+                        >
+                          <span>Register (WHMCS)</span>
+                          <ArrowRight size={13} />
+                        </a>
+                        <a
+                          href={waUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-2 rounded-xl border border-slate-200 text-emerald-600 hover:bg-emerald-50 transition-colors"
+                          title="Register via WhatsApp"
+                        >
+                          <MessageCircle size={15} />
+                        </a>
+                      </div>
                     ) : (
                       <a
-                        href={`https://wa.me/971524405785?text=Hello%20Bird%20Hills%20Tech%2C%20I%20am%20interested%20in%20transferring%20or%20acquiring%20the%20taken%20domain%20${encodeURIComponent(
-                          fullDomain
-                        )}.`}
+                        href={getDomainTransferUrl(fullDomain)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold transition-colors"

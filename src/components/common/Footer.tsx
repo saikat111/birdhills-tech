@@ -3,8 +3,9 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone, MessageCircle, MapPin, Mail, ArrowUpRight } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Mail, ArrowUpRight, UserCheck, Zap } from "lucide-react";
 import Logo from "./Logo";
+import { getClientPortalUrl } from "@/lib/whmcs";
 
 interface FooterProps {
   settings?: Record<string, string>;
@@ -81,6 +82,24 @@ export function Footer({ settings = {} }: FooterProps) {
                 <Link href="/domains" className="hover:text-[#D4AF37] transition-colors">
                   Domain Search &amp; Registration
                 </Link>
+              </li>
+              <li>
+                <Link href="/campaign" className="text-[#D4AF37] font-bold hover:underline transition-colors flex items-center gap-1">
+                  <Zap size={11} />
+                  <span>Campaign Special Offer (UAE)</span>
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={getClientPortalUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#D4AF37] transition-colors flex items-center gap-1 font-semibold"
+                >
+                  <UserCheck size={11} className="text-[#D4AF37]" />
+                  <span>WHMCS Client Area</span>
+                  <ArrowUpRight size={11} />
+                </a>
               </li>
               <li>
                 <a

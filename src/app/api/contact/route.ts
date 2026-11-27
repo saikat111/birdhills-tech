@@ -27,6 +27,9 @@ export async function POST(req: NextRequest) {
 
     const { name, company, email, phone, service, budget, message } = result.data;
 
+    const siteDomain = process.env.NEXT_PUBLIC_SITE_URL || (process.env.NEXT_PUBLIC_REGION === "ae" ? "https://ae.birdhillstech.com" : "https://birdhillstech.com");
+    const regionTag = process.env.NEXT_PUBLIC_REGION === "ae" ? "UAE (ae.birdhillstech.com)" : "Global (birdhillstech.com)";
+
     // 1. Store in ContactMessage
     const contactRecord = await prisma.contactMessage.create({
       data: {
@@ -36,7 +39,7 @@ export async function POST(req: NextRequest) {
         phone: phone || null,
         service,
         budget: budget || null,
-        message,
+        message: `[${regionTag}] ${message}`,
         read: false,
       },
     });
@@ -51,9 +54,9 @@ export async function POST(req: NextRequest) {
         service,
         budget: budget || null,
         message,
-        source: "Contact Form",
+        source: `Contact Form [${process.env.NEXT_PUBLIC_REGION === "ae" ? "UAE" : "Global"}]`,
         status: "New",
-        notes: `Inquiry submitted via website contact form. Budget indication: ${budget || "Not specified"}.`,
+        notes: `Inquiry submitted via ${siteDomain}. Budget indication: ${budget || "Not specified"}. Region: ${regionTag}.`,
       },
     });
 

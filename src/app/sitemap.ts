@@ -39,7 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     settings?.website?.replace(/\/$/, "") ||
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
-    "https://birdhillstech.com";
+    "https://ae.birdhillstech.com";
 
   const now = new Date();
 
@@ -86,6 +86,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.85,
       images: ["/images/generated/visual_executive_growth.jpg"],
+    },
+    {
+      url: `${baseUrl}/campaign`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.95,
+      images: ["/images/generated/hero_web_dev.jpg"],
     },
     {
       url: `${baseUrl}/blog`,

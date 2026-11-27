@@ -27,42 +27,55 @@ export interface SiteSettings {
 }
 
 export const defaultSettings: SiteSettings = {
-  site_title: "Bird Hills Tech | Digital Marketing & Web Development Agency",
+  site_title: "Bird Hills Tech Dubai | Enterprise Web Engineering, Branding & Digital Growth in UAE",
   site_description:
-    "Bird Hills Tech delivers Digital Marketing, AI Business Automation, Web Development, Domain & Hosting Services for smarter, scalable business growth.",
+    "Bird Hills Tech delivers Digital Marketing, AI Business Automation, Web Development, Domain & Hosting Services for smarter, scalable business growth across Dubai and the UAE.",
   site_keywords:
-    "Web Development Company, Digital Marketing Agency, AI Business Automation, Domain and Hosting Services, Enterprise SEO, Bird Hills Tech",
-  google_indexing: "enabled", // enabled for search engine crawling
-  company_name: "Bird Hills Tech",
+    "Web Development Company in Dubai, Digital Marketing Agency Dubai, AI Business Automation, Domain and Hosting Services Dubai, .ae Domain Registrar, Bird Hills Tech",
+  google_indexing: "enabled",
+  company_name: "Bird Hills Tech Dubai",
   tagline: "Technology × Creative × Growth",
-  address: "Global Digital Operations & Worldwide Client Services",
+  address: "Deira - Stone Building - 122 7th A Street - Al Baraha - Dubai, UAE",
   phone: "+971 52 440 5785",
   whatsapp: "+971 52 440 5785",
   email: "contact@birdhillstech.com",
-  website: "https://birdhillstech.com",
-  working_hours: "Monday – Saturday: 9:00 AM – 6:00 PM (UTC / Global Hours)",
+  website: "https://ae.birdhillstech.com",
+  working_hours: "Monday – Saturday: 9:00 AM – 6:00 PM (GST / Dubai Time)",
   linkedin_url: "https://linkedin.com/company/birdhillstech",
   twitter_url: "https://twitter.com/birdhillstech",
   instagram_url: "https://instagram.com/birdhillstech",
-  github_url: "https://github.com/birdhillstech",
+  github_url: "https://github.com/saikat111/birdhills-tech",
   facebook_url: "https://facebook.com/birdhillstech",
   youtube_url: "https://youtube.com/@birdhillstech",
-  ai_bot_name: "Bird Hills AI",
-  ai_welcome_message: "Tell us what you're trying to build. I'll help you find the right direction.",
+  ai_bot_name: "Bird Hills Dubai AI",
+  ai_welcome_message: "Welcome to Bird Hills Tech UAE. Tell us what software, hosting, or marketing you need.",
   ai_qualification_notes:
-    "Prioritize commercial budget, timeline, and client's geographic scope and enterprise operations.",
+    "Prioritize commercial budget in AED, timeline, UAE/GCC operational scope, and corporate requirements.",
   lead_notification_email: "birdhillstech@gmail.com",
 };
 
 export async function getSiteSettings(): Promise<SiteSettings> {
+  const currentRegion = (process.env.NEXT_PUBLIC_REGION || "ae").toLowerCase();
   try {
     const records = await prisma.siteSetting.findMany();
     const map: Record<string, string> = { ...defaultSettings };
+    
+    // First pass: apply generic un-prefixed keys
     records.forEach((r) => {
-      if (r.value !== undefined && r.value !== null) {
+      if (r.value !== undefined && r.value !== null && !r.key.includes(":")) {
         map[r.key] = r.value;
       }
     });
+
+    // Second pass: apply region-scoped keys (e.g. "ae:site_title" or "global:site_title")
+    const prefix = `${currentRegion}:`;
+    records.forEach((r) => {
+      if (r.value !== undefined && r.value !== null && r.key.startsWith(prefix)) {
+        const cleanKey = r.key.slice(prefix.length);
+        map[cleanKey] = r.value;
+      }
+    });
+
     return map as SiteSettings;
   } catch (err) {
     console.error("Error fetching site settings from DB:", err);

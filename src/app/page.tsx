@@ -23,21 +23,28 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const canonicalUrl = "https://birdhillstech.com";
+  const canonicalUrl =
+    process.env.NEXT_PUBLIC_APP_URL ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://ae.birdhillstech.com";
   return {
-    title: settings.site_title || "Bird Hills Tech | Global Digital Marketing & Web Development Agency",
+    title: settings.site_title || "Bird Hills Tech Dubai | Enterprise Web Engineering, Branding & Digital Growth in UAE",
     description:
       settings.site_description ||
-      "Enterprise web development, custom software, digital marketing, global cloud hosting, and AI business automation for ambitious companies worldwide.",
+      "Enterprise web development, custom software, digital marketing, local cloud hosting, and AI business automation in Dubai and the UAE.",
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        "en-AE": "https://ae.birdhillstech.com",
+        "x-default": "https://birdhillstech.com",
+      },
     },
     openGraph: {
       title: settings.site_title,
       description: settings.site_description,
       url: canonicalUrl,
-      siteName: "Bird Hills Tech",
-      locale: "en_US",
+      siteName: "Bird Hills Tech Dubai",
+      locale: "en_AE",
       type: "website",
     },
     twitter: {

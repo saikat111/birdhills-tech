@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { getHostingOrderUrl } from "@/lib/whmcs";
 import {
   Server,
   HardDrive,
@@ -335,8 +336,10 @@ export default async function HostingPage() {
 
                   {/* CTAs */}
                   <div className="pt-6 border-t border-slate-100 space-y-2.5">
-                    <Link
-                      href={`/book-a-meeting?service=${encodeURIComponent("Hosting: " + plan.name)}`}
+                    <a
+                      href={getHostingOrderUrl(plan.slug, plan.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold transition-all ${
                         plan.popular
                           ? "bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] hover:brightness-105 text-white shadow-md shadow-[#C59B27]/25"
@@ -344,8 +347,8 @@ export default async function HostingPage() {
                       }`}
                     >
                       <Zap size={14} />
-                      <span>Deploy This Plan</span>
-                    </Link>
+                      <span>Order Now (WHMCS)</span>
+                    </a>
 
                     <a
                       href={waUrl}
