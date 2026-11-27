@@ -3,9 +3,9 @@ import { Metadata } from "next";
 import CampaignClient from "@/components/campaign/CampaignClient";
 
 export const metadata: Metadata = {
-  title: "Exclusive UAE 4-Month Growth Campaign | .ae Domains, Cloud Hosting & Custom Software | Bird Hills Tech Dubai",
+  title: "Custom Software & Performance Marketing Campaign UAE | Direct WhatsApp Lead Consultation | Bird Hills Tech Dubai",
   description:
-    "Claim limited UAE campaign offers: 1 year free .ae / .com domain + free SSL + zero-downtime migration on GCC cloud hosting, bespoke Next.js development and Dubai Local SEO.",
+    "Claim 20% off bespoke Next.js 16 software engineering, custom CRM portals, and high-ROI Google Search Ads marketing in Dubai. Direct WhatsApp senior consultant consultation.",
   alternates: {
     canonical: "https://ae.birdhillstech.com/campaign",
     languages: {
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Special UAE Growth Campaign Offer | Bird Hills Tech Dubai",
+    title: "Special UAE Software & Growth Marketing Campaign | Bird Hills Tech Dubai",
     description:
-      "Sub-15ms GCC cloud hosting, official .ae domain registrations, custom software engineering, and Google Maps 3-Pack marketing in Dubai.",
+      "Bespoke Next.js 16 web applications, custom CRM platforms, and high-ROI Google Search & Meta Ads marketing engineered for UAE market leaders.",
     url: "https://ae.birdhillstech.com/campaign",
     siteName: "Bird Hills Tech Dubai",
     type: "website",
