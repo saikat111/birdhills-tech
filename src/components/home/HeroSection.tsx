@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -9,11 +9,15 @@ import {
   MessageCircle,
   Zap,
   CheckCircle2,
-  Server,
   ShieldCheck,
-  Globe,
-  Lock,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  Pause,
   Sparkles,
+  Code2,
+  TrendingUp,
+  PhoneCall,
 } from "lucide-react";
 import { getDomainRegisterUrl } from "@/lib/whmcs";
 
@@ -23,12 +27,113 @@ interface HeroProps {
   subcopy?: string;
 }
 
+interface SlideData {
+  image: string;
+  alt: string;
+  tag: string;
+  title: string;
+  highlight: string;
+  badgeTop: { title: string; subtitle: string; dot?: boolean };
+  badgeBottom: { title: string; subtitle: string; icon: "shield" | "code" | "trending" | "sparkles" | "phone" };
+}
+
+const HERO_SLIDES: SlideData[] = [
+  {
+    image: "/images/generated/hero_datacenter_3d.jpg",
+    alt: "Dubai Enterprise NVMe Cloud Datacenter & Infrastructure",
+    tag: "CORE PILLAR 01 · CLOUD HOSTING",
+    title: "Sub-15ms UAE Cloud Edge & NVMe Datacenter",
+    highlight: "Accredited .ae registry, pure NVMe SSD edge nodes, and 99.99% uptime SLA hosted in Dubai.",
+    badgeTop: { title: "Sub-15ms GCC Speed", subtitle: "Local Dubai NVMe Edge", dot: true },
+    badgeBottom: { title: "99.99% Uptime SLA", subtitle: "Zero-Downtime Guarantee", icon: "shield" },
+  },
+  {
+    image: "/images/generated/hero_web_dev.jpg",
+    alt: "Bespoke Next.js 16 Web Applications and Enterprise Software",
+    tag: "CORE PILLAR 02 · CUSTOM SOFTWARE",
+    title: "Bespoke Next.js 16 Web Apps & Custom ERP/CRM",
+    highlight: "Sub-0.8s LCP, enterprise TypeScript architecture, tailored UI/UX, and 100% IP ownership.",
+    badgeTop: { title: "Sub-0.8s LCP Speed", subtitle: "Next.js 16 & React 19", dot: true },
+    badgeBottom: { title: "100% IP Ownership", subtitle: "Direct Code Delivery", icon: "code" },
+  },
+  {
+    image: "/images/generated/hero_marketing_telemetry.jpg",
+    alt: "Commercial Growth Marketing and Revenue Analytics",
+    tag: "CORE PILLAR 03 · GROWTH MARKETING",
+    title: "High-ROI Google Search Ads & Local Maps 3-Pack",
+    highlight: "Hyper-targeted commercial search campaigns, Dubai Maps top-3 ranking, and verified ROAS attribution.",
+    badgeTop: { title: "3.8x Target ROAS", subtitle: "Closed-Loop Attribution", dot: true },
+    badgeBottom: { title: "Top-3 Maps Rank", subtitle: "UAE Local SEO Dominance", icon: "trending" },
+  },
+  {
+    image: "/images/generated/bird_hills_tech_banner_3d.jpg",
+    alt: "Exclusive 4-Month Digital Growth Campaign",
+    tag: "EXCLUSIVE 2026 CAMPAIGN",
+    title: "Limited 4-Month Special UAE Growth Package",
+    highlight: "Free .ae Domain + 1-Year NVMe Cloud Hosting bundled with any custom software project. Limited to 20 clients.",
+    badgeTop: { title: "20% Off Bundle", subtitle: "Free Domain + 1-Yr Hosting", dot: true },
+    badgeBottom: { title: "WHMCS Automated", subtitle: "Instant Client Portal Setup", icon: "sparkles" },
+  },
+  {
+    image: "/images/generated/pillar_domain_hosting_3d.jpg",
+    alt: "Accredited .ae Domain Registry and DNS Security",
+    tag: "REGISTRY & DNS INFRASTRUCTURE",
+    title: "Accredited .ae & Global Domain Registration",
+    highlight: "Instant DNS activation, bank-grade DDoS protection, DNSSEC, and 24/7 dedicated engineering support.",
+    badgeTop: { title: "Instant Activation", subtitle: "Direct Registry Node", dot: true },
+    badgeBottom: { title: "Bank-Grade Security", subtitle: "DDoS Protection & DNSSEC", icon: "shield" },
+  },
+  {
+    image: "/images/generated/hero_dubai_tech.jpg",
+    alt: "Dubai Business Bay headquarters and technology hub",
+    tag: "DUBAI HEADQUARTERS",
+    title: "Enterprise Technology Engineered in the UAE",
+    highlight: "Prestigious technology partner for visionary enterprises across Dubai, Abu Dhabi, and the GCC.",
+    badgeTop: { title: "Dubai Business Bay", subtitle: "Local UAE Squad", dot: true },
+    badgeBottom: { title: "24/7 Priority Support", subtitle: "Direct WhatsApp Line", icon: "phone" },
+  },
+];
+
 export function HeroSection({
   eyebrow = "UAE CLOUD INFRASTRUCTURE · CUSTOM SOFTWARE · DUBAI GROWTH",
   headline = "Supercharge Your Business with UAE Cloud Hosting, .ae Domains & Custom Software",
   subcopy = "Accredited .ae domain registration, sub-15ms GCC NVMe cloud edge infrastructure, bespoke Next.js web application development, and Google Maps 3-Pack marketing in Dubai.",
 }: HeroProps) {
   const [domainQuery, setDomainQuery] = useState("");
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  // Auto-advance timer (4.5s)
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  const handlePrev = () => {
+    setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  };
+
+  const handleNext = () => {
+    setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) handleNext();
+      else handlePrev();
+    }
+    touchStartX.current = null;
+  };
 
   const handleDomainSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,11 +145,54 @@ export function HeroSection({
   const waUrl =
     "https://wa.me/971524405785?text=Hello%20Bird%20Hills%20Tech%20Dubai%2C%20I%20would%20like%20to%20discuss%20UAE%20Cloud%20Hosting%2C%20.ae%20Domain%2C%20or%20Custom%20Software.";
 
+  const activeSlide = HERO_SLIDES[currentSlide];
+
+  const renderBadgeIcon = (icon: SlideData["badgeBottom"]["icon"]) => {
+    switch (icon) {
+      case "code":
+        return <Code2 size={16} className="text-[#D4AF37]" />;
+      case "trending":
+        return <TrendingUp size={16} className="text-[#D4AF37]" />;
+      case "sparkles":
+        return <Sparkles size={16} className="text-[#D4AF37]" />;
+      case "phone":
+        return <PhoneCall size={16} className="text-[#D4AF37]" />;
+      case "shield":
+      default:
+        return <ShieldCheck size={16} className="text-[#D4AF37]" />;
+    }
+  };
+
   return (
     <section className="relative bg-[#070B14] text-white pt-28 pb-20 lg:pt-32 lg:pb-28 overflow-hidden border-b border-white/10">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-radial from-[#C59B27]/15 via-transparent to-transparent blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-10 w-[500px] h-[350px] bg-radial from-blue-600/10 via-transparent to-transparent blur-3xl pointer-events-none" />
+      {/* 1. ATMOSPHERIC FULL-BLEED BACKGROUND SLIDER (Subtle Ambient Crossfade) */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        {HERO_SLIDES.map((slide, index) => {
+          const isActive = index === currentSlide;
+          return (
+            <div
+              key={slide.image}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                isActive ? "opacity-25" : "opacity-0"
+              }`}
+            >
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                priority={index === 0}
+                quality={80}
+                sizes="100vw"
+                className="object-cover object-center filter blur-xl scale-105"
+              />
+            </div>
+          );
+        })}
+        {/* Dark Radial Vignette & Gradient Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-[#070B14]/85 to-[#070B14]" />
+        <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-radial from-[#C59B27]/15 via-transparent to-transparent blur-3xl" />
+        <div className="absolute bottom-0 right-10 w-[500px] h-[350px] bg-radial from-blue-600/10 via-transparent to-transparent blur-3xl" />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -57,7 +205,7 @@ export function HeroSection({
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.14]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.14]">
               Dominate in Dubai with{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F3E7C4] via-[#D4AF37] to-[#C59B27]">
                 UAE Cloud Hosting
@@ -72,7 +220,7 @@ export function HeroSection({
 
             {/* HERO DOMAIN SEARCH BAR (.AE & .COM FOCUS) */}
             <div className="pt-2">
-              <div className="bg-[#0B1222] border border-[#C59B27]/40 rounded-2xl p-2.5 sm:p-3 shadow-2xl max-w-xl mx-auto lg:mx-0">
+              <div className="bg-[#0B1222]/90 backdrop-blur-md border border-[#C59B27]/40 rounded-2xl p-2.5 sm:p-3 shadow-2xl max-w-xl mx-auto lg:mx-0">
                 <form
                   onSubmit={handleDomainSearch}
                   className="flex flex-col sm:flex-row items-stretch gap-2"
@@ -115,7 +263,7 @@ export function HeroSection({
                       key={tld.ext}
                       type="button"
                       onClick={() => setDomainQuery(`mycompany${tld.ext}`)}
-                      className="px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/10 text-slate-300 font-semibold transition-colors shrink-0"
+                      className="px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/10 text-slate-300 font-semibold transition-colors shrink-0 cursor-pointer"
                     >
                       <span className="text-[#D4AF37] font-bold">{tld.ext}</span>{" "}
                       <span className="text-[10px] text-slate-400">({tld.price})</span>
@@ -167,35 +315,139 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right Column: High-Impact 3D Visual Asset */}
+          {/* Right Column: High-Impact Interactive 3D Image Slider Showcase */}
           <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-lg lg:max-w-none">
+            <div
+              className="relative mx-auto max-w-lg lg:max-w-none"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
               {/* Outer Golden Glow Border Container */}
-              <div className="relative rounded-3xl p-1.5 bg-gradient-to-br from-[#D4AF37]/50 via-white/10 to-[#C59B27]/30 shadow-2xl">
-                <div className="relative rounded-[22px] overflow-hidden bg-[#070B14] aspect-[16/10] sm:aspect-[4/3]">
-                  <Image
-                    src="/images/generated/hero_datacenter_3d.jpg"
-                    alt="Bird Hills Tech Dubai Enterprise Cloud Datacenter & Software Architecture"
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 100vw, 550px"
-                    className="object-cover transition-transform duration-500 hover:scale-105"
-                  />
-
-                  {/* Floating Telemetry Metric Overlays */}
-                  <div className="absolute top-4 left-4 p-2.5 rounded-xl bg-[#070B14]/85 backdrop-blur-md border border-[#C59B27]/40 text-xs shadow-lg flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <div>
-                      <div className="font-extrabold text-white text-[11px]">Sub-15ms GCC Speed</div>
-                      <div className="text-[10px] text-slate-400">Local Dubai NVMe Edge</div>
+              <div className="relative rounded-3xl p-1.5 bg-gradient-to-br from-[#D4AF37]/50 via-white/10 to-[#C59B27]/30 shadow-2xl backdrop-blur-xl">
+                <div className="relative rounded-[22px] overflow-hidden bg-[#070B14]">
+                  {/* Slider Header Bar */}
+                  <div className="px-4 py-3 bg-[#0B1222]/90 border-b border-white/10 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-[#D4AF37] bg-[#C59B27]/15 border border-[#C59B27]/30">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-ping" />
+                      {activeSlide.tag}
+                    </span>
+                    <div className="text-[11px] font-mono text-slate-400 font-semibold">
+                      0{currentSlide + 1} / 0{HERO_SLIDES.length}
                     </div>
                   </div>
 
-                  <div className="absolute bottom-4 right-4 p-2.5 rounded-xl bg-[#070B14]/85 backdrop-blur-md border border-[#C59B27]/40 text-xs shadow-lg flex items-center gap-2">
-                    <ShieldCheck size={16} className="text-[#D4AF37]" />
-                    <div>
-                      <div className="font-extrabold text-white text-[11px]">Bank-Grade Security</div>
-                      <div className="text-[10px] text-slate-400">DDoS Protection &amp; DNSSEC</div>
+                  {/* Main Slider Image Viewport with Smooth Crossfade */}
+                  <div className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-[#070B14]">
+                    {HERO_SLIDES.map((slide, index) => {
+                      const isActive = index === currentSlide;
+                      return (
+                        <div
+                          key={slide.image}
+                          className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                            isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                          }`}
+                        >
+                          <Image
+                            src={slide.image}
+                            alt={slide.alt}
+                            fill
+                            priority={index === 0}
+                            sizes="(max-width: 768px) 100vw, 550px"
+                            className="object-cover transition-transform duration-700 ease-out hover:scale-105"
+                          />
+                        </div>
+                      );
+                    })}
+
+                    {/* Gradient Protection Overlays for Badges and Captions */}
+                    <div className="absolute inset-0 z-15 bg-gradient-to-t from-[#070B14] via-transparent to-black/30 pointer-events-none" />
+
+                    {/* Floating Telemetry Metric Overlays (Slide-Specific) */}
+                    <div className="absolute top-3 left-3 z-20 p-2 sm:p-2.5 rounded-xl bg-[#070B14]/85 backdrop-blur-md border border-[#C59B27]/40 text-xs shadow-lg flex items-center gap-2">
+                      {activeSlide.badgeTop.dot && (
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      )}
+                      <div>
+                        <div className="font-extrabold text-white text-[11px]">
+                          {activeSlide.badgeTop.title}
+                        </div>
+                        <div className="text-[9px] sm:text-[10px] text-slate-400">
+                          {activeSlide.badgeTop.subtitle}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="absolute top-3 right-3 z-20 p-2 sm:p-2.5 rounded-xl bg-[#070B14]/85 backdrop-blur-md border border-[#C59B27]/40 text-xs shadow-lg flex items-center gap-2">
+                      {renderBadgeIcon(activeSlide.badgeBottom.icon)}
+                      <div>
+                        <div className="font-extrabold text-white text-[11px]">
+                          {activeSlide.badgeBottom.title}
+                        </div>
+                        <div className="text-[9px] sm:text-[10px] text-slate-400">
+                          {activeSlide.badgeBottom.subtitle}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Bottom Caption Overlay */}
+                    <div className="absolute bottom-0 left-0 right-0 z-20 p-4 bg-gradient-to-t from-[#070B14] via-[#070B14]/90 to-transparent">
+                      <h3 className="text-sm sm:text-base font-extrabold text-white leading-snug drop-shadow-md">
+                        {activeSlide.title}
+                      </h3>
+                      <p className="text-[11px] sm:text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
+                        {activeSlide.highlight}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Slider Control Bar (Indicators, Play/Pause, Prev/Next) */}
+                  <div className="p-3 bg-[#0B1222]/95 border-t border-white/10 flex items-center justify-between gap-2">
+                    {/* Progress Pill Dots */}
+                    <div className="flex items-center gap-1.5">
+                      {HERO_SLIDES.map((_, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => setCurrentSlide(i)}
+                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                            i === currentSlide
+                              ? "w-7 sm:w-8 bg-gradient-to-r from-[#D4AF37] to-[#C59B27]"
+                              : "w-2 bg-white/20 hover:bg-white/50"
+                          }`}
+                          aria-label={`Go to slide ${i + 1}`}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Controls (Play/Pause & Arrow Navigation) */}
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setIsPaused(!isPaused)}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
+                        title={isPaused ? "Play slideshow" : "Pause slideshow"}
+                      >
+                        {isPaused ? <Play size={13} /> : <Pause size={13} />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handlePrev}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        aria-label="Previous slide"
+                      >
+                        <ChevronLeft size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        aria-label="Next slide"
+                      >
+                        <ChevronRight size={16} />
+                      </button>
                     </div>
                   </div>
                 </div>
