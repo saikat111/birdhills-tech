@@ -1,17 +1,11 @@
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { getSiteSettings } from "@/lib/settings";
-import {
-  getAllHostingSubSlugs,
-  HOSTING_SUB_SERVICES,
-  getAllDomainSubSlugs,
-  DOMAINS_SUB_SERVICES,
-} from "@/data/subServicesData";
+import { getPublishedCustomPages } from "@/lib/cms";
 import { getAllServiceSubSlugs, ALL_SERVICE_SUB_SERVICES } from "@/data/services";
 
 const CORE_SERVICES = [
   "web-development",
-  "domain-hosting",
   "digital-marketing",
   "google-business-profile-local-seo",
   "ai-seo-search",
@@ -23,7 +17,6 @@ const CORE_SERVICES = [
 
 const SERVICE_IMAGES: Record<string, string> = {
   "web-development": "/images/generated/service_web_development.jpg",
-  "domain-hosting": "/images/generated/service_domain_hosting.jpg",
   "digital-marketing": "/images/generated/service_digital_marketing.jpg",
   "google-business-profile-local-seo": "/images/generated/service_local_seo.jpg",
   "ai-seo-search": "/images/generated/service_ai_seo.jpg",
@@ -43,28 +36,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const now = new Date();
 
-  // 1. Static core canonical routes
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
       lastModified: now,
       changeFrequency: "daily",
       priority: 1.0,
-      images: ["/images/generated/hero_datacenter_3d.jpg"],
-    },
-    {
-      url: `${baseUrl}/hosting`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.95,
-      images: ["/images/generated/pillar_domain_hosting_3d.jpg"],
-    },
-    {
-      url: `${baseUrl}/domains`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.95,
-      images: ["/images/generated/pillar_domain_hosting_3d.jpg"],
+      images: ["/images/generated/hero_web_dev.jpg"],
     },
     {
       url: `${baseUrl}/campaign`,
@@ -78,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
-      images: ["/images/generated/hero_datacenter_3d.jpg"],
+      images: ["/images/generated/hero_dubai_tech.jpg"],
     },
     {
       url: `${baseUrl}/work`,
@@ -93,13 +71,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.85,
       images: ["/images/generated/visual_executive_growth.jpg"],
-    },
-    {
-      url: `${baseUrl}/campaign`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.95,
-      images: ["/images/generated/hero_web_dev.jpg"],
     },
     {
       url: `${baseUrl}/blog`,
@@ -120,7 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.85,
-      images: ["/images/generated/hero_dubai_tech.jpg"],
+      images: ["/images/generated/page_contact_hero.jpg"],
     },
     {
       url: `${baseUrl}/book-a-meeting`,
@@ -143,7 +114,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // 2. Core Service Pillar URLs (guaranteed static)
   const coreServiceUrls: MetadataRoute.Sitemap = CORE_SERVICES.map((slug) => ({
     url: `${baseUrl}/services/${slug}`,
     lastModified: now,
@@ -152,56 +122,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     images: SERVICE_IMAGES[slug] ? [SERVICE_IMAGES[slug]] : undefined,
   }));
 
-  // 3. Sub-service URLs (guaranteed static)
-  const hostingSubUrls: MetadataRoute.Sitemap = getAllHostingSubSlugs().map((slug) => {
-    const item = HOSTING_SUB_SERVICES[slug];
-    return {
-      url: `${baseUrl}/hosting/${slug}`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-      images: item?.heroImage ? [item.heroImage] : undefined,
-    };
-  });
+  const serviceSubUrls: MetadataRoute.Sitemap = getAllServiceSubSlugs()
+    .filter(({ slug }) => slug !== "domain-hosting")
+    .map(({ slug, subSlug }) => {
+      const item = ALL_SERVICE_SUB_SERVICES[slug]?.[subSlug];
+      return {
+        url: `${baseUrl}/services/${slug}/${subSlug}`,
+        lastModified: now,
+        changeFrequency: "weekly",
+        priority: 0.85,
+        images: item?.heroImage ? [item.heroImage] : undefined,
+      };
+    });
 
-  const domainSubUrls: MetadataRoute.Sitemap = getAllDomainSubSlugs().map((slug) => {
-    const item = DOMAINS_SUB_SERVICES[slug];
-    return {
-      url: `${baseUrl}/domains/${slug}`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-      images: item?.heroImage ? [item.heroImage] : undefined,
-    };
-  });
-
-  const serviceSubUrls: MetadataRoute.Sitemap = getAllServiceSubSlugs().map(({ slug, subSlug }) => {
-    const item = ALL_SERVICE_SUB_SERVICES[slug]?.[subSlug];
-    return {
-      url: `${baseUrl}/services/${slug}/${subSlug}`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-      images: item?.heroImage ? [item.heroImage] : undefined,
-    };
-  });
-
-  // Base guaranteed static routes (95+ routes)
   const baseRoutes: MetadataRoute.Sitemap = [
     ...staticRoutes,
     ...coreServiceUrls,
-    ...hostingSubUrls,
-    ...domainSubUrls,
     ...serviceSubUrls,
   ];
 
-  // Track URLs already added to avoid duplicates
   const seenUrls = new Set<string>(baseRoutes.map((r) => r.url));
   const dynamicRoutes: MetadataRoute.Sitemap = [];
 
-  // 4. Dynamic database entries (safe lookup)
   try {
-    const [services, projects, posts, categories] = await Promise.all([
+    const [services, projects, posts, categories, customPages] = await Promise.all([
       prisma.service.findMany({
         where: { published: true },
         select: { slug: true, updatedAt: true },
@@ -217,24 +161,39 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       prisma.blogCategory.findMany({
         select: { slug: true },
       }),
+      getPublishedCustomPages("ae"),
     ]);
 
-    // Additional database services
-    services.forEach((s) => {
-      const url = `${baseUrl}/services/${s.slug}`;
+    customPages.forEach((cp) => {
+      const url = `${baseUrl}/${cp.slug}`;
       if (!seenUrls.has(url)) {
         seenUrls.add(url);
         dynamicRoutes.push({
           url,
-          lastModified: s.updatedAt || now,
+          lastModified: now,
           changeFrequency: "weekly",
           priority: 0.9,
-          images: SERVICE_IMAGES[s.slug] ? [SERVICE_IMAGES[s.slug]] : undefined,
+          images: cp.heroImage ? [cp.heroImage] : undefined,
         });
       }
     });
 
-    // Dynamic projects
+    services
+      .filter((s) => s.slug !== "domain-hosting")
+      .forEach((s) => {
+        const url = `${baseUrl}/services/${s.slug}`;
+        if (!seenUrls.has(url)) {
+          seenUrls.add(url);
+          dynamicRoutes.push({
+            url,
+            lastModified: s.updatedAt || now,
+            changeFrequency: "weekly",
+            priority: 0.9,
+            images: SERVICE_IMAGES[s.slug] ? [SERVICE_IMAGES[s.slug]] : undefined,
+          });
+        }
+      });
+
     projects.forEach((p) => {
       const url = `${baseUrl}/work/${p.slug}`;
       if (!seenUrls.has(url)) {
@@ -249,7 +208,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     });
 
-    // Dynamic blog posts
     posts.forEach((post) => {
       const url = `${baseUrl}/blog/${post.slug}`;
       if (!seenUrls.has(url)) {
@@ -264,7 +222,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     });
 
-    // Dynamic blog categories
     categories.forEach((cat) => {
       const url = `${baseUrl}/category/${cat.slug}`;
       if (!seenUrls.has(url)) {

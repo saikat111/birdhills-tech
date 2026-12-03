@@ -16,21 +16,29 @@ import {
 } from "lucide-react";
 import ContactForm from "@/components/contact/ContactForm";
 import FaqAccordion, { FaqItem } from "@/components/common/FaqAccordion";
+import CmsRichContent from "@/components/common/CmsRichContent";
 import { getSiteSettings } from "@/lib/settings";
+import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Contact Us | Start a Project | Bird Hills Tech",
-  description:
-    "Get in touch with Bird Hills Tech. Discuss your web development, corporate branding, digital marketing, or AI project with our senior consultants.",
-  alternates: {
-    canonical: "https://birdhillstech.com/contact",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildManagedMetadata({
+    slug: "contact",
+    fallbackTitle: "Contact Us | Start a Project | Bird Hills Tech Dubai",
+    fallbackDescription:
+      "Get in touch with Bird Hills Tech. Discuss your web development, corporate branding, digital marketing, or AI project with our senior consultants.",
+    fallbackImage: "/images/generated/page_contact_hero.jpg",
+    canonicalPath: "/contact",
+    region: "ae",
+  });
+}
 
 export default async function ContactPage() {
-  const settings = await getSiteSettings();
+  const [settings, cmsData] = await Promise.all([
+    getSiteSettings(),
+    getManagedPageData("contact", "ae"),
+  ]);
   const cleanPhone = settings.phone.replace(/[^0-9+]/g, "");
   const cleanWhatsapp = settings.whatsapp.replace(/[^0-9]/g, "");
 
@@ -40,8 +48,8 @@ export default async function ContactPage() {
       <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/generated/page_contact_hero.jpg"
-            alt="Global business center and technology skyline"
+            src={cmsData?.heroImage || "/images/generated/page_contact_hero.jpg"}
+            alt={cmsData?.heroHeadline || "Global business center and technology skyline"}
             fill
             priority
             sizes="100vw"
@@ -54,17 +62,20 @@ export default async function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-6">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#D4AF37] uppercase bg-[#C59B27]/15 border border-[#C59B27]/30 backdrop-blur-md">
-              DIRECT ENGAGEMENT
+              {cmsData?.heroEyebrow || "DIRECT ENGAGEMENT"}
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-              Let&apos;s talk about your next digital milestone.
+              {cmsData?.heroHeadline || "Let's talk about your next digital milestone."}
             </h1>
             <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
-              Whether you are planning an enterprise web application, corporate rebrand, or high-intent customer acquisition campaign, our team is ready to assist.
+              {cmsData?.heroSubcopy ||
+                "Whether you are planning an enterprise web application, corporate rebrand, or high-intent customer acquisition campaign, our team is ready to assist."}
             </p>
           </div>
         </div>
       </section>
+
+      <CmsRichContent data={cmsData} theme="light" />
 
       {/* 2. MAIN GRID: FORM + DIRECT CHANNELS */}
       <section className="py-24 bg-[#FAF8F5]">

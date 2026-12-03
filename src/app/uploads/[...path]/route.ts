@@ -13,6 +13,12 @@ const MIME_MAP: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".avif": "image/avif",
   ".ico": "image/x-icon",
+  ".bmp": "image/bmp",
+  ".jfif": "image/jpeg",
+  ".tif": "image/tiff",
+  ".tiff": "image/tiff",
+  ".heic": "image/heic",
+  ".heif": "image/heif",
 };
 
 export async function GET(

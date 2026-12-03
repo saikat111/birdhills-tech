@@ -12,20 +12,26 @@ import {
 import PricingCardsClient from "@/components/pricing/PricingCardsClient";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
+import CmsRichContent from "@/components/common/CmsRichContent";
+import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
 
-export const metadata: Metadata = {
-  title: "Transparent Corporate Pricing in UAE Dirhams (AED) | Bird Hills Tech Dubai",
-  description:
-    "Explore transparent corporate pricing packages in UAE Dirhams (AED) for enterprise web development, custom software, and digital growth in Dubai & the GCC. Clear investment tiers calibrated 35%-50% below standard agency rates.",
-  alternates: {
-    canonical: "https://birdhillstech.com/pricing",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildManagedMetadata({
+    slug: "pricing",
+    fallbackTitle: "Transparent Corporate Pricing in UAE Dirhams (AED) | Bird Hills Tech Dubai",
+    fallbackDescription:
+      "Explore transparent corporate pricing packages in UAE Dirhams (AED) for enterprise web development, custom software, and digital growth in Dubai & the GCC.",
+    fallbackImage: "/images/generated/visual_executive_growth.jpg",
+    canonicalPath: "/pricing",
+    region: "ae",
+  });
+}
 
 export const revalidate = 60;
 
 export default async function PricingPage() {
   let tiers: any[] = [];
+  const cmsData = await getManagedPageData("pricing", "ae");
 
   try {
     tiers = await prisma.pricingTier.findMany({
@@ -140,8 +146,8 @@ export default async function PricingPage() {
       <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/generated/visual_executive_growth.jpg"
-            alt="Global corporate financial district skyline"
+            src={cmsData?.heroImage || "/images/generated/visual_executive_growth.jpg"}
+            alt={cmsData?.heroHeadline || "Global corporate financial district skyline"}
             fill
             priority
             sizes="100vw"
@@ -154,17 +160,20 @@ export default async function PricingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-6">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#D4AF37] uppercase bg-[#C59B27]/15 border border-[#C59B27]/30 backdrop-blur-md">
-              TRANSPARENT COMMERCIAL PRICING
+              {cmsData?.heroEyebrow || "TRANSPARENT COMMERCIAL PRICING"}
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-              Predictable investments. Exceptional digital returns.
+              {cmsData?.heroHeadline || "Predictable investments. Exceptional digital returns."}
             </h1>
             <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
-              No hidden agency fees, bloated markups, or vendor lock-in. Explore our transparent investment tiers designed for ambitious businesses worldwide.
+              {cmsData?.heroSubcopy ||
+                "No hidden agency fees, bloated markups, or vendor lock-in. Explore our transparent investment tiers designed for ambitious businesses worldwide."}
             </p>
           </div>
         </div>
       </section>
+
+      <CmsRichContent data={cmsData} theme="light" />
 
       {/* 2. THREE CORE ENGAGEMENT MODELS */}
       <section className="py-16 bg-[#FAF8F5] border-b border-[#E4E7EC]">

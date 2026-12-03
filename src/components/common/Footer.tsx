@@ -3,9 +3,9 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone, MessageCircle, MapPin, Mail, ArrowUpRight, UserCheck, Zap } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Mail, ArrowUpRight, Server, Zap } from "lucide-react";
 import Logo from "./Logo";
-import { getClientPortalUrl } from "@/lib/whmcs";
+import { BIRDHOST_URL } from "@/lib/whmcs";
 
 interface FooterProps {
   settings?: Record<string, string>;
@@ -16,9 +16,9 @@ export function Footer({ settings = {} }: FooterProps) {
 
   const phone = settings["phone"] || "+971 52 440 5785";
   const email = settings["email"] || "contact@birdhillstech.com";
-  const address = settings["address"] || "Global Digital Operations & Worldwide Client Services";
+  const address = settings["address"] || "Deira - Stone Building - Dubai, UAE";
   const whatsapp = settings["whatsapp"] || "+971 52 440 5785";
-  const companyName = settings["company_name"] || "Bird Hills Tech";
+  const companyName = settings["company_name"] || "Bird Hills Tech Dubai";
   const cleanPhone = phone.replace(/[^0-9+]/g, "");
   const cleanWhatsapp = whatsapp.replace(/[^0-9]/g, "");
 
@@ -34,20 +34,39 @@ export function Footer({ settings = {} }: FooterProps) {
           <div className="lg:col-span-4 space-y-4">
             <Logo variant="white" />
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Bird Hills Tech combines modern technology, creative strategy and commercial performance marketing to build powerful digital operations and measurable growth for ambitious global enterprises.
+              Bird Hills Tech combines custom software engineering, creative brand architecture, and commercial performance marketing to build measurable growth in Dubai and the UAE.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#0F172A] border border-[#C59B27]/30 text-xs text-slate-300">
-              <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
-              <span>Global Operations · Worldwide Strategic Engagements</span>
+            <div className="p-3.5 rounded-xl bg-[#0F172A] border border-[#C59B27]/30 space-y-1.5 max-w-sm">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#D4AF37] flex items-center gap-1.5">
+                <Server size={12} />
+                <span>BirdHost · A Bird Hills Company</span>
+              </div>
+              <p className="text-xs text-slate-400 leading-snug">
+                Looking to buy domains or high-speed cloud hosting? Visit our official cloud division.
+              </p>
+              <a
+                href={BIRDHOST_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#D4AF37] hover:underline"
+              >
+                <span>Shop Domains &amp; Hosting on BirdHost.cloud</span>
+                <ArrowUpRight size={12} />
+              </a>
             </div>
           </div>
 
           {/* Quick Links */}
           <div className="lg:col-span-2 space-y-4">
             <h3 className="text-xs font-extrabold tracking-wider text-[#D4AF37] uppercase">
-              Company &amp; Insights
+              Company &amp; Divisions
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
+              <li>
+                <Link href="/" className="hover:text-[#D4AF37] transition-colors">
+                  Home
+                </Link>
+              </li>
               <li>
                 <Link href="/about" className="hover:text-[#D4AF37] transition-colors">
                   About Us
@@ -59,45 +78,30 @@ export function Footer({ settings = {} }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/" className="hover:text-[#D4AF37] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
                 <Link href="/work" className="hover:text-[#D4AF37] transition-colors">
                   Case Studies &amp; Work
                 </Link>
               </li>
               <li>
                 <Link href="/pricing" className="hover:text-[#D4AF37] transition-colors">
-                  Pricing Packages
-                </Link>
-              </li>
-              <li>
-                <Link href="/hosting" className="hover:text-[#D4AF37] transition-colors">
-                  Cloud Hosting &amp; VPS
-                </Link>
-              </li>
-              <li>
-                <Link href="/domains" className="hover:text-[#D4AF37] transition-colors">
-                  Domain Search &amp; Registration
+                  Pricing Packages (AED)
                 </Link>
               </li>
               <li>
                 <Link href="/campaign" className="text-[#D4AF37] font-bold hover:underline transition-colors flex items-center gap-1">
                   <Zap size={11} />
-                  <span>Campaign Special Offer (UAE)</span>
+                  <span>Software &amp; Ads Campaign</span>
                 </Link>
               </li>
               <li>
                 <a
-                  href={getClientPortalUrl()}
+                  href={BIRDHOST_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#D4AF37] transition-colors flex items-center gap-1 font-semibold"
                 >
-                  <UserCheck size={11} className="text-[#D4AF37]" />
-                  <span>WHMCS Client Area</span>
+                  <Server size={11} className="text-[#D4AF37]" />
+                  <span>BirdHost Cloud &amp; Domains</span>
                   <ArrowUpRight size={11} />
                 </a>
               </li>
@@ -106,9 +110,9 @@ export function Footer({ settings = {} }: FooterProps) {
                   href="https://birdhillstech.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4AF37] hover:underline transition-colors flex items-center gap-1 font-semibold"
+                  className="text-slate-300 hover:text-[#D4AF37] transition-colors flex items-center gap-1 font-semibold"
                 >
-                  <span>Global Platform (birdhillstech.com)</span>
+                  <span>Global Edition</span>
                   <ArrowUpRight size={11} />
                 </a>
               </li>
@@ -120,83 +124,61 @@ export function Footer({ settings = {} }: FooterProps) {
             </ul>
           </div>
 
-          {/* 9 Core Services */}
+          {/* Core Agency Services */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-xs font-extrabold tracking-wider text-[#D4AF37] uppercase">
-              Core Services (9 Areas)
+              Agency Practice Areas
             </h3>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link
-                  href="/services/web-development"
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  Web Development
+                <Link href="/services/web-development" className="hover:text-[#D4AF37] transition-colors">
+                  Custom Software &amp; Web Development
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/hosting"
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  Domain & Hosting
+                <Link href="/services/digital-marketing" className="hover:text-[#D4AF37] transition-colors">
+                  Performance Digital Marketing
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services/digital-marketing"
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  Digital Marketing
+                <Link href="/services/google-business-profile-local-seo" className="hover:text-[#D4AF37] transition-colors">
+                  Google Business Profile &amp; Local SEO
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services/google-business-profile-local-seo"
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  Google Business Profile & Local SEO
+                <Link href="/services/ai-seo-search" className="hover:text-[#D4AF37] transition-colors">
+                  AI SEO &amp; Search (AEO &amp; GEO)
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services/ai-seo-search"
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  AI SEO & Search (AEO & GEO)
+                <Link href="/services/ai-automation" className="hover:text-[#D4AF37] transition-colors">
+                  AI Automation &amp; WhatsApp Bots
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services/ai-automation"
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  AI Automation & WhatsApp Bots
+                <Link href="/services/crm-marketing-automation" className="hover:text-[#D4AF37] transition-colors">
+                  CRM &amp; Marketing Automation
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services/crm-marketing-automation"
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  CRM & Marketing Automation
+                <Link href="/services/branding-creative" className="hover:text-[#D4AF37] transition-colors">
+                  Branding &amp; Creative Design
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services/branding-creative"
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  Branding & Creative Design
+                <Link href="/services/analytics-cro" className="hover:text-[#D4AF37] transition-colors">
+                  Analytics &amp; CRO Funnels
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services/analytics-cro"
-                  className="hover:text-[#D4AF37] transition-colors"
+                <a
+                  href={BIRDHOST_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#D4AF37] hover:underline transition-colors inline-flex items-center gap-1 font-semibold"
                 >
-                  Analytics & CRO Funnels
-                </Link>
+                  <span>Cloud Hosting &amp; Domains (BirdHost ↗)</span>
+                </a>
               </li>
             </ul>
           </div>
@@ -204,30 +186,22 @@ export function Footer({ settings = {} }: FooterProps) {
           {/* Contact & Location */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-xs font-extrabold tracking-wider text-[#D4AF37] uppercase">
-              Global Operations
+              UAE &amp; GCC Operations
             </h3>
             <div className="space-y-3 text-xs sm:text-sm text-slate-400">
               <div className="flex items-start gap-2.5">
                 <MapPin size={16} className="text-[#D4AF37] shrink-0 mt-0.5" />
-                <span className="leading-snug">
-                  {address}
-                </span>
+                <span className="leading-snug">{address}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone size={15} className="text-[#D4AF37] shrink-0" />
-                <a
-                  href={`tel:${cleanPhone}`}
-                  className="hover:text-white transition-colors"
-                >
+                <a href={`tel:${cleanPhone}`} className="hover:text-white transition-colors">
                   {phone}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail size={15} className="text-[#D4AF37] shrink-0" />
-                <a
-                  href={`mailto:${email}`}
-                  className="hover:text-white transition-colors"
-                >
+                <a href={`mailto:${email}`} className="hover:text-white transition-colors">
                   {email}
                 </a>
               </div>
@@ -250,7 +224,11 @@ export function Footer({ settings = {} }: FooterProps) {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © {new Date().getFullYear()} {companyName}. All rights reserved. Worldwide Digital Operations.
+            © {new Date().getFullYear()} {companyName}. All rights reserved. Cloud division powered by{" "}
+            <a href={BIRDHOST_URL} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:underline">
+              BirdHost
+            </a>
+            .
           </div>
           <div className="flex items-center gap-6">
             <Link href="/privacy-policy" className="hover:text-[#D4AF37] transition-colors">

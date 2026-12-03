@@ -22,8 +22,10 @@ import {
   Menu,
   X,
   Sparkles,
+  Globe,
 } from "lucide-react";
 import Logo from "../common/Logo";
+import { BIRDHOST_URL } from "@/lib/whmcs";
 
 interface AdminSidebarProps {
   adminUser?: { name: string; email: string; role: string } | null;
@@ -31,19 +33,18 @@ interface AdminSidebarProps {
 
 const navItems = [
   { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
-  { name: "Leads CRM", href: "/admin/leads", icon: MessageSquare },
-  { name: "Bookings", href: "/admin/bookings", icon: Calendar },
-  { name: "SEO & AEO Suite", href: "/admin/seo-tools", icon: Sparkles },
-  { name: "Services (9 Areas)", href: "/admin/services", icon: Layers },
-  { name: "Pricing Packages", href: "/admin/pricing", icon: CreditCard },
-  { name: "Domain & Hosting", href: "/admin/hosting", icon: Server },
-  { name: "Projects", href: "/admin/projects", icon: Briefcase },
+  { name: "Pages & SEO (WP Studio)", href: "/admin/content", icon: FileText },
+  { name: "Media Library (Upload)", href: "/admin/media", icon: ImageIcon },
   { name: "Blog Posts", href: "/admin/blog", icon: FileText },
   { name: "Blog Categories", href: "/admin/blog-categories", icon: FolderOpen },
+  { name: "Leads CRM", href: "/admin/leads", icon: MessageSquare },
+  { name: "Bookings", href: "/admin/bookings", icon: Calendar },
+  { name: "Services", href: "/admin/services", icon: Layers },
+  { name: "Pricing Packages", href: "/admin/pricing", icon: CreditCard },
+  { name: "Projects & Work", href: "/admin/projects", icon: Briefcase },
   { name: "Testimonials", href: "/admin/testimonials", icon: Star },
   { name: "FAQs", href: "/admin/faqs", icon: HelpCircle },
-  { name: "Website Content", href: "/admin/content", icon: FileText },
-  { name: "Media Assets", href: "/admin/media", icon: ImageIcon },
+  { name: "SEO & AEO Analyzer", href: "/admin/seo-tools", icon: Sparkles },
   { name: "Site Settings", href: "/admin/settings", icon: Settings },
 ];
 
@@ -68,7 +69,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
       <div className="lg:hidden flex items-center justify-between p-4 bg-[#070B14] text-white sticky top-0 z-30 border-b border-[#C59B27]/30">
         <Logo variant="white" iconOnly />
         <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
-          Admin Portal
+          WP Admin Studio (UAE)
         </span>
         <button
           type="button"
@@ -87,8 +88,14 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
       >
         <div className="flex flex-col h-full overflow-hidden">
           {/* Brand header */}
-          <div className="p-6 border-b border-white/10 flex items-center justify-between">
-            <Logo variant="white" />
+          <div className="p-5 border-b border-white/10 flex items-center justify-between">
+            <div>
+              <Logo variant="white" />
+              <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#C59B27]/15 border border-[#C59B27]/30 text-[10px] font-bold text-[#D4AF37]">
+                <Globe size={10} />
+                <span>UAE · ae.birdhillstech.com</span>
+              </div>
+            </div>
             <button
               type="button"
               onClick={() => setIsMobileOpen(false)}
@@ -100,8 +107,8 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
 
           {/* Navigation Links */}
           <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
-            <div className="px-3 py-2 text-[10px] font-extrabold uppercase tracking-wider text-[#D4AF37]">
-              CMS & OPERATIONS
+            <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#D4AF37]">
+              WordPress CMS &amp; Operations
             </div>
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -113,11 +120,11 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
                   onClick={() => setIsMobileOpen(false)}
                   className={`flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
                     isActive
-                      ? "bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] text-white font-bold shadow-sm shadow-[#C59B27]/20"
+                      ? "bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] text-[#070B14] font-extrabold shadow-sm shadow-[#C59B27]/20"
                       : "text-slate-300 hover:text-white hover:bg-white/5"
                   }`}
                 >
-                  <Icon size={16} className={isActive ? "text-white" : "text-[#D4AF37]/80"} />
+                  <Icon size={15} className={isActive ? "text-[#070B14]" : "text-[#D4AF37]/80"} />
                   <span>{item.name}</span>
                 </Link>
               );
@@ -125,15 +132,28 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
           </nav>
 
           {/* User profile & quick links */}
-          <div className="p-4 border-t border-white/10 space-y-3 bg-black/40">
+          <div className="p-4 border-t border-white/10 space-y-2.5 bg-black/40">
+            <a
+              href={BIRDHOST_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between text-xs text-slate-300 hover:text-[#D4AF37] px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+            >
+              <span className="flex items-center gap-2 font-semibold">
+                <Server size={13} className="text-[#D4AF37]" />
+                BirdHost.cloud
+              </span>
+              <span className="text-[9px] text-slate-400 uppercase">Cloud Div ↗</span>
+            </a>
+
             <Link
               href="/"
               target="_blank"
-              className="flex items-center justify-between text-xs text-slate-400 hover:text-white px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors"
+              className="flex items-center justify-between text-xs text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition-colors"
             >
               <span className="flex items-center gap-2">
                 <ExternalLink size={13} className="text-[#D4AF37]" />
-                View Public Site
+                View Live Website
               </span>
               <span className="text-[10px] bg-[#C59B27]/20 text-[#D4AF37] px-1.5 py-0.5 rounded font-bold">
                 Live

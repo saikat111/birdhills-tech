@@ -22,24 +22,22 @@ import {
 } from "lucide-react";
 import FaqAccordion, { FaqItem } from "@/components/common/FaqAccordion";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
+import CmsRichContent from "@/components/common/CmsRichContent";
+import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
 
-export const metadata: Metadata = {
-  title: "About Us | Technology × Creative × Growth | Bird Hills Tech",
-  description:
-    "Learn about Bird Hills Tech, a premier global digital firm bridging software engineering, creative design systems, and measurable commercial growth.",
-  alternates: {
-    canonical: "https://birdhillstech.com/about",
-  },
-  openGraph: {
-    title: "About Bird Hills Tech | Technology & Digital Growth Firm",
-    description:
-      "Enterprise web engineering, prestigious corporate identity, and B2B growth marketing for ambitious global enterprises.",
-    url: "https://birdhillstech.com/about",
-    siteName: "Bird Hills Tech",
-    locale: "en_US",
-    type: "website",
-  },
-};
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildManagedMetadata({
+    slug: "about",
+    fallbackTitle: "About Us | Technology × Creative × Growth | Bird Hills Tech Dubai",
+    fallbackDescription:
+      "Learn about Bird Hills Tech, a premier global digital firm bridging software engineering, creative design systems, and measurable commercial growth.",
+    fallbackImage: "/images/generated/page_about_hero.jpg",
+    canonicalPath: "/about",
+    region: "ae",
+  });
+}
 
 const ABOUT_FAQS: FaqItem[] = [
   {
@@ -74,7 +72,8 @@ const ABOUT_FAQS: FaqItem[] = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const cmsData = await getManagedPageData("about", "ae");
   const capabilities = [
     {
       domain: "Technology",
@@ -187,8 +186,8 @@ export default function AboutPage() {
       <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/generated/page_about_hero.jpg"
-            alt="Global corporate business district and modern architecture"
+            src={cmsData?.heroImage || "/images/generated/page_about_hero.jpg"}
+            alt={cmsData?.heroHeadline || "Global corporate business district and modern architecture"}
             fill
             priority
             sizes="100vw"
@@ -201,17 +200,20 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-6">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#D4AF37] uppercase bg-[#C59B27]/15 border border-[#C59B27]/30 backdrop-blur-md">
-              ABOUT BIRD HILLS TECH
+              {cmsData?.heroEyebrow || "ABOUT BIRD HILLS TECH"}
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-              Built to bridge the divide between technology and growth.
+              {cmsData?.heroHeadline || "Built to bridge the divide between technology and growth."}
             </h1>
             <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
-              Bird Hills Tech is a modern technology, creative, and digital growth firm. We engineer digital assets that command commercial authority and generate real business revenue worldwide.
+              {cmsData?.heroSubcopy ||
+                "Bird Hills Tech is a modern technology, creative, and digital growth firm. We engineer digital assets that command commercial authority and generate real business revenue worldwide."}
             </p>
           </div>
         </div>
       </section>
+
+      <CmsRichContent data={cmsData} theme="light" />
 
       {/* 2. PHILOSOPHY & STORY */}
       <section className="py-24 bg-white">

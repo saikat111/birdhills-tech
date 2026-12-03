@@ -24,17 +24,26 @@ import {
 } from "lucide-react";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import CmsRichContent from "@/components/common/CmsRichContent";
+import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
+import { BIRDHOST_URL } from "@/lib/whmcs";
 
-export const metadata: Metadata = {
-  title: "Digital Services & Practice Areas | Bird Hills Tech",
-  description:
-    "Explore Bird Hills Tech's 9 core digital practices: Web Development, Domain & Hosting, Digital Marketing, Google Business Profile & Local SEO, AI SEO & Search, AI Automation, CRM & Marketing Automation, Branding & Creative, and Analytics & CRO.",
-  alternates: {
-    canonical: "https://birdhillstech.com/services",
-  },
-};
+export const revalidate = 60;
 
-export default function ServicesHubPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildManagedMetadata({
+    slug: "services",
+    fallbackTitle: "Digital Services & Practice Areas | Bird Hills Tech Dubai",
+    fallbackDescription:
+      "Explore Bird Hills Tech's digital practices: Custom Software, Digital Marketing, Google Business Profile & Local SEO, AI SEO, AI Automation, CRM, Branding, and CRO.",
+    fallbackImage: "/images/generated/hero_dubai_tech.jpg",
+    canonicalPath: "/services",
+    region: "ae",
+  });
+}
+
+export default async function ServicesHubPage() {
+  const cmsData = await getManagedPageData("services", "ae");
   const allServices = [
     {
       title: "Web Development",
@@ -56,14 +65,14 @@ export default function ServicesHubPage() {
       ],
     },
     {
-      title: "Domain & Hosting",
-      slug: "/hosting",
-      category: "Infrastructure",
-      desc: "Top-level domain registration paired with pure NVMe edge cloud servers and corporate business email.",
+      title: "Domain & Hosting (BirdHost)",
+      slug: BIRDHOST_URL,
+      category: "Bird Hills Child Co.",
+      desc: "Top-level .ae / .com domain registration paired with pure NVMe edge cloud servers via our cloud division, BirdHost.cloud.",
       image:
         "/images/generated/service_domain_hosting.jpg",
       icon: Globe,
-      price: "From $9.99/mo",
+      price: "BirdHost.cloud",
       subServices: [
         "Domain Registration",
         "Domain Transfer & Management",
@@ -298,8 +307,8 @@ export default function ServicesHubPage() {
         {/* Full-Bleed Corporate Photography Backdrop */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/generated/hero_dubai_tech.jpg"
-            alt="Global business district and engineering skyline"
+            src={cmsData?.heroImage || "/images/generated/hero_dubai_tech.jpg"}
+            alt={cmsData?.heroHeadline || "Global business district and engineering skyline"}
             fill
             priority
             sizes="100vw"
@@ -316,13 +325,14 @@ export default function ServicesHubPage() {
             <div className="lg:col-span-8 space-y-6">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#D4AF37] uppercase bg-[#C59B27]/15 border border-[#C59B27]/30 backdrop-blur-md">
                 <Sparkles size={13} className="text-[#D4AF37]" />
-                9 CORE PRACTICE DISCIPLINES · WORLDWIDE
+                {cmsData?.heroEyebrow || "CORE PRACTICE DISCIPLINES · UAE & GCC"}
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-                Precision technology, bold creative & verified commercial growth.
+                {cmsData?.heroHeadline || "Precision technology, bold creative & verified commercial growth."}
               </h1>
               <p className="text-lg sm:text-xl text-slate-200 leading-relaxed font-normal max-w-2xl drop-shadow-sm">
-                From custom software and domain hosting to AI search, automated pipelines, and performance marketing—we build market-dominating operations for ambitious businesses worldwide.
+                {cmsData?.heroSubcopy ||
+                  "From custom software and AI search to automated CRM pipelines and performance marketing—we build market-dominating digital operations for ambitious enterprises."}
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
@@ -372,6 +382,9 @@ export default function ServicesHubPage() {
           </div>
         </div>
       </section>
+
+      {/* 1.5 CLIENT-EDITED RICH VISUAL CONTENT / UPLOADED IMAGES */}
+      <CmsRichContent data={cmsData} theme="light" />
 
       {/* 2. SERVICES CATALOG (ATTRACTIVE CARDS WITH DIRECT WHATSAPP & BOOKING CTAS) */}
       <section className="py-24 bg-[#FAF8F5]" id="all-services">
@@ -480,12 +493,23 @@ export default function ServicesHubPage() {
                       </a>
                     </div>
 
-                    <Link
-                      href={service.slug}
-                      className="w-full text-center block text-xs font-bold text-[#0B0F19] group-hover:text-[#C59B27] py-1 transition-colors"
-                    >
-                      Deep-Dive Methodology & Deliverables →
-                    </Link>
+                    {service.slug.startsWith("http") ? (
+                      <a
+                        href={service.slug}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full text-center block text-xs font-bold text-[#C59B27] hover:underline py-1 transition-colors"
+                      >
+                        Visit BirdHost.cloud (A Bird Hills Company) ↗
+                      </a>
+                    ) : (
+                      <Link
+                        href={service.slug}
+                        className="w-full text-center block text-xs font-bold text-[#0B0F19] group-hover:text-[#C59B27] py-1 transition-colors"
+                      >
+                        Deep-Dive Methodology & Deliverables →
+                      </Link>
+                    )}
                   </div>
                 </div>
               );

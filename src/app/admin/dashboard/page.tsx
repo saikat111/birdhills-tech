@@ -8,14 +8,13 @@ import {
   Calendar,
   Briefcase,
   FileText,
-  Mail,
   ArrowUpRight,
   Sparkles,
   Clock,
-  Layers,
+  Image as ImageIcon,
   Server,
-  Settings,
 } from "lucide-react";
+import { BIRDHOST_URL } from "@/lib/whmcs";
 
 export const revalidate = 0;
 
@@ -25,15 +24,14 @@ export default async function AdminDashboardPage() {
     redirect("/admin/login");
   }
 
-  // Fetch KPI counts
   const [
     totalLeads,
     newLeads,
     totalBookings,
     totalProjects,
     totalPosts,
-    totalServices,
-    unreadMessages,
+    totalCmsPages,
+    totalMedia,
     recentLeads,
     recentBookings,
   ] = await Promise.all([
@@ -42,8 +40,8 @@ export default async function AdminDashboardPage() {
     prisma.booking.count(),
     prisma.project.count(),
     prisma.blogPost.count(),
-    prisma.service.count(),
-    prisma.contactMessage.count({ where: { read: false } }),
+    prisma.pageContent.count(),
+    prisma.media.count(),
     prisma.lead.findMany({
       orderBy: { createdAt: "desc" },
       take: 5,
@@ -72,27 +70,27 @@ export default async function AdminDashboardPage() {
       href: "/admin/bookings",
     },
     {
-      title: "Core Services",
-      value: totalServices,
-      badge: "Active Disciplines",
+      title: "CMS Pages Edited",
+      value: totalCmsPages,
+      badge: "WP Studio",
       badgeColor: "bg-[#070B14] text-[#D4AF37] border-[#C59B27]/30",
-      icon: Layers,
-      href: "/admin/services",
+      icon: FileText,
+      href: "/admin/content",
     },
     {
-      title: "Active Projects",
-      value: totalProjects,
-      badge: "Portfolio",
+      title: "Uploaded Images",
+      value: totalMedia,
+      badge: "Media Library",
+      badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+      icon: ImageIcon,
+      href: "/admin/media",
+    },
+    {
+      title: "Blog & Case Studies",
+      value: totalPosts + totalProjects,
+      badge: "Published",
       badgeColor: "bg-slate-100 text-slate-600 border-slate-200",
       icon: Briefcase,
-      href: "/admin/projects",
-    },
-    {
-      title: "Blog & Thought Leadership",
-      value: totalPosts,
-      badge: "Published Insights",
-      badgeColor: "bg-slate-100 text-slate-600 border-slate-200",
-      icon: FileText,
       href: "/admin/blog",
     },
   ];
@@ -104,28 +102,28 @@ export default async function AdminDashboardPage() {
         <div>
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#C59B27]/15 text-[#C59B27] border border-[#C59B27]/30">
-              Global Management Center
+              UAE Executive CMS &amp; Operations
             </span>
             <span className="text-xs text-[#667085]">Welcome back, {session.name}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B0F19] mt-1">
-            Executive Operations Dashboard
+            WordPress Studio &amp; Executive Dashboard
           </h1>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link
-            href="/admin/seo-tools"
-            className="px-3.5 py-2 bg-white border border-[#C59B27]/40 text-[#C59B27] hover:bg-[#FAF8F5] text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5"
+            href="/admin/media"
+            className="px-3.5 py-2 bg-white border border-[#E4E7EC] text-[#070B14] hover:border-[#C59B27] text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5"
           >
-            <Sparkles size={14} />
-            <span>SEO & AEO Suite</span>
+            <ImageIcon size={14} className="text-[#C59B27]" />
+            <span>Upload Media</span>
           </Link>
           <Link
-            href="/admin/leads"
-            className="px-4 py-2 bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] hover:brightness-105 text-white text-xs font-bold rounded-xl shadow-md shadow-[#C59B27]/20 transition-all inline-flex items-center gap-1.5"
+            href="/admin/content"
+            className="px-4 py-2 bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] hover:brightness-105 text-[#070B14] text-xs font-extrabold rounded-xl shadow-md shadow-[#C59B27]/20 transition-all inline-flex items-center gap-1.5"
           >
-            <Users size={14} />
-            <span>Manage Leads ({newLeads})</span>
+            <FileText size={14} />
+            <span>Edit Pages, Images &amp; SEO</span>
           </Link>
         </div>
       </div>
@@ -161,12 +159,11 @@ export default async function AdminDashboardPage() {
 
       {/* Activity Feeds */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left Column: Recent Leads & Inquiries */}
         <div className="lg:col-span-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-[#0B0F19] flex items-center gap-2">
               <Users size={18} className="text-[#C59B27]" />
-              <span>Latest Inquiries & Qualified Leads</span>
+              <span>Latest Inquiries &amp; Qualified Leads</span>
             </h2>
             <Link
               href="/admin/leads"
@@ -214,7 +211,6 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* Right Column: Recent Bookings */}
         <div className="lg:col-span-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-[#0B0F19] flex items-center gap-2">
@@ -263,33 +259,40 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* SEO Suite Callout & Quick CMS Jump Links */}
+      {/* WordPress Studio Promo + Quick Jump */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Featured SEO Suite Promo Card */}
         <div className="lg:col-span-5 rounded-3xl bg-[#070B14] p-6 text-white flex flex-col justify-between border border-[#C59B27]/30 shadow-md">
           <div>
             <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#C59B27]/20 text-[#D4AF37] border border-[#C59B27]/40 mb-3">
-              ENTERPRISE SEO & AEO STUDIO
+              WORDPRESS + YOAST SEO STUDIO
             </span>
             <h3 className="text-lg font-bold text-white mb-2">
-              Optimize for Google Maps & AI Engines
+              Edit Any Page, Image &amp; Meta Tag Visually
             </h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Test metadata pixel width, audit Answer Engine (AEO) citations for Perplexity & ChatGPT, and generate verified JSON-LD schema.
+              Update headlines, upload new hero or gallery photos directly from your computer, write rich content visually, create new landing pages, and inspect live Google snippets—with zero code.
             </p>
           </div>
-          <div className="pt-4 mt-4 border-t border-white/10">
+          <div className="pt-4 mt-4 border-t border-white/10 flex flex-wrap gap-2">
             <Link
-              href="/admin/seo-tools"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] text-white text-xs font-bold shadow-md hover:brightness-105 transition-all"
+              href="/admin/content"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] text-[#070B14] text-xs font-extrabold shadow-md hover:brightness-105 transition-all"
             >
               <Sparkles size={14} />
-              <span>Launch SEO & AEO Suite</span>
+              <span>Open Pages &amp; SEO Studio</span>
             </Link>
+            <a
+              href={BIRDHOST_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all"
+            >
+              <Server size={13} className="text-[#D4AF37]" />
+              <span>BirdHost.cloud ↗</span>
+            </a>
           </div>
         </div>
 
-        {/* Quick CMS Jump Actions */}
         <div className="lg:col-span-7 p-6 rounded-3xl bg-white border border-[#E4E7EC] shadow-2xs flex flex-col justify-between">
           <div>
             <h3 className="text-sm font-bold text-[#0B0F19] uppercase tracking-wider mb-4">
@@ -297,24 +300,24 @@ export default async function AdminDashboardPage() {
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-semibold">
               <Link
-                href="/admin/services"
+                href="/admin/content"
                 className="p-3 rounded-xl bg-[#FAF8F5] hover:bg-[#C59B27]/10 hover:text-[#C59B27] border border-[#E4E7EC] transition-colors flex items-center justify-between"
               >
-                <span>Edit 9 Services</span>
+                <span>Pages &amp; SEO</span>
+                <ArrowUpRight size={14} />
+              </Link>
+              <Link
+                href="/admin/media"
+                className="p-3 rounded-xl bg-[#FAF8F5] hover:bg-[#C59B27]/10 hover:text-[#C59B27] border border-[#E4E7EC] transition-colors flex items-center justify-between"
+              >
+                <span>Media Upload</span>
                 <ArrowUpRight size={14} />
               </Link>
               <Link
                 href="/admin/blog"
                 className="p-3 rounded-xl bg-[#FAF8F5] hover:bg-[#C59B27]/10 hover:text-[#C59B27] border border-[#E4E7EC] transition-colors flex items-center justify-between"
               >
-                <span>Write Article</span>
-                <ArrowUpRight size={14} />
-              </Link>
-              <Link
-                href="/admin/hosting"
-                className="p-3 rounded-xl bg-[#FAF8F5] hover:bg-[#C59B27]/10 hover:text-[#C59B27] border border-[#E4E7EC] transition-colors flex items-center justify-between"
-              >
-                <span>Hosting & Plans</span>
+                <span>Blog Articles</span>
                 <ArrowUpRight size={14} />
               </Link>
               <Link
@@ -341,8 +344,8 @@ export default async function AdminDashboardPage() {
             </div>
           </div>
           <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-[#667085]">
-            <span>Bird Hills Tech Enterprise CMS</span>
-            <span className="font-mono text-[11px] text-[#C59B27]">v2.4 Production</span>
+            <span>Bird Hills Tech Enterprise WordPress-Style CMS</span>
+            <span className="font-mono text-[11px] text-[#C59B27]">v3.0 Studio</span>
           </div>
         </div>
       </div>

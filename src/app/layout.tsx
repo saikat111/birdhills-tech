@@ -6,6 +6,7 @@ import Footer from "@/components/common/Footer";
 import FloatingChatbot from "@/components/common/FloatingChatbot";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
 import NavigationProgress from "@/components/common/NavigationProgress";
+import AdminEditBar from "@/components/common/AdminEditBar";
 import { getSiteSettings } from "@/lib/settings";
 
 const geistSans = Geist({
@@ -187,6 +188,7 @@ export default async function RootLayout({
         <Footer settings={settings} />
         <FloatingChatbot settings={settings} />
         <WhatsAppButton whatsappNumber={settings.whatsapp} />
+        <AdminEditBar />
       </body>
     </html>
   );

@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getAdminSessionFromRequest } from "@/lib/auth";
+import { getActiveRegion, normalizePageSlug } from "@/lib/cms";
 
-export async function GET(req: NextRequest) {
+export const dynamic = "force-dynamic";
+
+export async function GET() {
   const pages = await prisma.pageContent.findMany({
     orderBy: { updatedAt: "desc" },
   });
@@ -15,31 +19,99 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const body = await req.json();
-  const { slug, title, contentJson, seoTitle, seoDescription } = body;
+  try {
+    const body = await req.json();
+    const {
+      slug,
+      title,
+      siteScope = getActiveRegion(),
+      contentJson,
+      data,
+      seoTitle,
+      seoDescription,
+    } = body;
 
-  if (!slug || !title) {
-    return NextResponse.json({ error: "Slug and title are required" }, { status: 400 });
+    if (!slug || !title) {
+      return NextResponse.json({ error: "Slug and title are required" }, { status: 400 });
+    }
+
+    const cleanSlug = normalizePageSlug(slug).replace(/^(ae:|global:)/, "");
+    const payloadJson =
+      typeof contentJson === "string" ? contentJson : JSON.stringify(data || contentJson || {});
+
+    const scopesToSave: ("ae" | "global")[] =
+      siteScope === "both" ? ["ae", "global"] : [siteScope === "global" ? "global" : "ae"];
+
+    const savedPages = [];
+
+    for (const scope of scopesToSave) {
+      const dbSlug = `${scope}:${cleanSlug}`;
+      const page = await prisma.pageContent.upsert({
+        where: { slug: dbSlug },
+        update: {
+          title,
+          contentJson: payloadJson,
+          seoTitle: seoTitle || null,
+          seoDescription: seoDescription || null,
+        },
+        create: {
+          slug: dbSlug,
+          title,
+          contentJson: payloadJson,
+          seoTitle: seoTitle || null,
+          seoDescription: seoDescription || null,
+        },
+      });
+      savedPages.push(page);
+    }
+
+    // Revalidate affected frontend paths immediately
+    try {
+      const publicPath =
+        cleanSlug === "homepage"
+          ? "/"
+          : cleanSlug.startsWith("page:")
+          ? `/${cleanSlug.replace(/^page:/, "")}`
+          : `/${cleanSlug}`;
+
+      revalidatePath(publicPath);
+      revalidatePath("/");
+      revalidatePath("/sitemap.xml");
+    } catch {}
+
+    return NextResponse.json({
+      success: true,
+      page: savedPages[0],
+      savedScopes: scopesToSave,
+    });
+  } catch (err: any) {
+    console.error("Failed saving CMS page:", err);
+    return NextResponse.json({ error: err?.message || "Failed to save page" }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  const session = await getAdminSessionFromRequest(req);
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const normalizedSlug = slug.toLowerCase().replace(/\s+/g, "-");
+  try {
+    const { searchParams } = new URL(req.url);
+    const dbSlug = searchParams.get("slug");
+    if (!dbSlug) {
+      return NextResponse.json({ error: "Slug is required" }, { status: 400 });
+    }
 
-  const page = await prisma.pageContent.upsert({
-    where: { slug: normalizedSlug },
-    update: {
-      title,
-      contentJson: typeof contentJson === "string" ? contentJson : JSON.stringify(contentJson || {}),
-      seoTitle: seoTitle || null,
-      seoDescription: seoDescription || null,
-    },
-    create: {
-      slug: normalizedSlug,
-      title,
-      contentJson: typeof contentJson === "string" ? contentJson : JSON.stringify(contentJson || {}),
-      seoTitle: seoTitle || null,
-      seoDescription: seoDescription || null,
-    },
-  });
+    await prisma.pageContent.delete({
+      where: { slug: dbSlug },
+    });
 
-  return NextResponse.json({ success: true, page });
+    revalidatePath("/");
+    revalidatePath("/sitemap.xml");
+
+    return NextResponse.json({ success: true });
+  } catch (err: any) {
+    return NextResponse.json({ error: err?.message || "Delete failed" }, { status: 500 });
+  }
 }

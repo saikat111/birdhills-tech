@@ -25,6 +25,8 @@ import {
 } from "lucide-react";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import CmsRichContent from "@/components/common/CmsRichContent";
+import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
 
 // Service specific problem/approach database for all 9 official services
 const serviceDetails: Record<
@@ -436,6 +438,8 @@ export async function generateStaticParams() {
   return Object.keys(serviceDetails).map((slug) => ({ slug }));
 }
 
+export const revalidate = 60;
+
 export async function generateMetadata({
   params,
 }: {
@@ -443,30 +447,32 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const targetSlug = slugAliases[slug] || slug;
+  let fallbackTitle = "";
+  let fallbackDescription = "";
+  const imagery = serviceImagery[targetSlug] || serviceImagery["web-development"];
+
   try {
     const service = await prisma.service.findUnique({ where: { slug: targetSlug } });
-
     if (service) {
-      return {
-        title: service.seoTitle || `${service.title} | Bird Hills Tech`,
-        description: service.seoDescription || service.shortDesc,
-        alternates: {
-          canonical: `https://birdhillstech.com/services/${service.slug}`,
-        },
-      };
+      fallbackTitle = service.seoTitle || `${service.title} | Bird Hills Tech Dubai`;
+      fallbackDescription = service.seoDescription || service.shortDesc;
     }
-  } catch {
-    // fallback
+  } catch {}
+
+  if (!fallbackTitle) {
+    const fallback = getFallbackService(targetSlug);
+    fallbackTitle = fallback.seoTitle || `${fallback.title} | Bird Hills Tech Dubai`;
+    fallbackDescription = fallback.seoDescription || fallback.shortDesc;
   }
 
-  const fallback = getFallbackService(targetSlug);
-  return {
-    title: fallback.seoTitle || `${fallback.title} | Bird Hills Tech`,
-    description: fallback.seoDescription || fallback.shortDesc,
-    alternates: {
-      canonical: `https://birdhillstech.com/services/${targetSlug}`,
-    },
-  };
+  return buildManagedMetadata({
+    slug: `services/${targetSlug}`,
+    fallbackTitle,
+    fallbackDescription,
+    fallbackImage: imagery.image,
+    canonicalPath: `/services/${targetSlug}`,
+    region: "ae",
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -508,6 +514,7 @@ export default async function ServiceDetailPage({
 
   const imagery = serviceImagery[targetSlug] || serviceImagery["web-development"];
   const detail = serviceDetails[targetSlug] || serviceDetails["web-development"];
+  const cmsData = await getManagedPageData(`services/${targetSlug}`, "ae");
 
   // Parse JSON data safely
   let features: string[] = [];
@@ -543,8 +550,8 @@ export default async function ServiceDetailPage({
         {/* Full-Bleed High-Res Service Background */}
         <div className="absolute inset-0 z-0">
           <Image
-            src={imagery.image}
-            alt={`${service.title} engineering and digital solutions`}
+            src={cmsData?.heroImage || imagery.image}
+            alt={cmsData?.heroHeadline || `${service.title} engineering and digital solutions`}
             fill
             priority
             sizes="100vw"
@@ -574,7 +581,7 @@ export default async function ServiceDetailPage({
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#C59B27]/20 text-[#D4AF37] border border-[#C59B27]/40">
                   <Sparkles size={13} />
-                  {service.category} DISCIPLINE
+                  {cmsData?.heroEyebrow || `${service.category} DISCIPLINE`}
                 </span>
                 <span className="px-3.5 py-1 rounded-full text-xs font-extrabold bg-[#070B14] text-[#D4AF37] border border-[#C59B27]/40">
                   {imagery.priceAed || imagery.priceUsd}
@@ -585,11 +592,11 @@ export default async function ServiceDetailPage({
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-                {service.title}
+                {cmsData?.heroHeadline || service.title}
               </h1>
 
               <p className="text-lg sm:text-xl text-slate-200 leading-relaxed font-normal max-w-2xl drop-shadow-sm">
-                {service.fullDesc}
+                {cmsData?.heroSubcopy || service.fullDesc}
               </p>
 
               {/* Dual Action Buttons */}
@@ -646,6 +653,9 @@ export default async function ServiceDetailPage({
           </div>
         </div>
       </section>
+
+      {/* 1.5 CLIENT-EDITED RICH VISUAL CONTENT / UPLOADED IMAGES */}
+      <CmsRichContent data={cmsData} theme="light" />
 
       {/* 2. THE CHALLENGE & OUR APPROACH */}
       <section className="py-20 bg-white">

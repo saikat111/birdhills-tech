@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import {
   FileText,
-  Edit3,
   Save,
   CheckCircle2,
   AlertCircle,
@@ -12,10 +11,22 @@ import {
   Trash2,
   Globe,
   Sparkles,
-  Info,
+  Search,
+  Image as ImageIcon,
+  Monitor,
+  Smartphone,
+  HelpCircle,
+  RotateCcw,
+  Check,
+  X,
+  Share2,
+  Sliders,
 } from "lucide-react";
+import type { PageRegistryEntry, ManagedFaqItem, ManagedImageBlock, SiteRegion } from "@/lib/cms";
+import WordPressVisualEditor from "./WordPressVisualEditor";
+import MediaPickerModal from "./MediaPickerModal";
 
-interface PageContentItem {
+interface DbPageRecord {
   id: string;
   slug: string;
   title: string;
@@ -26,129 +37,230 @@ interface PageContentItem {
 }
 
 interface ContentClientProps {
-  initialPages: PageContentItem[];
+  initialPages: DbPageRecord[];
+  registryPages: PageRegistryEntry[];
+  defaultRegion: SiteRegion;
+  initialEditSlug?: string;
 }
 
-const DEFAULT_PAGES = [
-  {
-    slug: "homepage",
-    title: "Homepage Copy & Hero",
-    seoTitle: "Bird Hills Tech | Technology × Creative × Growth",
-    seoDescription: "Global technology, creative and digital growth firm. We combine custom web development, software engineering, and performance marketing.",
-    contentJson: JSON.stringify(
-      {
-        heroEyebrow: "TECHNOLOGY × CREATIVE × GROWTH",
-        heroHeadline: "Your Global Digital Growth Partner",
-        heroSubcopy:
-          "We combine web development, creative design and digital marketing to build powerful digital experiences and measurable business growth.",
-        trustStatement:
-          "Helping ambitious enterprise and international businesses build, launch and scale digital operations.",
-        globalHeading: "Engineered Globally. Built for an ambitious tomorrow.",
-        globalSubcopy:
-          "Operating globally, Bird Hills Tech works with ambitious businesses to create modern digital experiences combining technology, creativity and measurable growth.",
-        ctaHeadline: "Let's Build Something Exceptional Together",
-        ctaSubcopy:
-          "Schedule a consultation with our technology and growth directors to discuss your product, platform, or expansion.",
-      },
-      null,
-      2
-    ),
-  },
-  {
-    slug: "about",
-    title: "About Us & Corporate Philosophy",
-    seoTitle: "About Bird Hills Tech | Technology & Creative Agency",
-    seoDescription: "Learn about Bird Hills Tech, an enterprise firm uniting technology, creative design, and commercial growth.",
-    contentJson: JSON.stringify(
-      {
-        missionStatement:
-          "To engineer superior technology and creative digital assets that empower businesses worldwide to lead their markets.",
-        visionStatement:
-          "To be the premier digital growth architecture partner for leading enterprises globally.",
-        coreValues: [
-          "Engineering Rigor: No shortcuts or bloated templates.",
-          "Design Precision: Aesthetic excellence tailored to regional and global standards.",
-          "Measurable ROI: Technology that generates revenue and accelerates pipeline.",
-          "Client Transparency: Direct access to directors and dedicated technical teams.",
-        ],
-      },
-      null,
-      2
-    ),
-  },
-  {
-    slug: "contact",
-    title: "Contact Page Details",
-    seoTitle: "Contact Bird Hills Tech | Executive Consultation",
-    seoDescription: "Get in touch with Bird Hills Tech. Connect with our corporate advisory team or schedule an executive strategy session.",
-    contentJson: JSON.stringify(
-      {
-        officeAddress: "Global Operations & Technology Headquarters",
-        businessHours: "Monday – Friday: 9:00 AM – 6:00 PM",
-        phoneHotline: "+971 52 440 5785",
-        whatsappHotline: "+971 52 440 5785",
-        emailInquiries: "contact@birdhillstech.com",
-        responseCommitment: "All commercial inquiries receive director response within 2 hours during active business hours.",
-      },
-      null,
-      2
-    ),
-  },
-];
+interface EditorFormState {
+  title: string;
+  status: "published" | "draft";
+  isCustomPage: boolean;
+  heroEyebrow: string;
+  heroHeadline: string;
+  heroSubcopy: string;
+  heroImage: string;
+  secondaryImage: string;
+  bodyHtml: string;
+  ctaText: string;
+  ctaLink: string;
+  galleryImages: ManagedImageBlock[];
+  faqs: ManagedFaqItem[];
+  seoTitle: string;
+  seoDescription: string;
+  focusKeyword: string;
+  keywords: string;
+  canonicalUrl: string;
+  robots: "index, follow" | "noindex, follow" | "noindex, nofollow";
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: string;
+}
 
-export function ContentClient({ initialPages }: ContentClientProps) {
-  const [pages, setPages] = useState<PageContentItem[]>(
-    initialPages.length > 0
-      ? initialPages
-      : (DEFAULT_PAGES as unknown as PageContentItem[])
+function buildInitialForm(
+  cleanSlug: string,
+  siteScope: SiteRegion,
+  dbRecords: DbPageRecord[],
+  registryPages: PageRegistryEntry[]
+): EditorFormState {
+  const scopedKey = `${siteScope}:${cleanSlug}`;
+  const dbMatch =
+    dbRecords.find((p) => p.slug === scopedKey) || dbRecords.find((p) => p.slug === cleanSlug);
+  const reg = registryPages.find((r) => r.slug === cleanSlug);
+
+  let parsed: Record<string, any> = {};
+  if (dbMatch?.contentJson) {
+    try {
+      parsed = JSON.parse(dbMatch.contentJson);
+    } catch {
+      parsed = {};
+    }
+  }
+
+  return {
+    title: dbMatch?.title || reg?.title || cleanSlug.replace(/^page:/, "").replace(/-/g, " "),
+    status: parsed.status === "draft" ? "draft" : "published",
+    isCustomPage: Boolean(parsed.isCustomPage) || cleanSlug.startsWith("page:"),
+    heroEyebrow: parsed.heroEyebrow || "",
+    heroHeadline: parsed.heroHeadline || reg?.defaultHeadline || "",
+    heroSubcopy: parsed.heroSubcopy || "",
+    heroImage: parsed.heroImage || reg?.defaultHeroImage || "",
+    secondaryImage: parsed.secondaryImage || "",
+    bodyHtml: parsed.bodyHtml || "",
+    ctaText: parsed.ctaText || "",
+    ctaLink: parsed.ctaLink || "",
+    galleryImages: Array.isArray(parsed.galleryImages) ? parsed.galleryImages : [],
+    faqs: Array.isArray(parsed.faqs) ? parsed.faqs : [],
+    seoTitle: dbMatch?.seoTitle || parsed.seoTitle || reg?.defaultSeoTitle || "",
+    seoDescription:
+      dbMatch?.seoDescription || parsed.seoDescription || reg?.defaultSeoDescription || "",
+    focusKeyword: parsed.focusKeyword || "",
+    keywords: parsed.keywords || "",
+    canonicalUrl: parsed.canonicalUrl || "",
+    robots: parsed.robots || "index, follow",
+    ogTitle: parsed.ogTitle || "",
+    ogDescription: parsed.ogDescription || "",
+    ogImage: parsed.ogImage || "",
+  };
+}
+
+export function ContentClient({
+  initialPages,
+  registryPages,
+  defaultRegion,
+  initialEditSlug,
+}: ContentClientProps) {
+  const [dbRecords, setDbRecords] = useState<DbPageRecord[]>(initialPages);
+  const [siteScope, setSiteScope] = useState<SiteRegion>(defaultRegion);
+  const [saveTarget, setSaveTarget] = useState<"current" | "both">("current");
+  const [groupFilter, setGroupFilter] = useState<
+    "All" | "Core Pages" | "Services" | "Sub-Services" | "Custom Pages"
+  >("All");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const normalizedInitial =
+    initialEditSlug?.replace(/^\/+/, "") || "homepage";
+
+  const [activeSlug, setActiveSlug] = useState<string>(normalizedInitial);
+  const [form, setForm] = useState<EditorFormState>(() =>
+    buildInitialForm(normalizedInitial, defaultRegion, initialPages, registryPages)
   );
-
-  const [activeSlug, setActiveSlug] = useState<string>(
-    initialPages[0]?.slug || DEFAULT_PAGES[0].slug
-  );
-
-  const activePage = pages.find((p) => p.slug === activeSlug) || pages[0];
-
-  const [form, setForm] = useState({
-    title: activePage?.title || "",
-    contentRaw: activePage?.contentJson || "{}",
-    seoTitle: activePage?.seoTitle || "",
-    seoDescription: activePage?.seoDescription || "",
-  });
 
   const [isSaving, setIsSaving] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [serpMode, setSerpMode] = useState<"desktop" | "mobile">("desktop");
 
-  const handleSelectPage = (slug: string) => {
-    const selected = pages.find((p) => p.slug === slug);
-    if (selected) {
-      setActiveSlug(slug);
-      setForm({
-        title: selected.title,
-        contentRaw: selected.contentJson,
-        seoTitle: selected.seoTitle || "",
-        seoDescription: selected.seoDescription || "",
-      });
-      setSuccessMessage(null);
-      setErrorMessage(null);
-    }
+  // New Custom Page Modal
+  const [isNewPageOpen, setIsNewPageOpen] = useState(false);
+  const [newPageTitle, setNewPageTitle] = useState("");
+  const [newPageSlug, setNewPageSlug] = useState("");
+
+  // Media Picker target
+  const [mediaTarget, setMediaTarget] = useState<
+    null | "heroImage" | "secondaryImage" | "ogImage" | "newGallery"
+  >(null);
+
+  // Build combined page list (Registry + Custom Pages saved in DB)
+  const customPagesList = useMemo(() => {
+    const map = new Map<string, PageRegistryEntry>();
+    dbRecords.forEach((rec) => {
+      const clean = rec.slug.replace(/^(ae:|global:)/, "");
+      if (clean.startsWith("page:") && !map.has(clean)) {
+        const publicSlug = clean.replace(/^page:/, "");
+        map.set(clean, {
+          slug: clean,
+          publicPath: `/${publicSlug}`,
+          title: rec.title,
+          group: "Custom Pages" as any,
+        });
+      }
+    });
+    return Array.from(map.values());
+  }, [dbRecords]);
+
+  const allPages = useMemo(() => {
+    return [...customPagesList, ...registryPages];
+  }, [customPagesList, registryPages]);
+
+  const filteredPages = useMemo(() => {
+    return allPages.filter((p) => {
+      const matchesGroup =
+        groupFilter === "All" ||
+        (groupFilter === "Custom Pages" ? (p.group as string) === "Custom Pages" : p.group === groupFilter);
+      const matchesSearch =
+        !searchQuery.trim() ||
+        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.publicPath.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesGroup && matchesSearch;
+    });
+  }, [allPages, groupFilter, searchQuery]);
+
+  const selectPage = (slug: string, nextScope: SiteRegion = siteScope) => {
+    setActiveSlug(slug);
+    setForm(buildInitialForm(slug, nextScope, dbRecords, allPages));
+    setSuccessMessage(null);
+    setErrorMessage(null);
   };
 
-  const handleSave = async (e: React.FormEvent) => {
+  const handleScopeSwitch = (nextScope: SiteRegion) => {
+    setSiteScope(nextScope);
+    setForm(buildInitialForm(activeSlug, nextScope, dbRecords, allPages));
+  };
+
+  const handleCopyOtherSite = () => {
+    const other: SiteRegion = siteScope === "ae" ? "global" : "ae";
+    const otherForm = buildInitialForm(activeSlug, other, dbRecords, allPages);
+    setForm(otherForm);
+    setSuccessMessage(
+      `Loaded content from ${other === "ae" ? "UAE" : "Global"} into editor. Click Publish/Save to commit.`
+    );
+  };
+
+  const handleCreateCustomPage = async (e: React.FormEvent) => {
     e.preventDefault();
+    const clean = newPageSlug
+      .trim()
+      .toLowerCase()
+      .replace(/^\/+|\/+$/g, "")
+      .replace(/[^a-z0-9-]+/g, "-");
+    if (!newPageTitle.trim() || !clean) return;
+
+    const fullSlug = `page:${clean}`;
+    setIsNewPageOpen(false);
+    setActiveSlug(fullSlug);
+    setForm({
+      ...buildInitialForm(fullSlug, siteScope, dbRecords, allPages),
+      title: newPageTitle.trim(),
+      isCustomPage: true,
+      heroHeadline: newPageTitle.trim(),
+      seoTitle: `${newPageTitle.trim()} | Bird Hills Tech`,
+      bodyHtml: `<h2>${newPageTitle.trim()}</h2><p>Write your custom page content here, or click <strong>Add Media</strong> above to upload images.</p>`,
+    });
+    setNewPageTitle("");
+    setNewPageSlug("");
+  };
+
+  const handleSave = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
     setIsSaving(true);
     setSuccessMessage(null);
     setErrorMessage(null);
 
-    // Validate JSON
-    try {
-      JSON.parse(form.contentRaw);
-    } catch {
-      setErrorMessage("Content must be valid JSON format.");
-      setIsSaving(false);
-      return;
-    }
+    const payloadData = {
+      status: form.status,
+      isCustomPage: form.isCustomPage || activeSlug.startsWith("page:"),
+      heroEyebrow: form.heroEyebrow,
+      heroHeadline: form.heroHeadline,
+      heroSubcopy: form.heroSubcopy,
+      heroImage: form.heroImage,
+      secondaryImage: form.secondaryImage,
+      bodyHtml: form.bodyHtml,
+      ctaText: form.ctaText,
+      ctaLink: form.ctaLink,
+      galleryImages: form.galleryImages,
+      faqs: form.faqs,
+      seoTitle: form.seoTitle,
+      seoDescription: form.seoDescription,
+      focusKeyword: form.focusKeyword,
+      keywords: form.keywords,
+      canonicalUrl: form.canonicalUrl,
+      robots: form.robots,
+      ogTitle: form.ogTitle,
+      ogDescription: form.ogDescription,
+      ogImage: form.ogImage,
+    };
 
     try {
       const res = await fetch("/api/admin/content", {
@@ -157,201 +269,1013 @@ export function ContentClient({ initialPages }: ContentClientProps) {
         body: JSON.stringify({
           slug: activeSlug,
           title: form.title,
-          contentJson: form.contentRaw,
+          siteScope: saveTarget === "both" ? "both" : siteScope,
+          data: payloadData,
           seoTitle: form.seoTitle,
           seoDescription: form.seoDescription,
         }),
       });
 
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to update content");
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || "Failed to save page");
 
-      setPages((prev) => {
-        const existingIdx = prev.findIndex((p) => p.slug === activeSlug);
-        if (existingIdx >= 0) {
-          const updated = [...prev];
-          updated[existingIdx] = data.page;
-          return updated;
+      const savedScopes: SiteRegion[] = result.savedScopes || [siteScope];
+      setDbRecords((prev) => {
+        let updated = [...prev];
+        for (const sc of savedScopes) {
+          const key = `${sc}:${activeSlug}`;
+          const newRec: DbPageRecord = {
+            ...(result.page || {}),
+            slug: key,
+            title: form.title,
+            contentJson: JSON.stringify(payloadData),
+            seoTitle: form.seoTitle,
+            seoDescription: form.seoDescription,
+            updatedAt: new Date().toISOString(),
+          };
+          const idx = updated.findIndex((p) => p.slug === key);
+          if (idx >= 0) updated[idx] = newRec;
+          else updated = [newRec, ...updated];
         }
-        return [...prev, data.page];
+        return updated;
       });
 
-      setSuccessMessage(`Page content for "${activeSlug}" updated successfully!`);
-      setTimeout(() => setSuccessMessage(null), 4000);
+      setSuccessMessage(
+        `Published "${form.title}" live (${
+          saveTarget === "both"
+            ? "UAE + Global"
+            : siteScope === "ae"
+            ? "UAE ae.birdhillstech.com"
+            : "Global birdhillstech.com"
+        })!`
+      );
+      setTimeout(() => setSuccessMessage(null), 5000);
     } catch (err: any) {
-      setErrorMessage(err.message || "An error occurred while saving.");
+      setErrorMessage(err.message || "Error saving changes.");
     } finally {
       setIsSaving(false);
     }
   };
 
+  const handleDeleteOrReset = async () => {
+    const dbKey = `${siteScope}:${activeSlug}`;
+    const exists = dbRecords.some((r) => r.slug === dbKey);
+    if (!exists) return;
+    if (
+      !confirm(
+        form.isCustomPage
+          ? `Delete custom page "${form.title}" permanently?`
+          : `Reset "${form.title}" back to its default built-in template?`
+      )
+    ) {
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/admin/content?slug=${encodeURIComponent(dbKey)}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) throw new Error("Failed");
+      const nextRecords = dbRecords.filter((r) => r.slug !== dbKey);
+      setDbRecords(nextRecords);
+      if (form.isCustomPage) {
+        setActiveSlug("homepage");
+        setForm(buildInitialForm("homepage", siteScope, nextRecords, allPages));
+      } else {
+        setForm(buildInitialForm(activeSlug, siteScope, nextRecords, allPages));
+      }
+      setSuccessMessage("Page reverted cleanly.");
+    } catch {
+      setErrorMessage("Could not delete or reset page.");
+    }
+  };
+
+  // Yoast / RankMath Live SEO Score Calculations
+  const seoTitleLen = form.seoTitle.trim().length;
+  const seoDescLen = form.seoDescription.trim().length;
+  const bodyPlain = form.bodyHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const focusKw = form.focusKeyword.trim().toLowerCase();
+
+  const seoChecks = [
+    {
+      label: "SEO Title length (45-65 chars optimal)",
+      ok: seoTitleLen >= 35 && seoTitleLen <= 68,
+    },
+    {
+      label: "Meta Description length (120-165 chars optimal)",
+      ok: seoDescLen >= 100 && seoDescLen <= 170,
+    },
+    {
+      label: "Featured / Hero or OG Social Image set",
+      ok: Boolean(form.ogImage || form.heroImage),
+    },
+    {
+      label: focusKw ? `Focus keyword "${focusKw}" in SEO Title` : "Add a Focus Keyword to audit",
+      ok: Boolean(focusKw && form.seoTitle.toLowerCase().includes(focusKw)),
+    },
+    {
+      label: focusKw
+        ? `Focus keyword "${focusKw}" in Meta Description & H1`
+        : "Focus keyword present in H1 Headline",
+      ok: Boolean(
+        focusKw &&
+          (form.seoDescription.toLowerCase().includes(focusKw) ||
+            form.heroHeadline.toLowerCase().includes(focusKw))
+      ),
+    },
+    {
+      label: "Custom Visual Content or Copy edited",
+      ok: bodyPlain.length > 40 || form.heroHeadline.length > 10,
+    },
+  ];
+  const passedCount = seoChecks.filter((c) => c.ok).length;
+  const seoScore = Math.round((passedCount / seoChecks.length) * 100);
+
+  const liveDomain = siteScope === "ae" ? "https://ae.birdhillstech.com" : "https://birdhillstech.com";
+  const publicPath =
+    activeSlug === "homepage"
+      ? "/"
+      : activeSlug.startsWith("page:")
+      ? `/${activeSlug.replace(/^page:/, "")}`
+      : `/${activeSlug}`;
+  const liveFullUrl = `${liveDomain}${publicPath === "/" ? "" : publicPath}`;
+
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4E7EC]">
+      {/* Top Executive WordPress Studio Header */}
+      <div className="bg-[#070B14] text-white rounded-3xl p-5 sm:p-6 border border-[#C59B27]/40 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#070B14]">
-            Website Page Content
+          <div className="flex items-center gap-2">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40">
+              WordPress + Yoast SEO Studio
+            </span>
+            <span className="text-[11px] text-slate-400">
+              Visual Content, Image Upload &amp; Live Metadata Control
+            </span>
+          </div>
+          <h1 className="text-xl sm:text-2xl font-extrabold mt-1">
+            Pages, Visual Images &amp; SEO Manager
           </h1>
-          <p className="text-xs sm:text-sm text-[#667085] mt-1">
-            Edit live headline copy, value statements, and metadata across website pages.
-          </p>
+        </div>
+
+        {/* Site Switcher + Add New Page */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="inline-flex rounded-xl bg-white/10 p-1 border border-white/15">
+            <button
+              type="button"
+              onClick={() => handleScopeSwitch("ae")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                siteScope === "ae"
+                  ? "bg-[#D4AF37] text-[#070B14]"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              UAE (ae.)
+            </button>
+            <button
+              type="button"
+              onClick={() => handleScopeSwitch("global")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                siteScope === "global"
+                  ? "bg-[#D4AF37] text-[#070B14]"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              Global (.com)
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsNewPageOpen(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition-colors cursor-pointer"
+          >
+            <Plus size={15} />
+            <span>Add New Page</span>
+          </button>
         </div>
       </div>
 
-      {/* Main Grid: Sidebar + Editor */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Column: Page Selection */}
-        <div className="lg:col-span-4 space-y-2">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#667085] px-2 mb-1">
-            Editable Page Sections
+      {/* Notifications */}
+      {successMessage && (
+        <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-2 text-xs font-semibold text-emerald-800 shadow-2xs">
+          <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+          <span>{successMessage}</span>
+        </div>
+      )}
+      {errorMessage && (
+        <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl flex items-center gap-2 text-xs font-semibold text-rose-800 shadow-2xs">
+          <AlertCircle size={16} className="text-rose-600 shrink-0" />
+          <span>{errorMessage}</span>
+        </div>
+      )}
+
+      {/* Main Layout: Page Selector + WordPress Editor Canvas + Yoast Sidebar */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        {/* LEFT COLUMN (3 cols): Page Directory */}
+        <div className="xl:col-span-3 bg-white rounded-2xl border border-[#E4E7EC] p-4 shadow-2xs space-y-3 xl:sticky xl:top-6">
+          <div className="relative">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search pages or URLs..."
+              className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#E4E7EC] bg-[#F8FAFC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+            />
           </div>
-          {pages.map((p) => {
-            const isSelected = p.slug === activeSlug;
-            return (
-              <button
-                key={p.slug}
-                type="button"
-                onClick={() => handleSelectPage(p.slug)}
-                className={`w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between ${
-                  isSelected
-                    ? "bg-[#C59B27] text-white border-[#C59B27] shadow-sm"
-                    : "bg-white border-[#E4E7EC] text-[#070B14] hover:bg-[#F7F9FC]"
-                }`}
-              >
-                <div>
-                  <div className="text-xs font-bold">{p.title}</div>
+
+          {/* Filter Pills */}
+          <div className="flex flex-wrap gap-1">
+            {(["All", "Core Pages", "Services", "Sub-Services", "Custom Pages"] as const).map(
+              (grp) => (
+                <button
+                  key={grp}
+                  type="button"
+                  onClick={() => setGroupFilter(grp)}
+                  className={`px-2 py-1 rounded-lg text-[10px] font-bold transition-colors cursor-pointer ${
+                    groupFilter === grp
+                      ? "bg-[#070B14] text-[#D4AF37]"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }`}
+                >
+                  {grp}
+                </button>
+              )
+            )}
+          </div>
+
+          {/* Scrollable Page List */}
+          <div className="max-h-[460px] overflow-y-auto space-y-1.5 pr-1">
+            {filteredPages.map((p) => {
+              const isSelected = p.slug === activeSlug;
+              const isCustomized = dbRecords.some(
+                (r) => r.slug === `${siteScope}:${p.slug}` || r.slug === p.slug
+              );
+              return (
+                <button
+                  key={p.slug}
+                  type="button"
+                  onClick={() => selectPage(p.slug)}
+                  className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
+                    isSelected
+                      ? "bg-[#070B14] text-white border-[#C59B27] shadow-sm"
+                      : "bg-white border-[#E4E7EC] hover:bg-[#FAF8F5] text-[#070B14]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold truncate">{p.title}</span>
+                    {isCustomized && (
+                      <span
+                        className="w-2 h-2 rounded-full bg-emerald-400 shrink-0"
+                        title="Customized in DB"
+                      />
+                    )}
+                  </div>
                   <div
-                    className={`text-[10px] font-mono mt-0.5 ${
-                      isSelected ? "text-blue-100" : "text-slate-400"
+                    className={`text-[10px] font-mono truncate mt-0.5 ${
+                      isSelected ? "text-[#D4AF37]" : "text-slate-400"
                     }`}
                   >
-                    /{p.slug === "homepage" ? "" : p.slug}
+                    {p.publicPath}
                   </div>
-                </div>
-                <Edit3 size={15} className={isSelected ? "text-white" : "text-slate-400"} />
-              </button>
-            );
-          })}
-
-          <div className="p-4 bg-blue-50/70 rounded-2xl border border-blue-200 mt-4 text-xs text-blue-900 leading-relaxed flex items-start gap-2.5">
-            <Info size={16} className="text-[#C59B27] shrink-0 mt-0.5" />
-            <div>
-              <strong>CMS Content Control:</strong> Updates made here are saved directly to the database and can be bound dynamically across page templates.
-            </div>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Right Column: Active Editor */}
-        <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-[#E4E7EC] shadow-2xs space-y-5">
-          <div className="flex items-center justify-between pb-4 border-b border-[#E4E7EC]">
+        {/* CENTER COLUMN (6 cols): WordPress Visual Page & Images Editor */}
+        <form onSubmit={handleSave} className="xl:col-span-6 space-y-5">
+          {/* Page Header & Hero Text Card */}
+          <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 sm:p-6 shadow-2xs space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E4E7EC]">
+              <div>
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#C59B27]">
+                  Editing Page ({siteScope === "ae" ? "UAE" : "Global"})
+                </div>
+                <div className="text-xs font-mono text-slate-500 mt-0.5">{liveFullUrl}</div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopyOtherSite}
+                  className="px-3 py-1.5 rounded-lg bg-[#FAF8F5] hover:bg-slate-100 border border-[#E4E7EC] text-[11px] font-bold text-[#070B14] cursor-pointer"
+                >
+                  Copy from {siteScope === "ae" ? "Global" : "UAE"}
+                </button>
+                <a
+                  href={liveFullUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#070B14] text-[#D4AF37] text-[11px] font-bold"
+                >
+                  <span>View Live</span>
+                  <ExternalLink size={12} />
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  Page Name (Admin Label)
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs font-semibold text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  Eyebrow Badge Text
+                </label>
+                <input
+                  type="text"
+                  value={form.heroEyebrow}
+                  onChange={(e) => setForm({ ...form, heroEyebrow: e.target.value })}
+                  placeholder="e.g. CUSTOM SOFTWARE · DUBAI"
+                  className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                />
+              </div>
+            </div>
+
             <div>
-              <h2 className="text-base font-bold text-[#070B14] flex items-center gap-2">
-                <FileText size={18} className="text-[#C59B27]" />
-                Editing: {activePage?.title}
-              </h2>
-              <span className="text-[10px] text-slate-400 font-mono">
-                Slug: /{activeSlug === "homepage" ? "" : activeSlug}
-              </span>
-            </div>
-
-            <a
-              href={activeSlug === "homepage" ? "/" : `/${activeSlug}`}
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs text-[#C59B27] hover:underline font-semibold inline-flex items-center gap-1"
-            >
-              View Page <ExternalLink size={13} />
-            </a>
-          </div>
-
-          {successMessage && (
-            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2 text-xs text-emerald-800">
-              <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-              <span>{successMessage}</span>
-            </div>
-          )}
-
-          {errorMessage && (
-            <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-center gap-2 text-xs text-rose-800">
-              <AlertCircle size={16} className="text-rose-600 shrink-0" />
-              <span>{errorMessage}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleSave} className="space-y-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Internal Page Name
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                Main H1 Headline (Appears at Top of Page)
               </label>
               <input
                 type="text"
-                required
-                value={form.title}
-                onChange={(e) => setForm({ ...form, title: e.target.value })}
-                className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                value={form.heroHeadline}
+                onChange={(e) => setForm({ ...form, heroHeadline: e.target.value })}
+                placeholder="Enter primary H1 heading..."
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E4E7EC] text-sm font-extrabold text-[#070B14] focus:outline-none focus:border-[#C59B27]"
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  SEO Meta Title Tag
-                </label>
-                <input
-                  type="text"
-                  value={form.seoTitle}
-                  onChange={(e) => setForm({ ...form, seoTitle: e.target.value })}
-                  placeholder="Appears in Google search results"
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
-                />
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                Hero Intro / Subtitle Copy
+              </label>
+              <textarea
+                rows={2}
+                value={form.heroSubcopy}
+                onChange={(e) => setForm({ ...form, heroSubcopy: e.target.value })}
+                placeholder="Compelling summary text shown under the H1 headline..."
+                className="w-full px-3.5 py-2 rounded-xl border border-[#E4E7EC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+              />
+            </div>
+          </div>
+
+          {/* All Page Images & Visual Banners Card */}
+          <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 sm:p-6 shadow-2xs space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ImageIcon size={17} className="text-[#C59B27]" />
+                <h2 className="text-sm font-extrabold text-[#070B14]">
+                  Page Images &amp; Direct Upload Manager
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMediaTarget("newGallery")}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FAF8F5] hover:bg-[#C59B27]/15 border border-[#C59B27]/40 text-[11px] font-bold text-[#070B14] cursor-pointer"
+              >
+                <Plus size={13} className="text-[#C59B27]" />
+                <span>Add Section Image</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Featured / Hero Image Slot */}
+              <div className="p-3.5 rounded-xl border border-[#E4E7EC] bg-[#F8FAFC] space-y-2.5">
+                <div className="flex items-center justify-between text-xs font-bold text-[#070B14]">
+                  <span>Hero / Featured Image</span>
+                  {form.heroImage && (
+                    <button
+                      type="button"
+                      onClick={() => setForm({ ...form, heroImage: "" })}
+                      className="text-[10px] text-rose-600 hover:underline cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-slate-900 border border-[#E4E7EC]">
+                  {form.heroImage ? (
+                    <img
+                      src={form.heroImage}
+                      alt="Hero preview"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-[11px] text-slate-400">
+                      Using default image
+                    </div>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMediaTarget("heroImage")}
+                  className="w-full py-2 rounded-lg bg-white hover:bg-[#FAF8F5] border border-[#C59B27]/40 text-xs font-bold text-[#070B14] cursor-pointer"
+                >
+                  Upload / Change Hero Image
+                </button>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  SEO Meta Description
-                </label>
-                <input
-                  type="text"
-                  value={form.seoDescription}
-                  onChange={(e) => setForm({ ...form, seoDescription: e.target.value })}
-                  placeholder="150-160 character snippet for search engines"
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
-                />
+              {/* Secondary Banner Image Slot */}
+              <div className="p-3.5 rounded-xl border border-[#E4E7EC] bg-[#F8FAFC] space-y-2.5">
+                <div className="flex items-center justify-between text-xs font-bold text-[#070B14]">
+                  <span>Secondary Section Banner</span>
+                  {form.secondaryImage && (
+                    <button
+                      type="button"
+                      onClick={() => setForm({ ...form, secondaryImage: "" })}
+                      className="text-[10px] text-rose-600 hover:underline cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-slate-900 border border-[#E4E7EC]">
+                  {form.secondaryImage ? (
+                    <img
+                      src={form.secondaryImage}
+                      alt="Secondary preview"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-[11px] text-slate-400">
+                      Optional visual banner
+                    </div>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMediaTarget("secondaryImage")}
+                  className="w-full py-2 rounded-lg bg-white hover:bg-[#FAF8F5] border border-[#E4E7EC] text-xs font-bold text-[#070B14] cursor-pointer"
+                >
+                  Upload / Pick Banner Image
+                </button>
+              </div>
+            </div>
+
+            {/* Extra Gallery Images Added to Page */}
+            {form.galleryImages.length > 0 && (
+              <div className="space-y-2.5 pt-2 border-t border-slate-100">
+                <div className="text-xs font-bold text-slate-700">
+                  Additional Visual Gallery Blocks ({form.galleryImages.length})
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {form.galleryImages.map((imgBlock, idx) => (
+                    <div
+                      key={imgBlock.id}
+                      className="p-3 rounded-xl border border-[#E4E7EC] bg-white flex gap-3 items-start"
+                    >
+                      <img
+                        src={imgBlock.url}
+                        alt={imgBlock.alt}
+                        className="w-20 h-16 object-cover rounded-lg border border-slate-200 shrink-0"
+                      />
+                      <div className="flex-1 min-w-0 space-y-1.5">
+                        <input
+                          type="text"
+                          value={imgBlock.label}
+                          onChange={(e) => {
+                            const updated = [...form.galleryImages];
+                            updated[idx] = { ...updated[idx], label: e.target.value };
+                            setForm({ ...form, galleryImages: updated });
+                          }}
+                          placeholder="Image heading/label"
+                          className="w-full px-2 py-1 rounded border border-[#E4E7EC] text-xs font-bold"
+                        />
+                        <input
+                          type="text"
+                          value={imgBlock.alt}
+                          onChange={(e) => {
+                            const updated = [...form.galleryImages];
+                            updated[idx] = { ...updated[idx], alt: e.target.value };
+                            setForm({ ...form, galleryImages: updated });
+                          }}
+                          placeholder="SEO Alt text"
+                          className="w-full px-2 py-1 rounded border border-[#E4E7EC] text-[11px]"
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setForm({
+                            ...form,
+                            galleryImages: form.galleryImages.filter((_, i) => i !== idx),
+                          })
+                        }
+                        className="p-1 text-rose-500 hover:bg-rose-50 rounded cursor-pointer"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* WordPress Visual WYSIWYG Content Editor */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between px-1">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#070B14] flex items-center gap-1.5">
+                <FileText size={14} className="text-[#C59B27]" />
+                <span>Visual Page Content Editor (WordPress Style)</span>
+              </label>
+              <span className="text-[11px] text-slate-500">
+                Supports direct image upload inside body
+              </span>
+            </div>
+
+            <WordPressVisualEditor
+              value={form.bodyHtml}
+              onChange={(html) => setForm((prev) => ({ ...prev, bodyHtml: html }))}
+            />
+          </div>
+
+          {/* Visual FAQ Schema Builder */}
+          <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 sm:p-6 shadow-2xs space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <HelpCircle size={17} className="text-[#C59B27]" />
+                <div>
+                  <h2 className="text-sm font-extrabold text-[#070B14]">
+                    Page FAQs &amp; JSON-LD Schema Builder
+                  </h2>
+                  <p className="text-[11px] text-slate-500">
+                    FAQs added here render cleanly and emit Google FAQPage Schema automatically.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setForm({
+                    ...form,
+                    faqs: [...form.faqs, { question: "", answer: "" }],
+                  })
+                }
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#C59B27]/40 text-xs font-bold text-[#070B14] cursor-pointer"
+              >
+                <Plus size={13} className="text-[#C59B27]" />
+                <span>Add FAQ</span>
+              </button>
+            </div>
+
+            {form.faqs.length === 0 ? (
+              <div className="text-xs text-slate-400 italic py-2">
+                No custom FAQs added for this page (default template FAQs will show if defined).
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {form.faqs.map((faq, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E4E7EC] space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-extrabold uppercase text-[#C59B27]">
+                        FAQ #{idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setForm({
+                            ...form,
+                            faqs: form.faqs.filter((_, i) => i !== idx),
+                          })
+                        }
+                        className="text-rose-500 hover:underline text-[11px] font-semibold cursor-pointer"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={faq.question}
+                      onChange={(e) => {
+                        const next = [...form.faqs];
+                        next[idx] = { ...next[idx], question: e.target.value };
+                        setForm({ ...form, faqs: next });
+                      }}
+                      placeholder="Question..."
+                      className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs font-bold"
+                    />
+                    <textarea
+                      rows={2}
+                      value={faq.answer}
+                      onChange={(e) => {
+                        const next = [...form.faqs];
+                        next[idx] = { ...next[idx], answer: e.target.value };
+                        setForm({ ...form, faqs: next });
+                      }}
+                      placeholder="Answer..."
+                      className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </form>
+
+        {/* RIGHT COLUMN (3 cols): WordPress Publish + Yoast/RankMath SEO Sidebar */}
+        <div className="xl:col-span-3 space-y-5 xl:sticky xl:top-6">
+          {/* 1. WordPress Publish Box */}
+          <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 shadow-2xs space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#070B14]">
+                Publish Settings
+              </h3>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                  form.status === "published"
+                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                    : "bg-amber-50 text-amber-700 border border-amber-200"
+                }`}
+              >
+                {form.status}
+              </span>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                Visibility Status
+              </label>
+              <select
+                value={form.status}
+                onChange={(e) =>
+                  setForm({ ...form, status: e.target.value as "published" | "draft" })
+                }
+                className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs font-semibold text-[#070B14]"
+              >
+                <option value="published">Published (Live &amp; Indexable)</option>
+                <option value="draft">Draft (Hidden)</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                Apply Update To
+              </label>
+              <select
+                value={saveTarget}
+                onChange={(e) => setSaveTarget(e.target.value as "current" | "both")}
+                className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs font-semibold text-[#070B14]"
+              >
+                <option value="current">
+                  Only {siteScope === "ae" ? "UAE (ae.birdhillstech.com)" : "Global (birdhillstech.com)"}
+                </option>
+                <option value="both">Both UAE &amp; Global Sites</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleSave()}
+              disabled={isSaving}
+              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] hover:brightness-105 text-[#070B14] text-xs font-extrabold shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+            >
+              <Save size={15} />
+              <span>{isSaving ? "Publishing..." : "Publish / Update Page"}</span>
+            </button>
+
+            {dbRecords.some((r) => r.slug === `${siteScope}:${activeSlug}`) && (
+              <button
+                type="button"
+                onClick={handleDeleteOrReset}
+                className="w-full py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <RotateCcw size={12} />
+                <span>{form.isCustomPage ? "Delete Custom Page" : "Reset to Default Template"}</span>
+              </button>
+            )}
+          </div>
+
+          {/* 2. Yoast / RankMath SEO Inspector */}
+          <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 shadow-2xs space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-1.5">
+                <Sparkles size={15} className="text-[#C59B27]" />
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#070B14]">
+                  Yoast-Style SEO
+                </h3>
+              </div>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+                  seoScore >= 80
+                    ? "bg-emerald-100 text-emerald-700"
+                    : seoScore >= 50
+                    ? "bg-amber-100 text-amber-700"
+                    : "bg-rose-100 text-rose-700"
+                }`}
+              >
+                {seoScore}/100
+              </span>
+            </div>
+
+            {/* Live Google SERP Preview */}
+            <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E4E7EC] space-y-1.5">
+              <div className="flex items-center justify-between text-[10px] text-slate-500">
+                <span className="font-bold uppercase">Google Snippet Preview</span>
+                <div className="flex gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setSerpMode("desktop")}
+                    className={`p-1 rounded ${serpMode === "desktop" ? "bg-white shadow-2xs text-[#070B14]" : ""}`}
+                  >
+                    <Monitor size={11} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSerpMode("mobile")}
+                    className={`p-1 rounded ${serpMode === "mobile" ? "bg-white shadow-2xs text-[#070B14]" : ""}`}
+                  >
+                    <Smartphone size={11} />
+                  </button>
+                </div>
+              </div>
+              <div className={serpMode === "mobile" ? "max-w-[260px]" : ""}>
+                <div className="text-[10px] text-emerald-700 truncate">{liveFullUrl}</div>
+                <div className="text-xs font-bold text-[#1a0dab] leading-snug line-clamp-2">
+                  {form.seoTitle || form.heroHeadline || form.title}
+                </div>
+                <div className="text-[11px] text-slate-600 line-clamp-2 mt-0.5">
+                  {form.seoDescription ||
+                    form.heroSubcopy ||
+                    "Add a compelling SEO meta description to control how this page appears in Google search results."}
+                </div>
               </div>
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-bold text-slate-700">
-                  Structured Content Data (JSON)
-                </label>
-                <span className="text-[10px] text-slate-400">
-                  Formatted key-value strings & arrays
-                </span>
-              </div>
-              <textarea
-                rows={14}
-                required
-                value={form.contentRaw}
-                onChange={(e) => setForm({ ...form, contentRaw: e.target.value })}
-                className="w-full px-3 py-2.5 border border-[#E4E7EC] rounded-xl text-xs font-mono text-[#070B14] focus:border-[#C59B27] focus:outline-none leading-relaxed bg-[#F8FAFC]"
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                Focus Keyword
+              </label>
+              <input
+                type="text"
+                value={form.focusKeyword}
+                onChange={(e) => setForm({ ...form, focusKeyword: e.target.value })}
+                placeholder="e.g. custom software dubai"
+                className="w-full px-3 py-1.5 rounded-xl border border-[#E4E7EC] text-xs"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E4E7EC]">
+            <div>
+              <div className="flex justify-between text-[11px] font-bold text-slate-700 mb-1">
+                <span>SEO Meta Title</span>
+                <span className={seoTitleLen > 65 ? "text-rose-600" : "text-emerald-600"}>
+                  {seoTitleLen}/60
+                </span>
+              </div>
+              <input
+                type="text"
+                value={form.seoTitle}
+                onChange={(e) => setForm({ ...form, seoTitle: e.target.value })}
+                placeholder="Title tag in Google search..."
+                className="w-full px-3 py-1.5 rounded-xl border border-[#E4E7EC] text-xs"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-[11px] font-bold text-slate-700 mb-1">
+                <span>Meta Description</span>
+                <span className={seoDescLen > 165 ? "text-rose-600" : "text-emerald-600"}>
+                  {seoDescLen}/160
+                </span>
+              </div>
+              <textarea
+                rows={3}
+                value={form.seoDescription}
+                onChange={(e) => setForm({ ...form, seoDescription: e.target.value })}
+                placeholder="140-160 character summary for Google..."
+                className="w-full px-3 py-1.5 rounded-xl border border-[#E4E7EC] text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                Meta Keywords (comma separated)
+              </label>
+              <input
+                type="text"
+                value={form.keywords}
+                onChange={(e) => setForm({ ...form, keywords: e.target.value })}
+                placeholder="software development, marketing dubai..."
+                className="w-full px-3 py-1.5 rounded-xl border border-[#E4E7EC] text-xs"
+              />
+            </div>
+
+            {/* Real-time SEO Checklist */}
+            <div className="space-y-1.5 pt-2 border-t border-slate-100">
+              {seoChecks.map((check) => (
+                <div key={check.label} className="flex items-start gap-1.5 text-[11px]">
+                  <span
+                    className={`w-2 h-2 rounded-full mt-1 shrink-0 ${
+                      check.ok ? "bg-emerald-500" : "bg-amber-400"
+                    }`}
+                  />
+                  <span className={check.ok ? "text-slate-700" : "text-slate-500"}>
+                    {check.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Robots & Canonical */}
+            <div className="pt-2 border-t border-slate-100 space-y-2.5">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+                <Sliders size={11} />
+                <span>Advanced Indexing</span>
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  Robots Directive
+                </label>
+                <select
+                  value={form.robots}
+                  onChange={(e) => setForm({ ...form, robots: e.target.value as any })}
+                  className="w-full px-3 py-1.5 rounded-xl border border-[#E4E7EC] text-xs"
+                >
+                  <option value="index, follow">index, follow (Default)</option>
+                  <option value="noindex, follow">noindex, follow</option>
+                  <option value="noindex, nofollow">noindex, nofollow</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  Canonical URL Override
+                </label>
+                <input
+                  type="url"
+                  value={form.canonicalUrl}
+                  onChange={(e) => setForm({ ...form, canonicalUrl: e.target.value })}
+                  placeholder={liveFullUrl}
+                  className="w-full px-3 py-1.5 rounded-xl border border-[#E4E7EC] text-xs font-mono"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 3. Open Graph / Social Share Preview */}
+          <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 shadow-2xs space-y-3">
+            <div className="flex items-center gap-1.5 pb-2 border-b border-slate-100">
+              <Share2 size={14} className="text-[#C59B27]" />
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#070B14]">
+                Social Share (OG Image)
+              </h3>
+            </div>
+
+            {form.ogImage && (
+              <img
+                src={form.ogImage}
+                alt="OG preview"
+                className="w-full aspect-[1200/630] object-cover rounded-xl border border-[#E4E7EC]"
+              />
+            )}
+
+            <button
+              type="button"
+              onClick={() => setMediaTarget("ogImage")}
+              className="w-full py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#C59B27]/15 border border-[#C59B27]/40 text-xs font-bold text-[#070B14] cursor-pointer"
+            >
+              {form.ogImage ? "Change Social Share Image" : "Upload / Pick OG Share Image"}
+            </button>
+
+            <input
+              type="text"
+              value={form.ogTitle}
+              onChange={(e) => setForm({ ...form, ogTitle: e.target.value })}
+              placeholder="Custom OG Social Title (optional)"
+              className="w-full px-3 py-1.5 rounded-xl border border-[#E4E7EC] text-xs"
+            />
+            <textarea
+              rows={2}
+              value={form.ogDescription}
+              onChange={(e) => setForm({ ...form, ogDescription: e.target.value })}
+              placeholder="Custom WhatsApp / LinkedIn share snippet..."
+              className="w-full px-3 py-1.5 rounded-xl border border-[#E4E7EC] text-xs"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Add New WordPress Custom Page Modal */}
+      {isNewPageOpen && (
+        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <form
+            onSubmit={handleCreateCustomPage}
+            className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#E4E7EC] space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-extrabold text-[#070B14]">
+                Create New Custom SEO Page
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsNewPageOpen(false)}
+                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Page Title</label>
+              <input
+                type="text"
+                required
+                value={newPageTitle}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setNewPageTitle(val);
+                  if (!newPageSlug) {
+                    setNewPageSlug(
+                      val
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]+/g, "-")
+                        .replace(/^-|-$/g, "")
+                    );
+                  }
+                }}
+                placeholder="e.g. Custom ERP Software Dubai"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E4E7EC] text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">URL Slug</label>
+              <div className="flex items-center rounded-xl border border-[#E4E7EC] overflow-hidden">
+                <span className="px-3 py-2.5 bg-slate-50 text-xs font-mono text-slate-500 border-r">
+                  /
+                </span>
+                <input
+                  type="text"
+                  required
+                  value={newPageSlug}
+                  onChange={(e) => setNewPageSlug(e.target.value)}
+                  placeholder="custom-erp-software-dubai"
+                  className="flex-1 px-3 py-2.5 text-xs font-mono focus:outline-none"
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setIsNewPageOpen(false)}
+                className="px-4 py-2 rounded-xl border text-xs font-bold text-slate-600 cursor-pointer"
+              >
+                Cancel
+              </button>
               <button
                 type="submit"
-                disabled={isSaving}
-                className="px-5 py-2.5 bg-[#C59B27] hover:bg-[#B38728] text-white text-xs font-semibold rounded-xl shadow-xs transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] text-[#070B14] text-xs font-extrabold cursor-pointer"
               >
-                <Save size={15} />
-                {isSaving ? "Saving..." : "Save Page Content"}
+                Create &amp; Open Editor
               </button>
             </div>
           </form>
         </div>
-      </div>
+      )}
+
+      {/* WordPress Media Picker Modal */}
+      <MediaPickerModal
+        isOpen={mediaTarget !== null}
+        onClose={() => setMediaTarget(null)}
+        onSelect={({ url, alt, caption }) => {
+          if (mediaTarget === "heroImage") {
+            setForm((prev) => ({ ...prev, heroImage: url }));
+          } else if (mediaTarget === "secondaryImage") {
+            setForm((prev) => ({ ...prev, secondaryImage: url }));
+          } else if (mediaTarget === "ogImage") {
+            setForm((prev) => ({ ...prev, ogImage: url }));
+          } else if (mediaTarget === "newGallery") {
+            setForm((prev) => ({
+              ...prev,
+              galleryImages: [
+                ...prev.galleryImages,
+                {
+                  id: `${Date.now()}`,
+                  label: caption || alt || "Feature Visual",
+                  url,
+                  alt: alt || "Visual showcase",
+                  caption,
+                },
+              ],
+            }));
+          }
+        }}
+        title="Upload or Select Image Asset"
+        buttonLabel="Use This Image"
+      />
     </div>
   );
 }
+
+export default ContentClient;

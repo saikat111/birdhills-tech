@@ -4,55 +4,37 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Server,
+  Bot,
   Code2,
   TrendingUp,
   CheckCircle2,
   ArrowRight,
   Zap,
+  Server,
+  ArrowUpRight,
   ShieldCheck,
-  UserCheck,
 } from "lucide-react";
-import { getClientPortalUrl } from "@/lib/whmcs";
+import { BIRDHOST_URL } from "@/lib/whmcs";
 
 interface CorePillarsProps {
   region?: "global" | "ae";
 }
 
 export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
-  const isAe = true;
-  const clientPortalUrl = getClientPortalUrl();
+  const isAe = region === "ae";
 
   const PILLARS = [
     {
-      id: "hosting",
-      title: "Domain & UAE NVMe Cloud Hosting",
-      tagline: "Accredited .ae registry, sub-15ms GCC cloud nodes, and UAE business email.",
-      image: "/images/generated/pillar_domain_hosting_3d.jpg",
-      icon: Server,
-      badge: "Core Infrastructure",
-      badgeColor: "bg-[#D4AF37]/20 text-[#D4AF37] border-[#D4AF37]/30",
-      price: "AED 120",
-      billing: "/ month",
-      href: "/hosting",
-      deliverables: [
-        "Free .ae or .com Domain for 1st Year",
-        "Free Zero-Downtime Migration Guarantee",
-        "Sub-15ms GCC Latency & 99.99% Uptime SLA",
-        "Free Wildcard SSL & Corporate Email Inboxes",
-        "Automated Daily Off-Site Cloud Backups",
-      ],
-      ctaText: "Explore UAE Hosting Packages",
-    },
-    {
       id: "software",
       title: "Custom Software & Web Apps",
-      tagline: "Enterprise Next.js web applications, portals, and e-commerce with Apple Pay in Dubai.",
+      tagline: isAe
+        ? "Enterprise Next.js web applications, custom CRMs, and e-commerce with Apple Pay in Dubai."
+        : "Enterprise Next.js 16 web applications, custom CRM/ERP portals, and scalable SaaS platforms.",
       image: "/images/generated/hero_web_dev.jpg",
       icon: Code2,
       badge: "Sub-Second Speed",
       badgeColor: "bg-blue-500/20 text-blue-400 border-blue-500/30",
-      price: "AED 4,500",
+      price: isAe ? "AED 4,500" : "$1,250",
       billing: "custom scope",
       href: "/services/web-development",
       deliverables: [
@@ -67,22 +49,44 @@ export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
     {
       id: "marketing",
       title: "Growth Marketing & Local SEO",
-      tagline: "Google Search Ads, Dubai Maps 3-Pack, and Generative AI Search (AEO/GEO).",
+      tagline: isAe
+        ? "Google Search Ads, Dubai Maps 3-Pack, and Generative AI Search (AEO/GEO)."
+        : "High-intent Google Search Ads, authority SEO, and Generative AI Search (AEO/GEO).",
       image: "/images/generated/hero_marketing_telemetry.jpg",
       icon: TrendingUp,
       badge: "High ROAS",
       badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-      price: "AED 1,500",
+      price: isAe ? "AED 1,500" : "$760",
       billing: "/ month",
       href: "/services/digital-marketing",
       deliverables: [
         "Commercial High-Intent Keyword Targeting",
         "Server-Side Tracking (Meta CAPI & GA4)",
-        "Top-3 Google Maps Rankings in Dubai",
+        isAe ? "Top-3 Google Maps Rankings in Dubai" : "Citations in ChatGPT, Gemini & Perplexity",
         "Strict Ad Waste Reduction & Negative Keyword Lists",
         "Transparent Weekly Revenue & Lead Attribution",
       ],
-      ctaText: "Explore UAE Marketing Campaigns",
+      ctaText: isAe ? "Explore UAE Marketing Campaigns" : "Explore Marketing Campaigns",
+    },
+    {
+      id: "ai-automation",
+      title: "AI Agents & CRM Automation",
+      tagline: "24/7 autonomous WhatsApp sales bots, CRM pipelines, and automated n8n workflows.",
+      image: "/images/generated/hero_ai_automation.jpg",
+      icon: Bot,
+      badge: "24/7 Autonomous",
+      badgeColor: "bg-[#D4AF37]/20 text-[#D4AF37] border-[#D4AF37]/30",
+      price: isAe ? "AED 3,500" : "$950",
+      billing: "turnkey setup",
+      href: "/services/ai-automation",
+      deliverables: [
+        "24/7 Conversational WhatsApp Lead Qualification",
+        "Automated HubSpot, Zoho & Custom CRM Sync",
+        "n8n Event-Driven API & Invoice Workflows",
+        "Instant Lead Routing & Calendar Reminders",
+        "Zero-Retention Private Enterprise AI Privacy",
+      ],
+      ctaText: "Explore AI & CRM Automation",
     },
   ];
 
@@ -93,13 +97,13 @@ export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-widest text-[#B38728] uppercase bg-[#C59B27]/15 border border-[#C59B27]/30">
             <Zap size={13} className="text-[#C59B27]" />
-            <span>OUR 3 CORE PRACTICE AREAS IN UAE</span>
+            <span>{isAe ? "OUR 3 CORE PRACTICE AREAS IN UAE" : "OUR 3 CORE PRACTICE AREAS"}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#070B14] tracking-tight">
             Built for Sub-Second Speed &amp; Revenue
           </h2>
           <p className="text-base text-slate-600 max-w-2xl mx-auto">
-            We focus exclusively on the three disciplines that make modern businesses thrive in Dubai and the UAE: fast reliable cloud infrastructure, bespoke software, and commercial customer acquisition.
+            We focus exclusively on the disciplines that scale ambitious businesses: bespoke software engineering, high-ROAS commercial marketing, and autonomous AI lead systems.
           </p>
         </div>
 
@@ -114,7 +118,6 @@ export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
                 className="bg-white rounded-3xl border border-[#E4E7EC] shadow-xl hover:shadow-2xl hover:border-[#C59B27]/40 transition-all flex flex-col justify-between overflow-hidden group"
               >
                 <div>
-                  {/* Card Image Banner */}
                   <div className="relative h-48 w-full bg-[#070B14] overflow-hidden">
                     <Image
                       src={pillar.image}
@@ -123,72 +126,92 @@ export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
                       sizes="(max-width: 768px) 100vw, 400px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-transparent to-transparent opacity-80" />
-
-                    {/* Badge */}
-                    <div className="absolute top-4 left-4">
-                      <span
-                        className={`text-[10px] font-extrabold uppercase px-3 py-1 rounded-full border backdrop-blur-md ${pillar.badgeColor}`}
-                      >
-                        {pillar.badge}
-                      </span>
-                    </div>
-
-                    <div className="absolute bottom-3 left-4 flex items-center gap-2 text-white">
-                      <div className="w-8 h-8 rounded-lg bg-[#C59B27]/20 border border-[#C59B27]/30 flex items-center justify-center text-[#D4AF37] backdrop-blur-md">
-                        <Icon size={16} />
-                      </div>
-                      <span className="text-xs font-bold">{pillar.title}</span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/40 to-transparent" />
+                    <span
+                      className={`absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border backdrop-blur-md ${pillar.badgeColor}`}
+                    >
+                      <Icon size={12} />
+                      <span>{pillar.badge}</span>
+                    </span>
+                    <div className="absolute bottom-4 left-4 right-4 text-white">
+                      <h3 className="text-xl font-extrabold leading-tight">
+                        {pillar.title}
+                      </h3>
                     </div>
                   </div>
 
-                  {/* Body Content */}
-                  <div className="p-6 space-y-4">
-                    <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                  <div className="p-6 space-y-5">
+                    <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
                       {pillar.tagline}
                     </p>
 
-                    {/* Price Tag */}
-                    <div className="p-3.5 rounded-2xl bg-[#FAF8F5] border border-slate-200/80">
-                      <div className="text-[11px] text-slate-400 font-semibold uppercase">
-                        Starting from:
-                      </div>
-                      <div className="flex items-baseline gap-1 mt-0.5">
-                        <span className="text-2xl font-black text-[#070B14]">
-                          {pillar.price}
-                        </span>
-                        <span className="text-xs text-slate-500">{pillar.billing}</span>
-                      </div>
+                    <div className="flex items-baseline gap-1.5 border-b border-slate-100 pb-4">
+                      <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
+                        Starting from
+                      </span>
+                      <span className="text-2xl font-black text-[#070B14] ml-auto">
+                        {pillar.price}
+                      </span>
+                      <span className="text-xs text-slate-500">{pillar.billing}</span>
                     </div>
 
-                    {/* Deliverables Checklist */}
-                    <div className="space-y-2 pt-2 border-t border-slate-100">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        Included Deliverables:
-                      </div>
+                    <div className="space-y-2">
                       {pillar.deliverables.map((item) => (
                         <div key={item} className="flex items-start gap-2 text-xs text-slate-700">
                           <CheckCircle2 size={14} className="text-[#C59B27] shrink-0 mt-0.5" />
-                          <span className="leading-snug">{item}</span>
+                          <span className="font-medium leading-tight">{item}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                 </div>
 
-                {/* Footer Buttons */}
-                <div className="p-6 pt-0 space-y-2 border-t border-slate-100">
+                <div className="p-6 pt-0 space-y-3">
                   <Link
                     href={pillar.href}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#070B14] hover:bg-[#1a2336] text-white text-xs font-bold transition-all shadow-md group-hover:bg-[#C59B27] group-hover:text-[#070B14]"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-xs font-extrabold text-white bg-[#070B14] hover:bg-[#0B1730] transition-all shadow-md group/btn"
                   >
                     <span>{pillar.ctaText}</span>
-                    <ArrowRight size={13} />
+                    <ArrowRight
+                      size={14}
+                      className="text-[#D4AF37] transition-transform group-hover/btn:translate-x-1"
+                    />
                   </Link>
                 </div>
               </div>
             );
           })}
+        </div>
+
+        {/* Dedicated Child Company Division Banner: BirdHost.cloud */}
+        <div className="mt-12 rounded-3xl bg-[#070B14] text-white p-6 sm:p-8 border border-[#C59B27]/40 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+            <div className="w-14 h-14 rounded-2xl bg-[#C59B27]/15 border border-[#C59B27]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
+              <Server size={26} />
+            </div>
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-[#D4AF37]">
+                <ShieldCheck size={13} />
+                <span>BIRDHOST.CLOUD · A BIRD HILLS TECH COMPANY</span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-extrabold text-white">
+                Looking to Buy Domains, Corporate Email, or NVMe Cloud Hosting?
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
+                Our dedicated cloud infrastructure company <strong>BirdHost</strong> handles all domain registrations ({isAe ? ".ae, " : ""}.com, .ai), VPS nodes, SSL certificates, and managed hosting plans with instant automated provisioning.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href={BIRDHOST_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full lg:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#F3E7C4] via-[#D4AF37] to-[#C59B27] hover:brightness-105 text-[#070B14] font-extrabold text-xs sm:text-sm shadow-lg shadow-[#C59B27]/25 transition-all"
+          >
+            <span>Buy on BirdHost.cloud</span>
+            <ArrowUpRight size={16} />
+          </a>
         </div>
       </div>
     </section>

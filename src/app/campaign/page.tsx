@@ -1,32 +1,31 @@
 import React from "react";
 import { Metadata } from "next";
+import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
 import CampaignClient from "@/components/campaign/CampaignClient";
+import CmsRichContent from "@/components/common/CmsRichContent";
 
-export const metadata: Metadata = {
-  title: "Custom Software & Performance Marketing Campaign UAE | Direct WhatsApp Lead Consultation | Bird Hills Tech Dubai",
-  description:
-    "Claim 20% off bespoke Next.js 16 software engineering, custom CRM portals, and high-ROI Google Search Ads marketing in Dubai. Direct WhatsApp senior consultant consultation.",
-  alternates: {
-    canonical: "https://ae.birdhillstech.com/campaign",
-    languages: {
-      "en-AE": "https://ae.birdhillstech.com/campaign",
-      "x-default": "https://birdhillstech.com/campaign",
-    },
-  },
-  openGraph: {
-    title: "Special UAE Software & Growth Marketing Campaign | Bird Hills Tech Dubai",
-    description:
-      "Bespoke Next.js 16 web applications, custom CRM platforms, and high-ROI Google Search & Meta Ads marketing engineered for UAE market leaders.",
-    url: "https://ae.birdhillstech.com/campaign",
-    siteName: "Bird Hills Tech Dubai",
-    type: "website",
-  },
-};
+export const revalidate = 60;
 
-export default function CampaignPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildManagedMetadata({
+    slug: "campaign",
+    fallbackTitle:
+      "Custom Software & Performance Marketing Campaign UAE | Direct WhatsApp Lead Consultation | Bird Hills Tech Dubai",
+    fallbackDescription:
+      "Claim 20% off bespoke Next.js 16 software engineering, custom CRM portals, and high-ROI Google Search Ads marketing in Dubai. Direct WhatsApp senior consultant consultation.",
+    fallbackImage: "/images/generated/hero_web_dev.jpg",
+    canonicalPath: "/campaign",
+    region: "ae",
+  });
+}
+
+export default async function CampaignPage() {
+  const cmsData = await getManagedPageData("campaign", "ae");
+
   return (
     <main className="pt-20">
       <CampaignClient region="ae" currency="AED" currencySymbol="AED " />
+      <CmsRichContent data={cmsData} theme="dark" />
     </main>
   );
 }

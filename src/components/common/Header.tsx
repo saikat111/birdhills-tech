@@ -10,38 +10,18 @@ import {
   Code2,
   Globe,
   TrendingUp,
-  Server,
-  Sparkles,
+  Bot,
   Calendar,
-  Layers,
   ArrowRight,
-  ShieldCheck,
-  UserCheck,
+  ArrowUpRight,
+  Server,
   Zap,
 } from "lucide-react";
 import Logo from "./Logo";
-import { getClientPortalUrl } from "@/lib/whmcs";
+import { BIRDHOST_URL } from "@/lib/whmcs";
 
-// 3 Core Pillars for the upcoming 4-month commercial focus (UAE Platform)
+// Core Agency Disciplines (Software, Growth Marketing, AI & Automation)
 export const CORE_SERVICES_NAV = [
-  {
-    id: "domain-hosting",
-    name: "Domain & Hosting",
-    href: "/hosting",
-    icon: Server,
-    badge: "Official .ae & Cloud",
-    tagline: "Accredited .ae domains, NVMe cloud hosting & UAE email",
-    subItems: [
-      { title: "Domain Registration (.ae & .com)", href: "/domains", desc: "Instant registration with DNSSEC security" },
-      { title: "Domain Transfer", href: "/domains/transfer", desc: "Zero-downtime automated domain migration" },
-      { title: "UAE Cloud Web Hosting", href: "/hosting", desc: "Sub-15ms GCC latency with NVMe SSD" },
-      { title: "Corporate Business Email", href: "/hosting/email", desc: "Branded corporate inboxes with DKIM/SPF" },
-      { title: "SSL & Security", href: "/hosting/security", desc: "Free automatic SSL certificates & DDoS protection" },
-      { title: "DNS Management", href: "/domains/dns", desc: "Anycast low-latency GCC DNS routing" },
-      { title: "Free Website Migration", href: "/hosting/migration", desc: "Free zero-downtime website & database transfer" },
-      { title: "Managed Backups", href: "/hosting/maintenance", desc: "Automated daily cloud backups & maintenance" },
-    ],
-  },
   {
     id: "custom-software",
     name: "Custom Software",
@@ -56,6 +36,7 @@ export const CORE_SERVICES_NAV = [
       { title: "E-Commerce Platforms", href: "/services/web-development/ecommerce", desc: "High-converting online store engineering with Apple Pay" },
       { title: "Landing Pages", href: "/services/web-development/landing-pages", desc: "High-converting single-page campaigns" },
       { title: "Platform Redesign", href: "/services/web-development/redesign", desc: "Modernize legacy systems with zero data loss" },
+      { title: "Branding & UI/UX", href: "/services/branding-creative", desc: "Prestige corporate identity & design systems" },
       { title: "Support & Maintenance", href: "/services/web-development/support", desc: "Continuous technical monitoring & SLAs" },
     ],
   },
@@ -71,10 +52,26 @@ export const CORE_SERVICES_NAV = [
       { title: "Meta & Social Ads", href: "/services/digital-marketing/meta-ads", desc: "Targeted B2B and consumer social funnels" },
       { title: "Local SEO (Dubai Maps 3-Pack)", href: "/services/google-business-profile-local-seo", desc: "Dominate Google Maps in Dubai & UAE" },
       { title: "AI Search (AEO & GEO)", href: "/services/ai-seo-search", desc: "Citations in ChatGPT, Gemini & Perplexity" },
+      { title: "SEO & Technical Growth", href: "/services/digital-marketing/seo", desc: "Enterprise organic traffic & keyword authority" },
       { title: "B2B Lead Generation", href: "/services/digital-marketing/lead-gen", desc: "Predictable enterprise prospect acquisition" },
-      { title: "AI Automation & Chatbots", href: "/services/ai-automation", desc: "24/7 autonomous WhatsApp lead qualifiers" },
-      { title: "CRM & Funnel Automation", href: "/services/crm-marketing-automation", desc: "Automated routing & follow-up cadences" },
       { title: "Analytics & CRO", href: "/services/analytics-cro", desc: "Server-side tracking & conversion lift" },
+      { title: "Email & Remarketing", href: "/services/digital-marketing/remarketing", desc: "Full-funnel retargeting & drip conversion" },
+    ],
+  },
+  {
+    id: "ai-automation",
+    name: "AI & Automation",
+    href: "/services/ai-automation",
+    icon: Bot,
+    badge: "24/7 Autonomous",
+    tagline: "AI agents, WhatsApp lead bots & CRM revenue automation",
+    subItems: [
+      { title: "WhatsApp AI Bots", href: "/services/ai-automation/whatsapp-ai-bots", desc: "24/7 bilingual autonomous lead qualifiers" },
+      { title: "AI Sales Agents", href: "/services/ai-automation/ai-sales-agents", desc: "Automated prospect qualification & follow-up" },
+      { title: "Workflow Pipelines (n8n)", href: "/services/ai-automation/workflow-automation", desc: "Automated API, ERP & webhook orchestration" },
+      { title: "CRM Implementation", href: "/services/crm-marketing-automation", desc: "Zero lead leakage & pipeline automation" },
+      { title: "AI Customer Support", href: "/services/ai-automation/ai-customer-support", desc: "Instant knowledge-base trained assistants" },
+      { title: "Appointment Automation", href: "/services/crm-marketing-automation/appointment-scheduling", desc: "Automated booking & WhatsApp reminders" },
     ],
   },
 ];
@@ -83,7 +80,7 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [mobileExpandedService, setMobileExpandedService] = useState<string | null>("domain-hosting");
+  const [mobileExpandedService, setMobileExpandedService] = useState<string | null>("custom-software");
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const pathname = usePathname();
 
@@ -129,8 +126,6 @@ export function Header() {
     return null;
   }
 
-  const clientPortalUrl = getClientPortalUrl();
-
   return (
     <>
       <header
@@ -143,11 +138,11 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4">
             {/* Left Group: Brand Logo & Navigation */}
-            <div className="flex items-center gap-6 xl:gap-8">
+            <div className="flex items-center gap-5 xl:gap-7">
               <Logo />
 
-              {/* Desktop Navigation: 3 Core Pillars + Quick Links */}
-              <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+              {/* Desktop Navigation: 3 Core Agency Pillars + Quick Links */}
+              <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5">
                 {CORE_SERVICES_NAV.map((service, index) => {
                   const isActive =
                     pathname === service.href ||
@@ -164,7 +159,7 @@ export function Header() {
                     >
                       <Link
                         href={service.href}
-                        className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-xs xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap ${
                           isActive || isOpen
                             ? "text-[#C59B27] bg-[#FAF8F5] font-bold"
                             : "text-[#0B0F19] hover:text-[#C59B27] hover:bg-slate-50"
@@ -187,7 +182,7 @@ export function Header() {
                             index === 0 ? "left-0" : index === 1 ? "left-1/2 -translate-x-1/2" : "right-0"
                           }`}
                         >
-                          <div className="bg-white rounded-2xl border border-[#C59B27]/30 shadow-2xl p-5 w-[460px] overflow-hidden">
+                          <div className="bg-white rounded-2xl border border-[#C59B27]/30 shadow-2xl p-5 w-[470px] overflow-hidden">
                             {/* Header Banner */}
                             <div className="flex items-start justify-between gap-3 pb-3 mb-3 border-b border-slate-100">
                               <div className="flex items-center gap-2.5">
@@ -236,17 +231,12 @@ export function Header() {
                                 <span>Overview & Pricing (AED)</span>
                                 <ArrowRight size={12} className="transition-transform group-hover/link:translate-x-0.5" />
                               </Link>
-                              {service.id === "domain-hosting" && (
-                                <a
-                                  href={clientPortalUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-slate-500 hover:text-[#C59B27] font-semibold inline-flex items-center gap-1"
-                                >
-                                  <UserCheck size={11} className="text-[#C59B27]" />
-                                  <span>WHMCS Client Area</span>
-                                </a>
-                              )}
+                              <Link
+                                href="/services"
+                                className="text-slate-500 hover:text-[#C59B27] font-semibold"
+                              >
+                                All Services →
+                              </Link>
                             </div>
                           </div>
                         </div>
@@ -258,45 +248,42 @@ export function Header() {
                 {/* Direct Page Links */}
                 <Link
                   href="/campaign"
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs xl:text-[13px] font-bold rounded-lg transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-2 text-xs xl:text-[13px] font-bold rounded-lg transition-colors whitespace-nowrap ${
                     pathname === "/campaign"
                       ? "text-[#C59B27] bg-[#FAF8F5]"
                       : "text-[#0B0F19] hover:text-[#C59B27] hover:bg-slate-50"
                   }`}
                 >
                   <Zap size={13} className="text-[#C59B27]" />
-                  <span>Campaign Offer</span>
-                  <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#C59B27] text-white uppercase tracking-wider">
-                    Promo
-                  </span>
-                </Link>
-
-                <Link
-                  href="/pricing"
-                  className={`inline-flex items-center px-3 py-2 text-xs xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap ${
-                    pathname === "/pricing"
-                      ? "text-[#C59B27] bg-[#FAF8F5] font-bold"
-                      : "text-[#0B0F19] hover:text-[#C59B27] hover:bg-slate-50"
-                  }`}
-                >
-                  Pricing (AED)
+                  <span>Campaign</span>
                 </Link>
 
                 <Link
                   href="/work"
-                  className={`inline-flex items-center px-3 py-2 text-xs xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center px-2.5 py-2 text-xs xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     pathname === "/work"
                       ? "text-[#C59B27] bg-[#FAF8F5] font-bold"
                       : "text-[#0B0F19] hover:text-[#C59B27] hover:bg-slate-50"
                   }`}
                 >
-                  Case Studies
+                  Work
+                </Link>
+
+                <Link
+                  href="/pricing"
+                  className={`inline-flex items-center px-2.5 py-2 text-xs xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                    pathname === "/pricing"
+                      ? "text-[#C59B27] bg-[#FAF8F5] font-bold"
+                      : "text-[#0B0F19] hover:text-[#C59B27] hover:bg-slate-50"
+                  }`}
+                >
+                  Pricing
                 </Link>
               </nav>
             </div>
 
-            {/* Right Group: Client Area + Consultation CTAs */}
-            <div className="hidden lg:flex items-center gap-2.5">
+            {/* Right Group: BirdHost Cloud (Child Company) + Global + Consultation CTAs */}
+            <div className="hidden lg:flex items-center gap-2">
               {/* Regional Platform Switcher */}
               <a
                 href="https://birdhillstech.com"
@@ -306,25 +293,26 @@ export function Header() {
                 title="Switch to Bird Hills Tech Global Platform"
               >
                 <Globe size={13} className="text-[#C59B27]" />
-                <span className="hidden xl:inline">Global (USD)</span>
+                <span className="hidden xl:inline">Global</span>
               </a>
 
-              {/* WHMCS Client Area Portal Shortcut */}
+              {/* BirdHost Child Company Link (Domains & Hosting) */}
               <a
-                href={clientPortalUrl}
+                href={BIRDHOST_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#0B0F19] hover:text-[#C59B27] bg-white border border-[#E4E7EC] hover:border-[#C59B27]/40 rounded-xl transition-all shadow-2xs"
-                title="Access WHMCS Billing, Domains & Support Portal"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#0B0F19] hover:text-[#C59B27] bg-white border border-[#E4E7EC] hover:border-[#C59B27]/40 rounded-xl transition-all shadow-2xs whitespace-nowrap"
+                title="BirdHost.cloud — Official Domain & Cloud Hosting Division of Bird Hills Tech"
               >
-                <UserCheck size={13} className="text-[#C59B27]" />
-                <span>Client Portal</span>
+                <Server size={13} className="text-[#C59B27]" />
+                <span>BirdHost Cloud</span>
+                <ArrowUpRight size={12} className="text-slate-400" />
               </a>
 
               {/* Primary Consultation Shortcut */}
               <Link
                 href="/book-a-meeting"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] hover:brightness-105 rounded-xl transition-all shadow-md shadow-[#C59B27]/20"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] hover:brightness-105 rounded-xl transition-all shadow-md shadow-[#C59B27]/20 whitespace-nowrap"
               >
                 <Calendar size={13} />
                 <span>Book Consultation</span>
@@ -428,10 +416,10 @@ export function Header() {
                 >
                   <span className="flex items-center gap-2">
                     <Zap size={14} className="text-[#C59B27]" />
-                    Campaign Special Offer
+                    Software &amp; Ads Campaign
                   </span>
                   <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#C59B27] text-white uppercase">
-                    Promo
+                    20% Off
                   </span>
                 </Link>
                 <Link
@@ -446,7 +434,7 @@ export function Header() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="text-sm font-semibold text-[#0B0F19] py-2 px-3 rounded-lg hover:bg-slate-50"
                 >
-                  Case Studies & Portfolio
+                  Case Studies &amp; Portfolio
                 </Link>
                 <Link
                   href="/about"
@@ -460,7 +448,7 @@ export function Header() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="text-sm font-semibold text-[#0B0F19] py-2 px-3 rounded-lg hover:bg-slate-50"
                 >
-                  Contact & Inquiry
+                  Contact &amp; Inquiry
                 </Link>
               </div>
             </div>
@@ -468,13 +456,13 @@ export function Header() {
             {/* Mobile Bottom Actions */}
             <div className="pt-6 border-t border-slate-200 mt-6 space-y-2.5">
               <a
-                href={clientPortalUrl}
+                href={BIRDHOST_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold text-[#0B0F19] bg-slate-100 hover:bg-slate-200 transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold text-[#0B0F19] bg-[#FAF8F5] border border-[#C59B27]/30 hover:bg-slate-100 transition-colors"
               >
-                <UserCheck size={14} className="text-[#C59B27]" />
-                <span>WHMCS Client Area Login</span>
+                <Server size={14} className="text-[#C59B27]" />
+                <span>Buy Domains &amp; Hosting · BirdHost.cloud ↗</span>
               </a>
 
               <Link

@@ -6,6 +6,42 @@ import path from "path";
 
 export const dynamic = "force-dynamic";
 
+const ALLOWED_EXTENSIONS = new Set([
+  ".jpg",
+  ".jpeg",
+  ".jfif",
+  ".pjpeg",
+  ".pjp",
+  ".png",
+  ".webp",
+  ".gif",
+  ".svg",
+  ".avif",
+  ".ico",
+  ".bmp",
+  ".tif",
+  ".tiff",
+  ".heic",
+  ".heif",
+]);
+
+const EXT_TO_MIME: Record<string, string> = {
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".jfif": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".svg": "image/svg+xml",
+  ".avif": "image/avif",
+  ".ico": "image/x-icon",
+  ".bmp": "image/bmp",
+  ".tif": "image/tiff",
+  ".tiff": "image/tiff",
+  ".heic": "image/heic",
+  ".heif": "image/heif",
+};
+
 export async function POST(req: NextRequest) {
   const session = await getAdminSessionFromRequest(req);
   if (!session) {
@@ -17,33 +53,35 @@ export async function POST(req: NextRequest) {
     const file = formData.get("file") as File | null;
 
     if (!file) {
-      return NextResponse.json({ error: "No file was provided in the request" }, { status: 400 });
+      return NextResponse.json({ error: "No image file was provided" }, { status: 400 });
     }
 
-    // Validate size (max 15MB)
-    const MAX_SIZE = 15 * 1024 * 1024;
+    const MAX_SIZE = 20 * 1024 * 1024; // 20MB
     if (file.size > MAX_SIZE) {
-      return NextResponse.json({ error: "File exceeds maximum size limit of 15MB" }, { status: 400 });
+      return NextResponse.json({ error: "File exceeds maximum size limit of 20MB" }, { status: 400 });
     }
 
-    // Validate image MIME type
-    if (!file.type.startsWith("image/")) {
+    const ext = path.extname(file.name || "").toLowerCase();
+    const isImageMime = Boolean(file.type && file.type.startsWith("image/"));
+    const isAllowedExt = ALLOWED_EXTENSIONS.has(ext);
+
+    if (!isImageMime && !isAllowedExt) {
       return NextResponse.json(
-        { error: "Only image files (JPEG, PNG, WebP, GIF, SVG, AVIF) are supported" },
+        { error: "Unsupported format. Supported image types: JPG, PNG, WebP, GIF, SVG, AVIF, ICO, BMP, TIFF, HEIC." },
         { status: 400 }
       );
     }
 
     const timestamp = Date.now();
-    const safeOriginalName = (file.name || "media")
+    const randomSuffix = Math.random().toString(36).slice(2, 6);
+    const safeOriginalName = (file.name || "image.jpg")
       .replace(/[^a-zA-Z0-9.-]/g, "_")
       .toLowerCase();
-    const filename = `media-${timestamp}-${safeOriginalName}`;
+    const filename = `media-${timestamp}-${randomSuffix}-${safeOriginalName}`;
 
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
-    // Target upload locations (support both root and standalone environments)
     const targetDirs = [
       path.join(process.cwd(), "public", "uploads"),
       path.join(process.cwd(), ".next", "standalone", "public", "uploads"),
@@ -66,13 +104,13 @@ export async function POST(req: NextRequest) {
     }
 
     const publicUrl = `/uploads/${filename}`;
+    const resolvedMime = (file.type && file.type.startsWith("image/") ? file.type : EXT_TO_MIME[ext]) || "image/jpeg";
 
-    // Register media in database
     const media = await prisma.media.create({
       data: {
-        name: file.name,
+        name: file.name || filename,
         url: publicUrl,
-        mimeType: file.type || "image/jpeg",
+        mimeType: resolvedMime,
         size: file.size,
       },
     });

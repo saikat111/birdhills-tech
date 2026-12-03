@@ -26,11 +26,14 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { SubServiceDetail } from "@/data/subServicesData";
+import type { ManagedPageContentData } from "@/lib/cms";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import CmsRichContent from "@/components/common/CmsRichContent";
 
 interface SubServiceDetailViewProps {
   data: SubServiceDetail;
+  cmsData?: ManagedPageContentData | null;
 }
 
 const categoryVisuals: Record<
@@ -269,11 +272,15 @@ function formatPriceAed(priceStr?: string | null): string {
 
 export default function SubServiceDetailView({
   data,
+  cmsData,
 }: SubServiceDetailViewProps) {
-  const faqItems = data.faqs.map((f) => ({
-    question: f.q,
-    answer: f.a,
-  }));
+  const faqItems =
+    cmsData?.faqs && cmsData.faqs.length > 0
+      ? cmsData.faqs.map((f) => ({ question: f.question, answer: f.answer }))
+      : data.faqs.map((f) => ({
+          question: f.q,
+          answer: f.a,
+        }));
 
   const visuals = getVisuals(data);
 
@@ -352,7 +359,7 @@ export default function SubServiceDetailView({
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C59B27]/20 text-[#D4AF37] border border-[#C59B27]/40">
                     <Sparkles className="w-3.5 h-3.5" />
-                    {data.eyebrow}
+                    {cmsData?.heroEyebrow || data.eyebrow}
                   </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-200 border border-white/10">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
@@ -362,11 +369,11 @@ export default function SubServiceDetailView({
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
-                {data.heroHeadline}
+                {cmsData?.heroHeadline || data.heroHeadline}
               </h1>
 
               <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl">
-                {data.heroSubcopy}
+                {cmsData?.heroSubcopy || data.heroSubcopy}
               </p>
 
               {/* Commercial Terms Quick Info */}
@@ -413,8 +420,8 @@ export default function SubServiceDetailView({
             <div className="lg:col-span-5 relative">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 shadow-2xl shadow-black/60 bg-[#0B0F19]">
                 <Image
-                  src={data.heroImage}
-                  alt={data.title}
+                  src={cmsData?.heroImage || data.heroImage}
+                  alt={cmsData?.heroHeadline || data.title}
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 500px"
@@ -440,6 +447,9 @@ export default function SubServiceDetailView({
           </div>
         </div>
       </section>
+
+      {/* 1.5 CLIENT-EDITED RICH CONTENT & UPLOADED IMAGES */}
+      <CmsRichContent data={cmsData} theme="light" />
 
       {/* 2. METRICS & ROI HIGHLIGHTS */}
       {data.metrics && data.metrics.length > 0 && (

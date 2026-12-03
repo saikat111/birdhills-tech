@@ -6,25 +6,21 @@ import { prisma } from "@/lib/prisma";
 import { WorkFilterList } from "@/components/work/WorkFilterList";
 import FaqAccordion, { FaqItem } from "@/components/common/FaqAccordion";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
+import CmsRichContent from "@/components/common/CmsRichContent";
+import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
 import { Zap, ShieldCheck, TrendingUp, Award, Calendar, MessageCircle, CheckCircle2, Lock, FileCode2 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Selected Work & Case Studies | Bird Hills Tech",
-  description:
-    "Explore our portfolio of enterprise web platforms, e-commerce stores, brand identities, and AI automation systems built for ambitious businesses worldwide.",
-  alternates: {
-    canonical: "https://birdhillstech.com/work",
-  },
-  openGraph: {
-    title: "Selected Work & Case Studies | Bird Hills Tech",
-    description:
-      "Real engineering and measurable commercial impact across technology, creative brand architecture, and performance acquisition.",
-    url: "https://birdhillstech.com/work",
-    siteName: "Bird Hills Tech",
-    locale: "en_US",
-    type: "website",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildManagedMetadata({
+    slug: "work",
+    fallbackTitle: "Selected Work & Case Studies | Bird Hills Tech Dubai",
+    fallbackDescription:
+      "Explore our portfolio of enterprise web platforms, e-commerce stores, brand identities, and AI automation systems built for ambitious businesses worldwide.",
+    fallbackImage: "/images/generated/page_work_hero.jpg",
+    canonicalPath: "/work",
+    region: "ae",
+  });
+}
 
 export const revalidate = 60;
 
@@ -63,6 +59,7 @@ const WORK_FAQS: FaqItem[] = [
 
 export default async function WorkPage() {
   let projects: any[] = [];
+  const cmsData = await getManagedPageData("work", "ae");
   try {
     projects = await prisma.project.findMany({
       where: { status: "published" },
@@ -85,8 +82,8 @@ export default async function WorkPage() {
       <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/generated/page_work_hero.jpg"
-            alt="Modern international enterprise architectural towers"
+            src={cmsData?.heroImage || "/images/generated/page_work_hero.jpg"}
+            alt={cmsData?.heroHeadline || "Modern international enterprise architectural towers"}
             fill
             priority
             sizes="100vw"
@@ -99,18 +96,25 @@ export default async function WorkPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-6">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#D4AF37] uppercase bg-[#C59B27]/15 border border-[#C59B27]/30 backdrop-blur-md">
-              PROVEN RESULTS & CASE STUDIES
+              {cmsData?.heroEyebrow || "PROVEN RESULTS & CASE STUDIES"}
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-              Real engineering.
-              <span className="block text-[#D4AF37]">Measurable commercial impact.</span>
+              {cmsData?.heroHeadline || (
+                <>
+                  Real engineering.
+                  <span className="block text-[#D4AF37]">Measurable commercial impact.</span>
+                </>
+              )}
             </h1>
             <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
-              Explore selected digital experiences and custom platforms engineered across technology, creative brand architecture, and performance acquisition for ambitious global enterprises.
+              {cmsData?.heroSubcopy ||
+                "Explore selected digital experiences and custom platforms engineered across technology, creative brand architecture, and performance acquisition for ambitious global enterprises."}
             </p>
           </div>
         </div>
       </section>
+
+      <CmsRichContent data={cmsData} theme="light" />
 
       {/* 2. QUANTIFIABLE IMPACT METRICS BANNER */}
       <section className="py-12 bg-white border-b border-[#E4E7EC]">
