@@ -79,10 +79,13 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Set secure HttpOnly cookie
+    // Set secure HttpOnly cookie cleanly across HTTPS proxies & localhost
+    const isHttps =
+      req.headers.get("x-forwarded-proto")?.includes("https") ||
+      req.nextUrl.protocol === "https:";
     response.cookies.set("bht_admin_session", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
       sameSite: "lax",
       maxAge: 60 * 60 * 24 * 7, // 7 days
       path: "/",

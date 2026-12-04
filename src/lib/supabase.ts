@@ -1,3 +1,7 @@
+const DEFAULT_SUPABASE_URL = "https://nmfpgxrvwuzqrxwadkqn.supabase.co";
+const DEFAULT_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_KGyDC6SoLvBwyxISKAETMw_LlsisDJR";
+const DEFAULT_SUPABASE_JWKS_URL =
+  "https://nmfpgxrvwuzqrxwadkqn.supabase.co/auth/v1/.well-known/jwks.json";
 const DEFAULT_BUCKET = "media";
 
 export interface SupabaseConfig {
@@ -8,40 +12,58 @@ export interface SupabaseConfig {
   bucket: string;
 }
 
+function isUsableKey(value: string): boolean {
+  return Boolean(
+    value &&
+      !value.startsWith("<") &&
+      !value.includes("YOUR_") &&
+      !value.endsWith("...")
+  );
+}
+
 export function getSupabaseConfig(): SupabaseConfig {
-  const url = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "")
+  const url = (
+    process.env.SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    DEFAULT_SUPABASE_URL
+  )
     .trim()
     .replace(/\/+$/, "");
-  const publishableKey = (
+
+  const envPub = (
     process.env.SUPABASE_PUBLISHABLE_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
     ""
   ).trim();
-  const secretKey = (process.env.SUPABASE_SECRET_KEY || "").trim();
+  const publishableKey = isUsableKey(envPub) ? envPub : DEFAULT_SUPABASE_PUBLISHABLE_KEY;
+
+  const envSecret = (process.env.SUPABASE_SECRET_KEY || "").trim();
+  const secretKey = isUsableKey(envSecret) ? envSecret : "";
+
   const jwksUrl = (
     process.env.SUPABASE_JWKS_URL ||
-    (url ? `${url}/auth/v1/.well-known/jwks.json` : "")
+    (url ? `${url}/auth/v1/.well-known/jwks.json` : DEFAULT_SUPABASE_JWKS_URL)
   ).trim();
+
   const bucket = (process.env.SUPABASE_STORAGE_BUCKET || DEFAULT_BUCKET).trim();
 
   return { url, publishableKey, secretKey, jwksUrl, bucket };
 }
 
-export function isSupabaseStorageConfigured(): boolean {
-  const { url, secretKey } = getSupabaseConfig();
-  return Boolean(
-    url &&
-      secretKey &&
-      !secretKey.startsWith("<") &&
-      !secretKey.includes("YOUR_") &&
-      !secretKey.endsWith("...")
-  );
+export function getStorageAuthKey(): string {
+  const { secretKey, publishableKey } = getSupabaseConfig();
+  return secretKey || publishableKey;
 }
 
-function authHeaders(secretKey: string, extra?: Record<string, string>): Record<string, string> {
+export function isSupabaseStorageConfigured(): boolean {
+  const { url } = getSupabaseConfig();
+  return Boolean(url && getStorageAuthKey());
+}
+
+function authHeaders(apiKey: string, extra?: Record<string, string>): Record<string, string> {
   return {
-    apikey: secretKey,
-    Authorization: `Bearer ${secretKey}`,
+    apikey: apiKey,
+    Authorization: `Bearer ${apiKey}`,
     ...extra,
   };
 }
@@ -49,7 +71,7 @@ function authHeaders(secretKey: string, extra?: Record<string, string>): Record<
 export async function ensureSupabaseBucket(): Promise<void> {
   const { url, secretKey, bucket } = getSupabaseConfig();
   if (!url || !secretKey) {
-    throw new Error("Supabase URL or SUPABASE_SECRET_KEY is missing.");
+    return;
   }
 
   const checkRes = await fetch(`${url}/storage/v1/bucket/${encodeURIComponent(bucket)}`, {
@@ -85,8 +107,9 @@ export async function uploadToSupabaseStorage(
   contentType: string
 ): Promise<{ publicUrl: string; path: string }> {
   const { url, secretKey, bucket } = getSupabaseConfig();
-  if (!url || !secretKey) {
-    throw new Error("Supabase Storage is not configured (missing SUPABASE_URL or SUPABASE_SECRET_KEY).");
+  const apiKey = getStorageAuthKey();
+  if (!url || !apiKey) {
+    throw new Error("Supabase Storage is not configured.");
   }
 
   const cleanPath = objectPath.replace(/^\/+/, "");
@@ -96,28 +119,25 @@ export async function uploadToSupabaseStorage(
     .join("/")}`;
 
   const bodyBytes = new Uint8Array(buffer);
+  const uploadHeaders = authHeaders(apiKey, {
+    "Content-Type": contentType || "application/octet-stream",
+    "cache-control": "31536000",
+    ...(secretKey ? { "x-upsert": "true" } : {}),
+  });
 
   let res = await fetch(uploadUrl, {
     method: "POST",
-    headers: authHeaders(secretKey, {
-      "Content-Type": contentType || "application/octet-stream",
-      "x-upsert": "true",
-      "cache-control": "31536000",
-    }),
+    headers: uploadHeaders,
     body: bodyBytes,
   });
 
-  if (res.status === 404 || res.status === 400) {
+  if ((res.status === 404 || res.status === 400) && secretKey) {
     const text = await res.text().catch(() => "");
     if (text.toLowerCase().includes("bucket")) {
       await ensureSupabaseBucket();
       res = await fetch(uploadUrl, {
         method: "POST",
-        headers: authHeaders(secretKey, {
-          "Content-Type": contentType || "application/octet-stream",
-          "x-upsert": "true",
-          "cache-control": "31536000",
-        }),
+        headers: uploadHeaders,
         body: bodyBytes,
       });
     } else {
@@ -176,31 +196,43 @@ export async function checkSupabaseStorageHealth(): Promise<{
   configured: boolean;
   connected: boolean;
   bucket: string;
+  mode: "secret" | "publishable";
   error?: string;
 }> {
   const { url, secretKey, bucket } = getSupabaseConfig();
-  if (!isSupabaseStorageConfigured()) {
-    return { configured: false, connected: false, bucket, error: "Supabase API keys not configured" };
+  const apiKey = getStorageAuthKey();
+  const mode = secretKey ? "secret" : "publishable";
+
+  if (!url || !apiKey) {
+    return { configured: false, connected: false, bucket, mode, error: "Supabase URL or key missing" };
   }
 
   try {
-    const res = await fetch(`${url}/storage/v1/bucket/${encodeURIComponent(bucket)}`, {
-      method: "GET",
-      headers: authHeaders(secretKey),
-      cache: "no-store",
-    });
+    const res = secretKey
+      ? await fetch(`${url}/storage/v1/bucket/${encodeURIComponent(bucket)}`, {
+          method: "GET",
+          headers: authHeaders(secretKey),
+          cache: "no-store",
+        })
+      : await fetch(`${url}/storage/v1/object/list/${encodeURIComponent(bucket)}`, {
+          method: "POST",
+          headers: authHeaders(apiKey, { "Content-Type": "application/json" }),
+          body: JSON.stringify({ prefix: "", limit: 1 }),
+          cache: "no-store",
+        });
 
     if (!res.ok) {
       const text = await res.text().catch(() => "");
-      return { configured: true, connected: false, bucket, error: `HTTP ${res.status}: ${text}` };
+      return { configured: true, connected: false, bucket, mode, error: `HTTP ${res.status}: ${text}` };
     }
 
-    return { configured: true, connected: true, bucket };
+    return { configured: true, connected: true, bucket, mode };
   } catch (err: any) {
     return {
       configured: true,
       connected: false,
       bucket,
+      mode,
       error: err?.message || String(err),
     };
   }
