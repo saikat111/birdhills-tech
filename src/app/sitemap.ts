@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { getSiteSettings } from "@/lib/settings";
 import { getPublishedCustomPages } from "@/lib/cms";
-import { getAllServiceSubSlugs, ALL_SERVICE_SUB_SERVICES } from "@/data/services";
+import { getAllServiceSubSlugs, getServiceSubService } from "@/data/services";
 
 const CORE_SERVICES = [
   "web-development",
@@ -125,7 +125,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const serviceSubUrls: MetadataRoute.Sitemap = getAllServiceSubSlugs()
     .filter(({ slug }) => slug !== "domain-hosting")
     .map(({ slug, subSlug }) => {
-      const item = ALL_SERVICE_SUB_SERVICES[slug]?.[subSlug];
+      const item = getServiceSubService(slug, subSlug);
       return {
         url: `${baseUrl}/services/${slug}/${subSlug}`,
         lastModified: now,

@@ -1,5 +1,5 @@
 import type { SiteRegion, VisualSectionBlock, PageRegistryEntry } from "@/lib/cms";
-import { ALL_SERVICE_SUB_SERVICES } from "@/data/services";
+import { getServiceSubService } from "@/data/services";
 import { BIRDHOST_URL } from "@/lib/whmcs";
 
 export function findManagedSection(
@@ -536,7 +536,7 @@ export function getDefaultPageSections(
     const parentSlug = parts[1];
     const subSlug = parts[2];
     const subDetail =
-      parentSlug && subSlug ? ALL_SERVICE_SUB_SERVICES[parentSlug]?.[subSlug] : undefined;
+      parentSlug && subSlug ? getServiceSubService(parentSlug, subSlug) : undefined;
 
     if (subDetail) {
       return [

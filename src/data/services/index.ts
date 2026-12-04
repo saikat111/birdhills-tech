@@ -30,18 +30,71 @@ export const ALL_SERVICE_SUB_SERVICES: Record<string, Record<string, SubServiceD
   "analytics-cro": ANALYTICS_SUB_SERVICES,
 };
 
-export function getServiceSubService(serviceSlug: string, subSlug: string): SubServiceDetail | undefined {
+/**
+ * Supports descriptive navigation URLs alongside canonical short sub-service slugs
+ * so both link structures resolve natively with HTTP 200 and full CMS metadata.
+ */
+export const SUB_SERVICE_ALIASES: Record<string, Record<string, string>> = {
+  "ai-automation": {
+    "whatsapp-ai-bots": "whatsapp",
+    "ai-sales-agents": "sales",
+    "workflow-automation": "workflow",
+    "ai-customer-support": "support",
+  },
+  "crm-marketing-automation": {
+    "appointment-scheduling": "appointments",
+  },
+};
+
+export function getServiceSubService(
+  serviceSlug: string,
+  subSlug: string
+): SubServiceDetail | undefined {
   const serviceGroup = ALL_SERVICE_SUB_SERVICES[serviceSlug];
   if (!serviceGroup) return undefined;
-  return serviceGroup[subSlug];
+
+  if (serviceGroup[subSlug]) {
+    return serviceGroup[subSlug];
+  }
+
+  const canonicalKey = SUB_SERVICE_ALIASES[serviceSlug]?.[subSlug];
+  if (canonicalKey && serviceGroup[canonicalKey]) {
+    return {
+      ...serviceGroup[canonicalKey],
+      slug: subSlug,
+    };
+  }
+
+  return undefined;
 }
 
 export function getAllServiceSubSlugs(): { slug: string; subSlug: string }[] {
   const result: { slug: string; subSlug: string }[] = [];
+  const seen = new Set<string>();
+
   for (const [serviceSlug, subServices] of Object.entries(ALL_SERVICE_SUB_SERVICES)) {
     for (const subSlug of Object.keys(subServices)) {
-      result.push({ slug: serviceSlug, subSlug });
+      const key = `${serviceSlug}/${subSlug}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        result.push({ slug: serviceSlug, subSlug });
+      }
     }
   }
+
+  for (const [serviceSlug, aliases] of Object.entries(SUB_SERVICE_ALIASES)) {
+    const serviceGroup = ALL_SERVICE_SUB_SERVICES[serviceSlug];
+    if (!serviceGroup) continue;
+    for (const [aliasSlug, targetKey] of Object.entries(aliases)) {
+      if (serviceGroup[targetKey]) {
+        const key = `${serviceSlug}/${aliasSlug}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          result.push({ slug: serviceSlug, subSlug: aliasSlug });
+        }
+      }
+    }
+  }
+
   return result;
 }
