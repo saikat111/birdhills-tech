@@ -192,7 +192,7 @@ export function ServicesClient({ initialServices }: ServicesClientProps) {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#F7F9FC] border-b border-[#E4E7EC] text-[11px] font-bold text-[#667085] uppercase tracking-wider">
+              <tr className="bg-[#FAF8F5] border-b border-[#E4E7EC] text-[11px] font-bold text-[#667085] uppercase tracking-wider">
                 <th className="py-3 px-4">Order</th>
                 <th className="py-3 px-4">Service Name</th>
                 <th className="py-3 px-4">Category</th>
@@ -203,17 +203,17 @@ export function ServicesClient({ initialServices }: ServicesClientProps) {
             <tbody className="divide-y divide-slate-100 text-xs">
               {services.map((s) => (
                 <tr key={s.id} className="hover:bg-slate-50/80 transition-colors">
-                  <td className="py-3 px-4 font-mono font-bold text-slate-400">
+                  <td className="py-3 px-4 font-mono font-bold text-neutral-400">
                     {s.sortOrder}
                   </td>
                   <td className="py-3 px-4">
-                    <div className="font-bold text-[#070B14] flex items-center gap-2">
+                    <div className="font-bold text-[#080808] flex items-center gap-2">
                       <span>{s.title}</span>
                       <a
                         href={`/services/${s.slug}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-slate-400 hover:text-[#C59B27]"
+                        className="text-neutral-400 hover:text-[#C59B27]"
                         title="Preview Public Page"
                       >
                         <ExternalLink size={12} />
@@ -253,7 +253,7 @@ export function ServicesClient({ initialServices }: ServicesClientProps) {
                     <button
                       type="button"
                       onClick={() => openEditModal(s)}
-                      className="p-1.5 text-slate-400 hover:text-[#C59B27] hover:bg-slate-100 rounded-lg transition-colors"
+                      className="p-1.5 text-neutral-400 hover:text-[#C59B27] hover:bg-slate-100 rounded-lg transition-colors"
                       title="Edit Service"
                     >
                       <Edit2 size={15} />
@@ -261,7 +261,7 @@ export function ServicesClient({ initialServices }: ServicesClientProps) {
                     <button
                       type="button"
                       onClick={() => handleDelete(s.id)}
-                      className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                      className="p-1.5 text-neutral-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                       title="Delete Service"
                     >
                       <Trash2 size={15} />
@@ -279,13 +279,13 @@ export function ServicesClient({ initialServices }: ServicesClientProps) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-2xs animate-in fade-in">
           <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] shadow-2xl border border-[#E4E7EC] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-[#070B14]">
+              <h3 className="text-lg font-bold text-[#080808]">
                 {editingService ? "Edit Service" : "Create New Service"}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700"
+                className="p-1 rounded-lg text-neutral-400 hover:text-slate-700"
               >
                 <X size={18} />
               </button>
@@ -294,7 +294,7 @@ export function ServicesClient({ initialServices }: ServicesClientProps) {
             <form onSubmit={handleSave} className="p-6 overflow-y-auto space-y-4 flex-1">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-[#070B14] uppercase">Title</label>
+                  <label className="text-xs font-bold text-[#080808] uppercase">Title</label>
                   <input
                     type="text"
                     required
@@ -309,25 +309,25 @@ export function ServicesClient({ initialServices }: ServicesClientProps) {
                           : form.slug,
                       });
                     }}
-                    className="w-full text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="w-full text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-[#070B14] uppercase">Slug</label>
+                  <label className="text-xs font-bold text-[#080808] uppercase">Slug</label>
                   <input
                     type="text"
                     required
                     value={form.slug}
                     onChange={(e) => setForm({ ...form, slug: e.target.value })}
-                    className="w-full text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="w-full text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-[#070B14] uppercase">Category</label>
+                  <label className="text-xs font-bold text-[#080808] uppercase">Category</label>
                   <select
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    className="w-full text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="w-full text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   >
                     <option value="Technology">Technology</option>
                     <option value="Creative">Creative</option>
@@ -336,42 +336,42 @@ export function ServicesClient({ initialServices }: ServicesClientProps) {
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-[#070B14] uppercase">Sort Order</label>
+                  <label className="text-xs font-bold text-[#080808] uppercase">Sort Order</label>
                   <input
                     type="number"
                     value={form.sortOrder}
                     onChange={(e) => setForm({ ...form, sortOrder: parseInt(e.target.value) || 0 })}
-                    className="w-full text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="w-full text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-[#070B14] uppercase">Short Description</label>
+                <label className="text-xs font-bold text-[#080808] uppercase">Short Description</label>
                 <input
                   type="text"
                   required
                   value={form.shortDesc}
                   onChange={(e) => setForm({ ...form, shortDesc: e.target.value })}
                   placeholder="One sentence summary for cards..."
-                  className="w-full text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                  className="w-full text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-[#070B14] uppercase">Full Description</label>
+                <label className="text-xs font-bold text-[#080808] uppercase">Full Description</label>
                 <textarea
                   rows={3}
                   required
                   value={form.fullDesc}
                   onChange={(e) => setForm({ ...form, fullDesc: e.target.value })}
                   placeholder="Detailed paragraph for service hero..."
-                  className="w-full text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl p-3 text-[#101828]"
+                  className="w-full text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl p-3 text-[#141414]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-[#070B14] uppercase">
+                <label className="text-xs font-bold text-[#080808] uppercase">
                   Features (One per line)
                 </label>
                 <textarea
@@ -379,27 +379,27 @@ export function ServicesClient({ initialServices }: ServicesClientProps) {
                   value={form.featuresRaw}
                   onChange={(e) => setForm({ ...form, featuresRaw: e.target.value })}
                   placeholder="Feature 1&#10;Feature 2&#10;Feature 3"
-                  className="w-full text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl p-3 text-[#101828]"
+                  className="w-full text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl p-3 text-[#141414]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-[#070B14] uppercase">SEO Title</label>
+                  <label className="text-xs font-bold text-[#080808] uppercase">SEO Title</label>
                   <input
                     type="text"
                     value={form.seoTitle}
                     onChange={(e) => setForm({ ...form, seoTitle: e.target.value })}
-                    className="w-full text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="w-full text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-[#070B14] uppercase">SEO Description</label>
+                  <label className="text-xs font-bold text-[#080808] uppercase">SEO Description</label>
                   <input
                     type="text"
                     value={form.seoDescription}
                     onChange={(e) => setForm({ ...form, seoDescription: e.target.value })}
-                    className="w-full text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="w-full text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   />
                 </div>
               </div>
@@ -412,7 +412,7 @@ export function ServicesClient({ initialServices }: ServicesClientProps) {
                   onChange={(e) => setForm({ ...form, published: e.target.checked })}
                   className="rounded text-[#C59B27]"
                 />
-                <label htmlFor="pubCheck" className="text-xs font-semibold text-[#070B14]">
+                <label htmlFor="pubCheck" className="text-xs font-semibold text-[#080808]">
                   Published & visible on public site
                 </label>
               </div>

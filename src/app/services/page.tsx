@@ -304,7 +304,7 @@ export default async function ServicesHubPage() {
   return (
     <div className="flex flex-col min-h-screen pt-24">
       {/* 1. LUXURY CORPORATE HERO SECTION */}
-      <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
+      <section className="relative py-24 md:py-32 bg-[#080808] text-white overflow-hidden">
         {/* Full-Bleed Corporate Photography Backdrop */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -316,8 +316,8 @@ export default async function ServicesHubPage() {
             className="object-cover object-center scale-105"
           />
           {/* Luminous Gold & Obsidian Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/85 to-[#070B14]/50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-transparent to-[#070B14]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/85 to-[#080808]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-transparent to-[#080808]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -356,26 +356,26 @@ export default async function ServicesHubPage() {
             </div>
 
             {/* Right Card: Practice Summary */}
-            <div className="lg:col-span-4 bg-[#0B0F19]/90 backdrop-blur-xl border border-[#C59B27]/30 p-7 rounded-3xl shadow-2xl space-y-4">
+            <div className="lg:col-span-4 bg-[#0D0D0D]/90 backdrop-blur-xl border border-[#C59B27]/30 p-7 rounded-3xl shadow-2xl space-y-4">
               <div className="text-xs font-extrabold uppercase tracking-wider text-[#D4AF37] flex items-center justify-between">
                 <span>Agency Credentials</span>
                 <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
               </div>
               <div className="space-y-3">
                 <div className="flex items-center justify-between pb-2 border-b border-white/10 text-xs">
-                  <span className="text-slate-300">Total Practice Areas</span>
+                  <span className="text-neutral-300">Total Practice Areas</span>
                   <span className="font-bold text-white">9 Specialized Disciplines</span>
                 </div>
                 <div className="flex items-center justify-between pb-2 border-b border-white/10 text-xs">
-                  <span className="text-slate-300">Performance Standard</span>
+                  <span className="text-neutral-300">Performance Standard</span>
                   <span className="font-bold text-[#D4AF37]">99+ Lighthouse Score</span>
                 </div>
                 <div className="flex items-center justify-between pb-2 border-b border-white/10 text-xs">
-                  <span className="text-slate-300">Project Governance</span>
+                  <span className="text-neutral-300">Project Governance</span>
                   <span className="font-bold text-white">Full Client Asset Transfer</span>
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-300">Performance Guarantee</span>
+                  <span className="text-neutral-300">Performance Guarantee</span>
                   <span className="font-bold text-[#D4AF37]">99.99% Uptime &amp; SLA</span>
                 </div>
               </div>
@@ -395,7 +395,7 @@ export default async function ServicesHubPage() {
               <span className="text-xs font-extrabold tracking-wider uppercase text-[#C59B27]">
                 FULL-SERVICE DIGITAL AGENCY
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight mt-2">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D0D0D] tracking-tight mt-2">
                 All 9 Core Service Disciplines
               </h2>
             </div>
@@ -419,7 +419,7 @@ export default async function ServicesHubPage() {
                 >
                   <div>
                     {/* Top Visual Imagery */}
-                    <div className="relative h-52 w-full bg-slate-900 overflow-hidden">
+                    <div className="relative h-52 w-full bg-[#0D0D0D] overflow-hidden">
                       <Image
                         src={service.image}
                         alt={service.title}
@@ -427,15 +427,15 @@ export default async function ServicesHubPage() {
                         sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/95 via-[#070B14]/40 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/95 via-[#080808]/40 to-transparent" />
 
                       {/* Overlaid Badges */}
                       <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                        <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#0B0F19] shadow-sm flex items-center gap-1.5">
+                        <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#0D0D0D] shadow-sm flex items-center gap-1.5">
                           <Icon size={12} className="text-[#C59B27]" />
                           {service.category}
                         </span>
-                        <span className="px-3 py-1 rounded-full text-[10px] font-extrabold bg-[#070B14] text-[#D4AF37] border border-[#C59B27]/40 shadow-sm">
+                        <span className="px-3 py-1 rounded-full text-[10px] font-extrabold bg-[#080808] text-[#D4AF37] border border-[#C59B27]/40 shadow-sm">
                           {service.price}
                         </span>
                       </div>
@@ -477,7 +477,7 @@ export default async function ServicesHubPage() {
                     <div className="grid grid-cols-2 gap-2.5">
                       <Link
                         href={`/book-a-meeting?service=${encodeURIComponent(service.title)}`}
-                        className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#070B14] hover:bg-[#1A2234] text-white text-xs font-bold transition-colors border border-slate-800"
+                        className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#080808] hover:bg-[#1C1A14] text-white text-xs font-bold transition-colors border border-neutral-800"
                       >
                         <Calendar size={13} className="text-[#D4AF37]" />
                         <span>Book Meeting</span>
@@ -506,7 +506,7 @@ export default async function ServicesHubPage() {
                     ) : (
                       <Link
                         href={service.slug}
-                        className="w-full text-center block text-xs font-bold text-[#0B0F19] group-hover:text-[#C59B27] py-1 transition-colors"
+                        className="w-full text-center block text-xs font-bold text-[#0D0D0D] group-hover:text-[#C59B27] py-1 transition-colors"
                       >
                         Deep-Dive Methodology & Deliverables →
                       </Link>
@@ -526,7 +526,7 @@ export default async function ServicesHubPage() {
             <span className="text-xs font-extrabold tracking-wider uppercase text-[#C59B27]">
               STRUCTURED EXECUTION
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight mt-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D0D0D] tracking-tight mt-2">
               Our 5-Stage Delivery Blueprint
             </h2>
             <p className="text-sm text-[#667085] mt-2">
@@ -549,7 +549,7 @@ export default async function ServicesHubPage() {
                       {phase.timeframe}
                     </span>
                   </div>
-                  <h3 className="text-sm font-bold text-[#0B0F19] leading-snug">
+                  <h3 className="text-sm font-bold text-[#0D0D0D] leading-snug">
                     {phase.title}
                   </h3>
                   <p className="text-xs text-[#667085] mt-2 leading-relaxed">
@@ -573,7 +573,7 @@ export default async function ServicesHubPage() {
             <span className="text-xs font-extrabold tracking-wider uppercase text-[#C59B27]">
               GLOBAL ENTERPRISE STANDARDS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight mt-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D0D0D] tracking-tight mt-2">
               Technology Stack by Discipline
             </h2>
             <p className="text-sm text-[#667085] mt-2">
@@ -589,7 +589,7 @@ export default async function ServicesHubPage() {
               >
                 <div className="flex items-center gap-2">
                   <Server size={18} className="text-[#C59B27]" />
-                  <h3 className="text-sm font-bold text-[#0B0F19]">{group.category}</h3>
+                  <h3 className="text-sm font-bold text-[#0D0D0D]">{group.category}</h3>
                 </div>
                 <div className="space-y-2">
                   {group.tools.map((tool) => (
@@ -615,7 +615,7 @@ export default async function ServicesHubPage() {
             <span className="text-xs font-extrabold tracking-wider uppercase text-[#C59B27]">
               THE BIRD HILLS DIFFERENCE
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight mt-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D0D0D] tracking-tight mt-2">
               Our 4 Engineering Commitments
             </h2>
           </div>
@@ -625,7 +625,7 @@ export default async function ServicesHubPage() {
               <div className="w-12 h-12 rounded-xl bg-[#C59B27]/10 text-[#C59B27] flex items-center justify-center">
                 <Zap size={22} />
               </div>
-              <h3 className="text-base font-bold text-[#0B0F19]">High-Speed Performance</h3>
+              <h3 className="text-base font-bold text-[#0D0D0D]">High-Speed Performance</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Engineered for optimal speed and responsiveness, ensuring high conversion rates and seamless user experiences.
               </p>
@@ -635,7 +635,7 @@ export default async function ServicesHubPage() {
               <div className="w-12 h-12 rounded-xl bg-[#C59B27]/10 text-[#C59B27] flex items-center justify-center">
                 <Lock size={22} />
               </div>
-              <h3 className="text-base font-bold text-[#0B0F19]">Zero-Trust Security</h3>
+              <h3 className="text-base font-bold text-[#0D0D0D]">Zero-Trust Security</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 HTTPS, parameterized queries, CSRF defenses, and international enterprise data sovereignty compliant architecture from day one.
               </p>
@@ -645,7 +645,7 @@ export default async function ServicesHubPage() {
               <div className="w-12 h-12 rounded-xl bg-[#C59B27]/10 text-[#C59B27] flex items-center justify-center">
                 <Clock size={22} />
               </div>
-              <h3 className="text-base font-bold text-[#0B0F19]">Guaranteed SLAs</h3>
+              <h3 className="text-base font-bold text-[#0D0D0D]">Guaranteed SLAs</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Clear contractual milestone dates, weekly staging reviews, and responsive post-launch bug resolution guarantees.
               </p>
@@ -655,7 +655,7 @@ export default async function ServicesHubPage() {
               <div className="w-12 h-12 rounded-xl bg-[#C59B27]/10 text-[#C59B27] flex items-center justify-center">
                 <Compass size={22} />
               </div>
-              <h3 className="text-base font-bold text-[#0B0F19]">Full IP Ownership</h3>
+              <h3 className="text-base font-bold text-[#0D0D0D]">Full IP Ownership</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 100% of the source code, design systems, and database configurations belong to you upon final handover.
               </p>

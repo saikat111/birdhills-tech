@@ -36,7 +36,7 @@ export function AiCapabilitySection() {
                 PRACTICAL AI INTEGRATIONS
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070B14] tracking-tight leading-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#080808] tracking-tight leading-tight">
                 Smarter digital experiences start here.
               </h2>
 
@@ -76,7 +76,7 @@ export function AiCapabilitySection() {
                       <Icon size={18} />
                     </div>
                     <div>
-                      <h3 className="text-sm sm:text-base font-bold text-[#070B14] mb-1">
+                      <h3 className="text-sm sm:text-base font-bold text-[#080808] mb-1">
                         {cap.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">

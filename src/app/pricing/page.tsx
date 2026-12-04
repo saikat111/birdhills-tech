@@ -144,7 +144,7 @@ export default async function PricingPage() {
   return (
     <div className="flex flex-col min-h-screen pt-24">
       {/* 1. HERO SECTION WITH GLOBAL ARCHITECTURE */}
-      <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
+      <section className="relative py-24 md:py-32 bg-[#080808] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src={cmsData?.heroImage || "/images/generated/visual_executive_growth.jpg"}
@@ -154,8 +154,8 @@ export default async function PricingPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/80 to-[#070B14]/50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-transparent to-[#070B14]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/80 to-[#080808]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-transparent to-[#080808]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -166,7 +166,7 @@ export default async function PricingPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
               {cmsData?.heroHeadline || "Predictable investments. Exceptional digital returns."}
             </h1>
-            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
+            <p className="text-lg sm:text-xl text-neutral-300 leading-relaxed font-normal">
               {cmsData?.heroSubcopy ||
                 "No hidden agency fees, bloated markups, or vendor lock-in. Explore our transparent investment tiers designed for ambitious businesses worldwide."}
             </p>
@@ -185,7 +185,7 @@ export default async function PricingPage() {
                 <Zap size={15} />
                 Fixed-Scope Sprints
               </div>
-              <h3 className="text-base font-bold text-[#070B14]">Defined Scope & Fixed Budget</h3>
+              <h3 className="text-base font-bold text-[#080808]">Defined Scope & Fixed Budget</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Ideal for websites, portals, and defined product launches with agreed milestones and delivery deadlines.
               </p>
@@ -196,7 +196,7 @@ export default async function PricingPage() {
                 <Clock size={15} />
                 Dedicated Product Squad
               </div>
-              <h3 className="text-base font-bold text-[#070B14]">Agile Bi-Weekly Sprints</h3>
+              <h3 className="text-base font-bold text-[#080808]">Agile Bi-Weekly Sprints</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Full-stack engineers, UI/UX designers, and QA dedicated exclusively to your continuous roadmap and features.
               </p>
@@ -207,7 +207,7 @@ export default async function PricingPage() {
                 <ShieldCheck size={15} />
                 Strategic Growth Retainer
               </div>
-              <h3 className="text-base font-bold text-[#070B14]">Ongoing Pipeline Scaling</h3>
+              <h3 className="text-base font-bold text-[#080808]">Ongoing Pipeline Scaling</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Continuous performance marketing, technical SEO, and conversion optimization driving commercial revenue.
               </p>
@@ -223,7 +223,7 @@ export default async function PricingPage() {
             <span className="text-xs font-bold tracking-wider uppercase text-[#C59B27]">
               CURATED PRODUCTION PACKAGES
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#070B14] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#080808] tracking-tight">
               Transparent Packages Built for Execution
             </h2>
             <p className="text-sm text-[#667085]">
@@ -237,7 +237,7 @@ export default async function PricingPage() {
       </section>
 
             {/* 4. COMMERCIAL ASSURANCE & ENTERPRISE GUARANTEE */}
-      <section className="py-20 bg-[#070B14] text-white border-y border-[#1E293B]">
+      <section className="py-20 bg-[#080808] text-white border-y border-[#26231B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
@@ -248,7 +248,7 @@ export default async function PricingPage() {
                 sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-transparent to-transparent opacity-60" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent opacity-60" />
             </div>
 
             <div className="lg:col-span-6 space-y-6">
@@ -258,7 +258,7 @@ export default async function PricingPage() {
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 Milestone-Backed Invoicing & Zero Risk Delivery
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
                 We eliminate the uncertainty of typical digital agency billing. Every project is broken into verifiable stage deliverables tied directly to milestone approvals before any final payment is released.
               </p>
 
@@ -269,7 +269,7 @@ export default async function PricingPage() {
                   </div>
                   <div>
                     <div className="text-xs font-bold text-white">Full Source Code & IP Handover</div>
-                    <div className="text-xs text-slate-400">100% intellectual property rights, Git repositories, and documentation transferred to your organization upon project completion.</div>
+                    <div className="text-xs text-neutral-400">100% intellectual property rights, Git repositories, and documentation transferred to your organization upon project completion.</div>
                   </div>
                 </div>
 
@@ -279,7 +279,7 @@ export default async function PricingPage() {
                   </div>
                   <div>
                     <div className="text-xs font-bold text-white">90-Day Post-Launch SLA Warranty</div>
-                    <div className="text-xs text-slate-400">Every build includes 90 days of complimentary bug fixing, security patching, and director-level oversight.</div>
+                    <div className="text-xs text-neutral-400">Every build includes 90 days of complimentary bug fixing, security patching, and director-level oversight.</div>
                   </div>
                 </div>
               </div>

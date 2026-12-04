@@ -12,7 +12,7 @@ export default async function AdminLayout({
   const adminUser = await getAdminSession();
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC]">
+    <div className="min-h-screen bg-[#FAF8F5]">
       {adminUser ? (
         <div className="flex flex-col lg:flex-row min-h-screen">
           <AdminSidebar adminUser={adminUser} />

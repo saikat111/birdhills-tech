@@ -61,7 +61,7 @@ export function IndustryVerticalsSection() {
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-widest text-[#B38728] uppercase bg-[#C59B27]/10 border border-[#C59B27]/30 mb-3">
               GLOBAL INDUSTRY VERTICALS
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070B14] tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#080808] tracking-tight leading-tight">
               Tailored solutions for premier global sectors.
             </h2>
             <p className="text-base sm:text-lg text-[#667085] mt-4">
@@ -91,7 +91,7 @@ export function IndustryVerticalsSection() {
               >
                 {/* Visual Image Header */}
                 <div
-                  className={`relative w-full bg-slate-900 overflow-hidden ${
+                  className={`relative w-full bg-[#0D0D0D] overflow-hidden ${
                     idx === 0 ? "h-64 sm:h-72" : "h-52"
                   }`}
                 >
@@ -102,11 +102,11 @@ export function IndustryVerticalsSection() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/90 via-[#070B14]/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-[#080808]/30 to-transparent" />
 
                   {/* Overlaid Badges */}
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/90 backdrop-blur-md text-[#070B14] shadow-sm">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/90 backdrop-blur-md text-[#080808] shadow-sm">
                       <Icon size={12} className="text-[#C59B27]" />
                       {ind.market}
                     </span>

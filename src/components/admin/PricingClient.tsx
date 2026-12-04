@@ -199,7 +199,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4E7EC]">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#070B14]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#080808]">
             Pricing Packages CMS
           </h1>
           <p className="text-xs sm:text-sm text-[#667085] mt-1">
@@ -210,7 +210,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
           <Link
             href="/pricing"
             target="_blank"
-            className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#F7F9FC] text-slate-700 text-xs font-semibold rounded-xl transition-colors inline-flex items-center gap-1.5"
+            className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#FAF8F5] text-slate-700 text-xs font-semibold rounded-xl transition-colors inline-flex items-center gap-1.5"
           >
             <ExternalLink size={14} />
             View Live Pricing
@@ -251,7 +251,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                         {t.badge}
                       </span>
                     )}
-                    <h3 className="text-xl font-bold text-[#070B14] mt-1">{t.name}</h3>
+                    <h3 className="text-xl font-bold text-[#080808] mt-1">{t.name}</h3>
                   </div>
 
                   <div className="flex items-center gap-1">
@@ -259,40 +259,40 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                       type="button"
                       onClick={() => toggleActive(t)}
                       title={t.active ? "Published (Click to hide)" : "Hidden (Click to publish)"}
-                      className="p-1 rounded text-slate-400 hover:text-slate-700"
+                      className="p-1 rounded text-neutral-400 hover:text-slate-700"
                     >
                       {t.active ? (
                         <CheckCircle2 size={16} className="text-emerald-600" />
                       ) : (
-                        <XCircle size={16} className="text-slate-400" />
+                        <XCircle size={16} className="text-neutral-400" />
                       )}
                     </button>
                     <button
                       type="button"
                       onClick={() => openEditModal(t)}
-                      className="p-1 text-slate-400 hover:text-[#C59B27]"
+                      className="p-1 text-neutral-400 hover:text-[#C59B27]"
                     >
                       <Edit2 size={15} />
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(t.id, t.name)}
-                      className="p-1 text-slate-400 hover:text-rose-600"
+                      className="p-1 text-neutral-400 hover:text-rose-600"
                     >
                       <Trash2 size={15} />
                     </button>
                   </div>
                 </div>
 
-                <div className="text-2xl font-black text-[#070B14] mb-1">{t.priceAed}</div>
-                <div className="text-[11px] text-slate-400 mb-3 font-mono">
+                <div className="text-2xl font-black text-[#080808] mb-1">{t.priceAed}</div>
+                <div className="text-[11px] text-neutral-400 mb-3 font-mono">
                   {t.billingType} · {t.deliveryTime || "Flexible"}
                 </div>
 
                 <p className="text-xs text-[#667085] line-clamp-2 mb-4">{t.description}</p>
 
                 <div className="space-y-1.5 pt-3 border-t border-slate-100">
-                  <div className="text-[10px] font-bold uppercase text-slate-400">
+                  <div className="text-[10px] font-bold uppercase text-neutral-400">
                     Included Features ({features.length}):
                   </div>
                   {features.slice(0, 4).map((f) => (
@@ -302,7 +302,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                     </div>
                   ))}
                   {features.length > 4 && (
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10px] text-neutral-400">
                       +{features.length - 4} more deliverables
                     </div>
                   )}
@@ -327,13 +327,13 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 backdrop-blur-2xs overflow-y-auto">
           <div className="bg-white rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col shadow-2xl my-8">
             <div className="p-5 border-b border-[#E4E7EC] flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#070B14]">
+              <h3 className="text-base font-bold text-[#080808]">
                 {editingTier ? "Edit Pricing Package" : "Create Pricing Package"}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100"
+                className="p-1 text-neutral-400 hover:text-slate-700 rounded-lg hover:bg-slate-100"
               >
                 <X size={18} />
               </button>
@@ -358,7 +358,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                     value={form.name}
                     onChange={(e) => handleNameChange(e.target.value)}
                     placeholder="e.g. Growth Launchpad"
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   />
                 </div>
 
@@ -369,7 +369,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                     required
                     value={form.slug}
                     onChange={(e) => setForm({ ...form, slug: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs font-mono text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs font-mono text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   />
                 </div>
               </div>
@@ -385,7 +385,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                     value={form.priceAed}
                     onChange={(e) => setForm({ ...form, priceAed: e.target.value })}
                     placeholder="$9,500"
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   />
                 </div>
 
@@ -396,7 +396,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                   <select
                     value={form.billingType}
                     onChange={(e) => setForm({ ...form, billingType: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   >
                     <option value="one-time">One-Time Project</option>
                     <option value="monthly">Monthly Retainer</option>
@@ -412,7 +412,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                     value={form.deliveryTime}
                     onChange={(e) => setForm({ ...form, deliveryTime: e.target.value })}
                     placeholder="3-4 Weeks"
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   />
                 </div>
               </div>
@@ -427,7 +427,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                     value={form.badge}
                     onChange={(e) => setForm({ ...form, badge: e.target.value })}
                     placeholder="Most Popular"
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   />
                 </div>
 
@@ -439,7 +439,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                     type="number"
                     value={form.sortOrder}
                     onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })}
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   />
                 </div>
               </div>
@@ -454,7 +454,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="2-3 sentence overview of this engagement scope..."
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -468,7 +468,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                   value={form.featuresRaw}
                   onChange={(e) => setForm({ ...form, featuresRaw: e.target.value })}
                   placeholder="Custom Next.js & TypeScript Architecture&#10;Sub-second Core Web Vitals&#10;Full IP Ownership"
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs font-mono text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs font-mono text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -498,7 +498,7 @@ export function PricingClient({ initialTiers }: PricingClientProps) {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#F7F9FC] text-slate-700 text-xs font-semibold rounded-xl transition-colors"
+                  className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#FAF8F5] text-slate-700 text-xs font-semibold rounded-xl transition-colors"
                 >
                   Cancel
                 </button>

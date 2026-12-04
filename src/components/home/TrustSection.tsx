@@ -26,7 +26,7 @@ export function TrustSection({
             <div className="text-xs font-bold tracking-widest text-[#C59B27] uppercase">
               {headline}
             </div>
-            <p className="text-sm sm:text-base font-semibold text-[#070B14] leading-snug">
+            <p className="text-sm sm:text-base font-semibold text-[#080808] leading-snug">
               {statement}
             </p>
           </div>
@@ -38,7 +38,7 @@ export function TrustSection({
               return (
                 <div
                   key={pillar.label}
-                  className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80 hover:border-[#C59B27]/40 transition-colors shadow-2xs text-xs font-semibold text-[#101828]"
+                  className="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80 hover:border-[#C59B27]/40 transition-colors shadow-2xs text-xs font-semibold text-[#141414]"
                 >
                   <Icon size={15} className="text-[#C59B27] shrink-0" />
                   <span>{pillar.label}</span>

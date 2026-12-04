@@ -178,7 +178,7 @@ export default async function HostingPage() {
   return (
     <div className="flex flex-col min-h-screen pt-24">
       {/* 1. HERO SECTION */}
-      <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
+      <section className="relative py-24 md:py-32 bg-[#080808] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/generated/hero_hosting_cloud.jpg"
@@ -188,8 +188,8 @@ export default async function HostingPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/85 to-[#070B14]/50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-transparent to-[#070B14]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/85 to-[#080808]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-transparent to-[#080808]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -201,7 +201,7 @@ export default async function HostingPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
               Enterprise Cloud Hosting Engineered for Speed & Uptime.
             </h1>
-            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
+            <p className="text-lg sm:text-xl text-neutral-300 leading-relaxed font-normal">
               High-speed NVMe RAID arrays, ultra-low edge latency, free Let&apos;s Encrypt Wildcard SSL, automated off-site backups, and white-glove 0-downtime migration.
             </p>
 
@@ -230,7 +230,7 @@ export default async function HostingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC]">
-              <div className="text-2xl sm:text-3xl font-black text-[#070B14]">99.99%</div>
+              <div className="text-2xl sm:text-3xl font-black text-[#080808]">99.99%</div>
               <div className="text-xs text-[#667085] font-semibold uppercase mt-1">Uptime SLA Guarantee</div>
             </div>
             <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC]">
@@ -238,7 +238,7 @@ export default async function HostingPage() {
               <div className="text-xs text-[#667085] font-semibold uppercase mt-1">Global Edge Latency</div>
             </div>
             <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC]">
-              <div className="text-2xl sm:text-3xl font-black text-[#070B14]">Pure NVMe</div>
+              <div className="text-2xl sm:text-3xl font-black text-[#080808]">Pure NVMe</div>
               <div className="text-xs text-[#667085] font-semibold uppercase mt-1">Gen4 Enterprise Storage</div>
             </div>
             <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC]">
@@ -256,7 +256,7 @@ export default async function HostingPage() {
             <span className="text-xs font-bold tracking-wider uppercase text-[#C59B27]">
               PREMIUM INFRASTRUCTURE TIERS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#070B14] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#080808] tracking-tight">
               Select Your Cloud Architecture
             </h2>
             <p className="text-sm text-[#667085]">
@@ -295,10 +295,10 @@ export default async function HostingPage() {
                   <div>
                     {/* Header */}
                     <div className="mb-6">
-                      <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                      <div className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1">
                         {plan.badge && !plan.popular ? plan.badge : plan.category.toUpperCase()}
                       </div>
-                      <h3 className="text-xl font-extrabold text-[#070B14] mb-2">{plan.name}</h3>
+                      <h3 className="text-xl font-extrabold text-[#080808] mb-2">{plan.name}</h3>
                       <p className="text-xs text-[#667085] leading-relaxed line-clamp-2">
                         {plan.description}
                       </p>
@@ -307,7 +307,7 @@ export default async function HostingPage() {
                     {/* Price */}
                     <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-slate-200/80 mb-6">
                       <div className="flex items-baseline gap-1">
-                        <span className="text-3xl font-black text-[#070B14] tracking-tight">
+                        <span className="text-3xl font-black text-[#080808] tracking-tight">
                           {plan.priceAed || plan.priceUsd}
                         </span>
                         <span className="text-xs text-slate-500 font-medium">{plan.billingCycle}</span>
@@ -326,7 +326,7 @@ export default async function HostingPage() {
                         Hardware & Service Specs:
                       </div>
                       {features.map((feat: string) => (
-                        <div key={feat} className="flex items-start gap-2 text-xs text-[#070B14]">
+                        <div key={feat} className="flex items-start gap-2 text-xs text-[#080808]">
                           <CheckCircle2 size={14} className="text-[#C59B27] shrink-0 mt-0.5" />
                           <span className="leading-snug">{feat}</span>
                         </div>
@@ -343,7 +343,7 @@ export default async function HostingPage() {
                       className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold transition-all ${
                         plan.popular
                           ? "bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] hover:brightness-105 text-white shadow-md shadow-[#C59B27]/25"
-                          : "bg-[#070B14] hover:bg-[#1a2336] text-white"
+                          : "bg-[#080808] hover:bg-[#1a2336] text-white"
                       }`}
                     >
                       <Zap size={14} />
@@ -374,7 +374,7 @@ export default async function HostingPage() {
             <span className="text-xs font-bold tracking-wider uppercase text-[#C59B27]">
               ENGINEERED FOR SUPREMACY
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#070B14] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#080808] tracking-tight">
               The Bird Hills Cloud Architecture
             </h2>
             <p className="text-sm text-[#667085]">
@@ -387,7 +387,7 @@ export default async function HostingPage() {
               <div className="w-12 h-12 rounded-2xl bg-[#C59B27]/10 flex items-center justify-center text-[#C59B27]">
                 <HardDrive size={24} />
               </div>
-              <h3 className="text-lg font-extrabold text-[#070B14]">Pure NVMe Gen4 Storage</h3>
+              <h3 className="text-lg font-extrabold text-[#080808]">Pure NVMe Gen4 Storage</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Up to 7,000 MB/s read and write speeds. Traditional SATA SSDs throttle databases and dynamic WordPress queries; our NVMe arrays handle high-concurrency traffic effortlessly.
               </p>
@@ -397,7 +397,7 @@ export default async function HostingPage() {
               <div className="w-12 h-12 rounded-2xl bg-[#C59B27]/10 flex items-center justify-center text-[#C59B27]">
                 <Globe size={24} />
               </div>
-              <h3 className="text-lg font-extrabold text-[#070B14]">Sub-15ms Anycast Edge Latency</h3>
+              <h3 className="text-lg font-extrabold text-[#080808]">Sub-15ms Anycast Edge Latency</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Our distributed global edge nodes cache and serve your web application with near-zero network delay to international users.
               </p>
@@ -407,7 +407,7 @@ export default async function HostingPage() {
               <div className="w-12 h-12 rounded-2xl bg-[#C59B27]/10 flex items-center justify-center text-[#C59B27]">
                 <ShieldCheck size={24} />
               </div>
-              <h3 className="text-lg font-extrabold text-[#070B14]">Zero-Trust Security & DDoS</h3>
+              <h3 className="text-lg font-extrabold text-[#080808]">Zero-Trust Security & DDoS</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Enterprise 100 Gbps+ anti-DDoS scrubbing, Web Application Firewall (WAF), automated malware isolation, and free automatic Let&apos;s Encrypt Wildcard SSL renewals.
               </p>
@@ -417,7 +417,7 @@ export default async function HostingPage() {
       </section>
 
       {/* 5. WHITE-GLOVE MIGRATION GUARANTEE */}
-      <section className="py-20 bg-gradient-to-br from-[#070B14] via-[#0F1420] to-[#070B14] border-t border-[#C59B27]/25 text-white" id="migration">
+      <section className="py-20 bg-gradient-to-br from-[#080808] via-[#0F1420] to-[#080808] border-t border-[#C59B27]/25 text-white" id="migration">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
@@ -427,7 +427,7 @@ export default async function HostingPage() {
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
                 Switch to Bird Hills Cloud with Zero Downtime Guarantee.
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
                 Tired of slow shared hosting, frequent outages, or unresponsive support? Our senior cloud engineers migrate your website, databases, SSL certificates, and email inboxes free of charge without taking your business offline.
               </p>
               <div className="space-y-3 pt-2">
@@ -448,7 +448,7 @@ export default async function HostingPage() {
 
             <div className="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 space-y-6">
               <h3 className="text-xl font-bold text-white">Request Free Migration Assistance</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-neutral-300 leading-relaxed">
                 Connect directly with our cloud engineering desk to schedule your seamless site transfer.
               </p>
               <div className="space-y-3">
@@ -463,7 +463,7 @@ export default async function HostingPage() {
                 </a>
                 <Link
                   href="/contact"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-white text-[#070B14] hover:bg-slate-100 text-xs font-bold transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-white text-[#080808] hover:bg-slate-100 text-xs font-bold transition-all"
                 >
                   <span>Submit Migration Brief</span>
                   <ArrowRight size={14} />

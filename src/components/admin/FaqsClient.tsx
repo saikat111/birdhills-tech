@@ -152,7 +152,7 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4E7EC]">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#070B14]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#080808]">
             Frequently Asked Questions (FAQs)
           </h1>
           <p className="text-xs sm:text-sm text-[#667085] mt-1">
@@ -172,20 +172,20 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
       {/* Filter Bar */}
       <div className="flex flex-col sm:flex-row items-center gap-3">
         <div className="relative flex-1 w-full">
-          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" />
           <input
             type="text"
             placeholder="Search questions or answers..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-white border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] placeholder:text-slate-400 focus:outline-none focus:border-[#C59B27]"
+            className="w-full pl-10 pr-4 py-2 bg-white border border-[#E4E7EC] rounded-xl text-xs text-[#080808] placeholder:text-neutral-400 focus:outline-none focus:border-[#C59B27]"
           />
         </div>
 
         <select
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
-          className="w-full sm:w-56 px-3 py-2 bg-white border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+          className="w-full sm:w-56 px-3 py-2 bg-white border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:outline-none focus:border-[#C59B27]"
         >
           <option value="all">All Categories ({faqs.length})</option>
           {CATEGORIES.map((c) => (
@@ -211,11 +211,11 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C59B27]/10] text-[#C59B27] border border-[#C59B27]/25]">
                     {faq.category}
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[10px] text-neutral-400 font-mono">
                     Order: {faq.sortOrder}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-[#070B14]">{faq.question}</h3>
+                <h3 className="text-sm font-bold text-[#080808]">{faq.question}</h3>
                 <p className="text-xs text-[#475467] leading-relaxed pt-1 whitespace-pre-line">
                   {faq.answer}
                 </p>
@@ -226,18 +226,18 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
                   type="button"
                   onClick={() => toggleActive(faq)}
                   title={faq.active ? "Active on site (Click to hide)" : "Hidden (Click to publish)"}
-                  className="p-1 rounded-md text-slate-400 hover:text-slate-700"
+                  className="p-1 rounded-md text-neutral-400 hover:text-slate-700"
                 >
                   {faq.active ? (
                     <CheckCircle2 size={17} className="text-emerald-600" />
                   ) : (
-                    <XCircle size={17} className="text-slate-400" />
+                    <XCircle size={17} className="text-neutral-400" />
                   )}
                 </button>
                 <button
                   type="button"
                   onClick={() => openEditModal(faq)}
-                  className="p-1.5 text-slate-400 hover:text-[#C59B27] rounded-lg hover:bg-slate-100 transition-colors"
+                  className="p-1.5 text-neutral-400 hover:text-[#C59B27] rounded-lg hover:bg-slate-100 transition-colors"
                   title="Edit"
                 >
                   <Edit2 size={15} />
@@ -245,7 +245,7 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
                 <button
                   type="button"
                   onClick={() => handleDelete(faq.id, faq.question)}
-                  className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors"
+                  className="p-1.5 text-neutral-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors"
                   title="Delete"
                 >
                   <Trash2 size={15} />
@@ -256,7 +256,7 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
         ))}
 
         {filteredFaqs.length === 0 && (
-          <div className="p-12 text-center text-xs text-slate-400 bg-white rounded-2xl border border-[#E4E7EC]">
+          <div className="p-12 text-center text-xs text-neutral-400 bg-white rounded-2xl border border-[#E4E7EC]">
             No FAQs found. Click &ldquo;Add New FAQ&rdquo; to add common client queries.
           </div>
         )}
@@ -267,13 +267,13 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 backdrop-blur-2xs">
           <div className="bg-white rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden">
             <div className="p-5 border-b border-[#E4E7EC] flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#070B14]">
+              <h3 className="text-base font-bold text-[#080808]">
                 {editingFaq ? "Edit FAQ" : "Add New FAQ"}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100"
+                className="p-1 text-neutral-400 hover:text-slate-700 rounded-lg hover:bg-slate-100"
               >
                 <X size={18} />
               </button>
@@ -297,7 +297,7 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
                   value={form.question}
                   onChange={(e) => setForm({ ...form, question: e.target.value })}
                   placeholder="e.g. How does Bird Hills Tech structure project timelines and sprints?"
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -309,7 +309,7 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
                   <select
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -327,7 +327,7 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
                     type="number"
                     value={form.sortOrder}
                     onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })}
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   />
                 </div>
               </div>
@@ -342,7 +342,7 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
                   value={form.answer}
                   onChange={(e) => setForm({ ...form, answer: e.target.value })}
                   placeholder="Clear, authoritative explanation addressing the prospective client..."
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none leading-relaxed"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none leading-relaxed"
                 />
               </div>
 
@@ -362,7 +362,7 @@ export function FaqsClient({ initialFaqs }: FaqsClientProps) {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#F7F9FC] text-slate-700 text-xs font-semibold rounded-xl transition-colors"
+                  className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#FAF8F5] text-slate-700 text-xs font-semibold rounded-xl transition-colors"
                 >
                   Cancel
                 </button>

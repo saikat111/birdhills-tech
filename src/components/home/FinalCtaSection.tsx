@@ -24,7 +24,7 @@ export function FinalCtaSection({ sectionData }: FinalCtaSectionProps) {
   const showWhatsApp = sectionData?.showWhatsApp !== false;
 
   return (
-    <section className="py-24 bg-[#070B14] text-white relative overflow-hidden border-t border-[#C59B27]/20">
+    <section className="py-24 bg-[#080808] text-white relative overflow-hidden border-t border-[#C59B27]/20">
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#C59B27]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -38,7 +38,7 @@ export function FinalCtaSection({ sectionData }: FinalCtaSectionProps) {
             {headline}
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl mx-auto">
             {subcopy}
           </p>
 
@@ -65,7 +65,7 @@ export function FinalCtaSection({ sectionData }: FinalCtaSectionProps) {
                 href="https://wa.me/971524405785?text=Hello%20Bird%20Hills%20Tech%2C%20I%20would%20like%20to%20start%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-400 hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm text-neutral-400 hover:text-white transition-colors"
               >
                 <MessageCircle size={16} className="text-[#25D366]" />
                 <span>Prefer a direct message?</span>

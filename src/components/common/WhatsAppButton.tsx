@@ -26,7 +26,7 @@ export function WhatsAppButton({ whatsappNumber = "+971 52 440 5785" }: WhatsApp
     >
       {/* Tooltip / Label */}
       <div
-        className={`hidden sm:flex items-center px-3.5 py-1.5 rounded-full bg-[#0B1730] text-white text-xs font-semibold shadow-xl border border-slate-700/60 transition-all duration-300 pointer-events-none ${
+        className={`hidden sm:flex items-center px-3.5 py-1.5 rounded-full bg-[#12100B] text-white text-xs font-semibold shadow-xl border border-neutral-700/60 transition-all duration-300 pointer-events-none ${
           isHovered
             ? "opacity-100 translate-x-0"
             : "opacity-0 translate-x-2 pointer-events-none"

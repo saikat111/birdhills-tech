@@ -61,9 +61,9 @@ export async function sendBookingNotification(data: BookingEmailData) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>New Consultation Booking</title>
         <style>
-          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 24px; color: #1e293b; }
+          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 24px; color: #26231B; }
           .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-          .header { background-color: #070B14; padding: 32px 28px; text-align: center; border-bottom: 3px solid #C59B27; }
+          .header { background-color: #080808; padding: 32px 28px; text-align: center; border-bottom: 3px solid #C59B27; }
           .header h1 { margin: 0 0 8px; color: #ffffff; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
           .header p { margin: 0; color: #D4AF37; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
           .content { padding: 32px 28px; }
@@ -72,7 +72,7 @@ export async function sendBookingNotification(data: BookingEmailData) {
           .message-box { background-color: #f8fafc; border-left: 4px solid #C59B27; padding: 14px 18px; border-radius: 6px; font-size: 14px; line-height: 1.6; color: #334155; margin-top: 10px; font-style: italic; }
           .cta-group { margin-top: 28px; text-align: center; }
           .btn-gold { display: inline-block; background: linear-gradient(135deg, #D4AF37, #B38728); color: #ffffff !important; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; margin: 6px; }
-          .btn-outline { display: inline-block; background: #070B14; color: #ffffff !important; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; margin: 6px; }
+          .btn-outline { display: inline-block; background: #080808; color: #ffffff !important; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; margin: 6px; }
           .footer { background-color: #f8fafc; padding: 20px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; }
         </style>
       </head>
@@ -92,36 +92,36 @@ export async function sendBookingNotification(data: BookingEmailData) {
               <table style="width: 100%; border-collapse: collapse;">
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Client Name</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 700; font-size: 14px; text-align: right;">${data.name}</td>
+                  <td style="padding: 10px 0; color: #121212; font-weight: 700; font-size: 14px; text-align: right;">${data.name}</td>
                 </tr>
                 ${data.company ? `
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Company</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 600; font-size: 14px; text-align: right;">${data.company}</td>
+                  <td style="padding: 10px 0; color: #121212; font-weight: 600; font-size: 14px; text-align: right;">${data.company}</td>
                 </tr>` : ""}
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Email</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 600; font-size: 14px; text-align: right;">
+                  <td style="padding: 10px 0; color: #121212; font-weight: 600; font-size: 14px; text-align: right;">
                     <a href="mailto:${data.email}" style="color: #B38728; text-decoration: none;">${data.email}</a>
                   </td>
                 </tr>
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Phone / WhatsApp</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 600; font-size: 14px; text-align: right;">
-                    <a href="tel:${cleanPhone}" style="color: #0f172a; text-decoration: none;">${data.phone}</a>
+                  <td style="padding: 10px 0; color: #121212; font-weight: 600; font-size: 14px; text-align: right;">
+                    <a href="tel:${cleanPhone}" style="color: #121212; text-decoration: none;">${data.phone}</a>
                   </td>
                 </tr>
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Service</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 700; font-size: 14px; text-align: right;">${data.service}</td>
+                  <td style="padding: 10px 0; color: #121212; font-weight: 700; font-size: 14px; text-align: right;">${data.service}</td>
                 </tr>
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Preferred Date</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 700; font-size: 14px; text-align: right;">${data.date}</td>
+                  <td style="padding: 10px 0; color: #121212; font-weight: 700; font-size: 14px; text-align: right;">${data.date}</td>
                 </tr>
                 <tr>
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Preferred Time</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 700; font-size: 14px; text-align: right;">${data.timeSlot}</td>
+                  <td style="padding: 10px 0; color: #121212; font-weight: 700; font-size: 14px; text-align: right;">${data.timeSlot}</td>
                 </tr>
               </table>
 
@@ -170,9 +170,9 @@ export async function sendBookingNotification(data: BookingEmailData) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Consultation Request Received - Bird Hills Tech</title>
         <style>
-          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #1e293b; }
+          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #26231B; }
           .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; }
-          .header { background-color: #070B14; padding: 32px 28px; text-align: center; border-bottom: 3px solid #C59B27; }
+          .header { background-color: #080808; padding: 32px 28px; text-align: center; border-bottom: 3px solid #C59B27; }
           .header h1 { margin: 0 0 6px; color: #ffffff; font-size: 20px; font-weight: 700; }
           .header p { margin: 0; color: #D4AF37; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
           .content { padding: 32px 28px; }
@@ -187,7 +187,7 @@ export async function sendBookingNotification(data: BookingEmailData) {
             <h1>Consultation Request Received</h1>
           </div>
           <div class="content">
-            <p style="font-size: 16px; color: #0f172a; margin-top: 0;">Dear <strong>${data.name}</strong>,</p>
+            <p style="font-size: 16px; color: #121212; margin-top: 0;">Dear <strong>${data.name}</strong>,</p>
             <p style="font-size: 14px; line-height: 1.6; color: #475569;">
               Thank you for scheduling a strategic consultation with Bird Hills Tech. We have received your booking request for <strong>${data.service}</strong>.
             </p>
@@ -196,15 +196,15 @@ export async function sendBookingNotification(data: BookingEmailData) {
               <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 8px 0; color: #64748b;">Requested Date:</td>
-                  <td style="padding: 8px 0; color: #0f172a; font-weight: 700; text-align: right;">${data.date}</td>
+                  <td style="padding: 8px 0; color: #121212; font-weight: 700; text-align: right;">${data.date}</td>
                 </tr>
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 8px 0; color: #64748b;">Preferred Time:</td>
-                  <td style="padding: 8px 0; color: #0f172a; font-weight: 700; text-align: right;">${data.timeSlot}</td>
+                  <td style="padding: 8px 0; color: #121212; font-weight: 700; text-align: right;">${data.timeSlot}</td>
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; color: #64748b;">Service Area:</td>
-                  <td style="padding: 8px 0; color: #0f172a; font-weight: 700; text-align: right;">${data.service}</td>
+                  <td style="padding: 8px 0; color: #121212; font-weight: 700; text-align: right;">${data.service}</td>
                 </tr>
               </table>
             </div>
@@ -216,7 +216,7 @@ export async function sendBookingNotification(data: BookingEmailData) {
               If you have urgent questions, you can also reach us directly via WhatsApp at <strong>+971 52 440 5785</strong> or reply directly to this email.
             </p>
             
-            <p style="margin-top: 24px; font-size: 14px; color: #0f172a; font-weight: 600;">
+            <p style="margin-top: 24px; font-size: 14px; color: #121212; font-weight: 600;">
               Warm regards,<br>
               <span style="color: #B38728;">The Bird Hills Tech Team</span><br>
               <span style="font-size: 12px; color: #64748b; font-weight: 400;">Global Operations & Enterprise Technology</span>
@@ -262,9 +262,9 @@ export async function sendContactNotification(data: ContactEmailData) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>New Project Inquiry</title>
         <style>
-          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 24px; color: #1e293b; }
+          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 24px; color: #26231B; }
           .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-          .header { background-color: #070B14; padding: 32px 28px; text-align: center; border-bottom: 3px solid #C59B27; }
+          .header { background-color: #080808; padding: 32px 28px; text-align: center; border-bottom: 3px solid #C59B27; }
           .header h1 { margin: 0 0 8px; color: #ffffff; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
           .header p { margin: 0; color: #D4AF37; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
           .content { padding: 32px 28px; }
@@ -272,7 +272,7 @@ export async function sendContactNotification(data: ContactEmailData) {
           .details-card { background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
           .cta-group { margin-top: 28px; text-align: center; }
           .btn-gold { display: inline-block; background: linear-gradient(135deg, #D4AF37, #B38728); color: #ffffff !important; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; margin: 6px; }
-          .btn-outline { display: inline-block; background: #070B14; color: #ffffff !important; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; margin: 6px; }
+          .btn-outline { display: inline-block; background: #080808; color: #ffffff !important; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; margin: 6px; }
           .footer { background-color: #f8fafc; padding: 20px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; }
         </style>
       </head>
@@ -292,34 +292,34 @@ export async function sendContactNotification(data: ContactEmailData) {
               <table style="width: 100%; border-collapse: collapse;">
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Prospect Name</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 700; font-size: 14px; text-align: right;">${data.name}</td>
+                  <td style="padding: 10px 0; color: #121212; font-weight: 700; font-size: 14px; text-align: right;">${data.name}</td>
                 </tr>
                 ${data.company ? `
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Company</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 600; font-size: 14px; text-align: right;">${data.company}</td>
+                  <td style="padding: 10px 0; color: #121212; font-weight: 600; font-size: 14px; text-align: right;">${data.company}</td>
                 </tr>` : ""}
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Email</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 600; font-size: 14px; text-align: right;">
+                  <td style="padding: 10px 0; color: #121212; font-weight: 600; font-size: 14px; text-align: right;">
                     <a href="mailto:${data.email}" style="color: #B38728; text-decoration: none;">${data.email}</a>
                   </td>
                 </tr>
                 ${data.phone ? `
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Phone</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 600; font-size: 14px; text-align: right;">
-                    <a href="tel:${cleanPhone}" style="color: #0f172a; text-decoration: none;">${data.phone}</a>
+                  <td style="padding: 10px 0; color: #121212; font-weight: 600; font-size: 14px; text-align: right;">
+                    <a href="tel:${cleanPhone}" style="color: #121212; text-decoration: none;">${data.phone}</a>
                   </td>
                 </tr>` : ""}
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Service</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 700; font-size: 14px; text-align: right;">${data.service}</td>
+                  <td style="padding: 10px 0; color: #121212; font-weight: 700; font-size: 14px; text-align: right;">${data.service}</td>
                 </tr>
                 ${data.budget ? `
                 <tr style="border-bottom: 1px solid #f0eee9;">
                   <td style="padding: 10px 0; color: #64748b; font-weight: 500; font-size: 14px;">Estimated Budget</td>
-                  <td style="padding: 10px 0; color: #0f172a; font-weight: 700; font-size: 14px; text-align: right;">${data.budget}</td>
+                  <td style="padding: 10px 0; color: #121212; font-weight: 700; font-size: 14px; text-align: right;">${data.budget}</td>
                 </tr>` : ""}
               </table>
 

@@ -87,14 +87,14 @@ export default async function CategoryPage({
               Blog
             </Link>
             <ChevronRight size={12} />
-            <span className="text-[#070B14] font-semibold">{category.name}</span>
+            <span className="text-[#080808] font-semibold">{category.name}</span>
           </div>
 
           <div className="max-w-3xl space-y-4">
             <span className="text-xs font-bold tracking-widest text-[#C59B27] uppercase">
               CATEGORY ARCHIVE
             </span>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#070B14] tracking-tight">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#080808] tracking-tight">
               {category.name}
             </h1>
             <p className="text-lg text-[#667085] leading-relaxed">
@@ -119,7 +119,7 @@ export default async function CategoryPage({
                     href={`/category/${c.slug}`}
                     className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
                       isCurrent
-                        ? "bg-[#070B14] text-[#D4AF37] border border-[#C59B27]/40 shadow-xs"
+                        ? "bg-[#080808] text-[#D4AF37] border border-[#C59B27]/40 shadow-xs"
                         : "bg-white text-[#667085] hover:text-[#C59B27] hover:border-[#C59B27]/40 border border-[#E4E7EC]"
                     }`}
                   >
@@ -153,11 +153,11 @@ export default async function CategoryPage({
                     </div>
 
                     <div className="p-6 space-y-3">
-                      <div className="text-xs text-slate-400 flex items-center gap-1">
+                      <div className="text-xs text-neutral-400 flex items-center gap-1">
                         <Clock size={12} className="text-[#C59B27]" /> {post.readTime}
                       </div>
 
-                      <h3 className="text-lg font-bold text-[#070B14] group-hover:text-[#C59B27] transition-colors leading-snug">
+                      <h3 className="text-lg font-bold text-[#080808] group-hover:text-[#C59B27] transition-colors leading-snug">
                         <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                       </h3>
 
@@ -168,7 +168,7 @@ export default async function CategoryPage({
                   </div>
 
                   <div className="p-6 pt-0 border-t border-slate-200/60 mt-3 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400">{post.author}</span>
+                    <span className="text-[11px] text-neutral-400">{post.author}</span>
                     <Link
                       href={`/blog/${post.slug}`}
                       className="inline-flex items-center gap-1 text-xs font-bold text-[#C59B27] hover:underline"

@@ -233,7 +233,7 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4E7EC]">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#070B14]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#080808]">
             Domain & Hosting CMS
           </h1>
           <p className="text-xs sm:text-sm text-[#667085] mt-1">
@@ -244,7 +244,7 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
           <Link
             href="/hosting"
             target="_blank"
-            className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#F7F9FC] text-slate-700 text-xs font-semibold rounded-xl transition-colors inline-flex items-center gap-1.5"
+            className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#FAF8F5] text-slate-700 text-xs font-semibold rounded-xl transition-colors inline-flex items-center gap-1.5"
           >
             <ExternalLink size={14} />
             View Live Hosting
@@ -252,7 +252,7 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
           <Link
             href="/domains"
             target="_blank"
-            className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#F7F9FC] text-slate-700 text-xs font-semibold rounded-xl transition-colors inline-flex items-center gap-1.5"
+            className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#FAF8F5] text-slate-700 text-xs font-semibold rounded-xl transition-colors inline-flex items-center gap-1.5"
           >
             <Globe size={14} />
             View Domains
@@ -282,8 +282,8 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
             onClick={() => setActiveCategory(tab.key)}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               activeCategory === tab.key
-                ? "bg-[#070B14] text-white shadow-xs"
-                : "bg-white border border-[#E4E7EC] text-[#475467] hover:bg-[#F7F9FC]"
+                ? "bg-[#080808] text-white shadow-xs"
+                : "bg-white border border-[#E4E7EC] text-[#475467] hover:bg-[#FAF8F5]"
             }`}
           >
             {tab.label} ({tab.key === "all" ? plans.length : plans.filter((p) => p.category === tab.key).length})
@@ -316,7 +316,7 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
                         {p.badge}
                       </span>
                     )}
-                    <span className="text-[10px] font-medium text-slate-400 block uppercase mt-0.5">
+                    <span className="text-[10px] font-medium text-neutral-400 block uppercase mt-0.5">
                       {p.category}
                     </span>
                   </div>
@@ -328,7 +328,7 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
                       className={`p-1.5 rounded-lg text-xs transition-colors ${
                         p.popular
                           ? "text-amber-500 bg-amber-50 hover:bg-amber-100"
-                          : "text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                          : "text-neutral-400 hover:text-slate-600 hover:bg-slate-100"
                       }`}
                     >
                       <Star size={14} fill={p.popular ? "currentColor" : "none"} />
@@ -340,7 +340,7 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
                       className={`p-1.5 rounded-lg text-xs font-bold transition-colors ${
                         p.active
                           ? "text-emerald-600 bg-emerald-50 hover:bg-emerald-100"
-                          : "text-slate-400 bg-slate-100 hover:bg-slate-200"
+                          : "text-neutral-400 bg-slate-100 hover:bg-slate-200"
                       }`}
                     >
                       {p.active ? "Active" : "Paused"}
@@ -348,15 +348,15 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-[#070B14] mb-1">{p.name}</h3>
+                <h3 className="text-lg font-bold text-[#080808] mb-1">{p.name}</h3>
                 <p className="text-xs text-[#667085] line-clamp-2 mb-4 leading-relaxed">
                   {p.description}
                 </p>
 
                 {/* Price Display */}
-                <div className="bg-[#F7F9FC] p-3 rounded-xl border border-slate-100 mb-4">
+                <div className="bg-[#FAF8F5] p-3 rounded-xl border border-slate-100 mb-4">
                   <div className="flex items-baseline gap-1">
-                    <span className="text-2xl font-black text-[#070B14]">{p.priceUsd}</span>
+                    <span className="text-2xl font-black text-[#080808]">{p.priceUsd}</span>
                     <span className="text-xs text-[#667085]">{p.billingCycle}</span>
                   </div>
                   {(p.storage || p.bandwidth) && (
@@ -369,7 +369,7 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
 
                 {/* Features Snippet */}
                 <div className="space-y-1.5 mb-6">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                     Included Specs:
                   </div>
                   {features.slice(0, 4).map((f) => (
@@ -379,7 +379,7 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
                     </div>
                   ))}
                   {features.length > 4 && (
-                    <div className="text-[10px] text-slate-400 pl-5">
+                    <div className="text-[10px] text-neutral-400 pl-5">
                       +{features.length - 4} more specs
                     </div>
                   )}
@@ -388,7 +388,7 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
 
               {/* Actions */}
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-[11px] text-slate-400">Order #{p.sortOrder}</span>
+                <span className="text-[11px] text-neutral-400">Order #{p.sortOrder}</span>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
@@ -420,13 +420,13 @@ export function HostingClient({ initialPlans }: HostingClientProps) {
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className="absolute top-6 right-6 text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+              className="absolute top-6 right-6 text-neutral-400 hover:text-slate-600 p-1 rounded-lg"
             >
               <X size={20} />
             </button>
 
             <div className="mb-6">
-              <h2 className="text-xl font-bold text-[#070B14]">
+              <h2 className="text-xl font-bold text-[#080808]">
                 {editingPlan ? "Edit Hosting Plan" : "Create New Hosting Plan"}
               </h2>
               <p className="text-xs text-[#667085] mt-1">

@@ -66,7 +66,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
   return (
     <>
       {/* Mobile Bar */}
-      <div className="lg:hidden flex items-center justify-between p-4 bg-[#070B14] text-white sticky top-0 z-30 border-b border-[#C59B27]/30">
+      <div className="lg:hidden flex items-center justify-between p-4 bg-[#080808] text-white sticky top-0 z-30 border-b border-[#C59B27]/30">
         <Logo variant="white" iconOnly />
         <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
           WP Admin Studio (UAE)
@@ -74,7 +74,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
         <button
           type="button"
           onClick={() => setIsMobileOpen(!isMobileOpen)}
-          className="p-1.5 rounded-lg bg-slate-800 text-white"
+          className="p-1.5 rounded-lg bg-[#181818] text-white"
         >
           {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -82,7 +82,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
 
       {/* Sidebar Desktop & Mobile Overlay */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#070B14] text-white flex flex-col justify-between transition-transform duration-300 lg:translate-x-0 border-r border-[#C59B27]/25 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#080808] text-white flex flex-col justify-between transition-transform duration-300 lg:translate-x-0 border-r border-[#C59B27]/25 ${
           isMobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -99,7 +99,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
             <button
               type="button"
               onClick={() => setIsMobileOpen(false)}
-              className="lg:hidden text-slate-400 hover:text-white"
+              className="lg:hidden text-neutral-400 hover:text-white"
             >
               <X size={18} />
             </button>
@@ -120,11 +120,11 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
                   onClick={() => setIsMobileOpen(false)}
                   className={`flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
                     isActive
-                      ? "bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] text-[#070B14] font-extrabold shadow-sm shadow-[#C59B27]/20"
-                      : "text-slate-300 hover:text-white hover:bg-white/5"
+                      ? "bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] text-[#080808] font-extrabold shadow-sm shadow-[#C59B27]/20"
+                      : "text-neutral-300 hover:text-white hover:bg-white/5"
                   }`}
                 >
-                  <Icon size={15} className={isActive ? "text-[#070B14]" : "text-[#D4AF37]/80"} />
+                  <Icon size={15} className={isActive ? "text-[#080808]" : "text-[#D4AF37]/80"} />
                   <span>{item.name}</span>
                 </Link>
               );
@@ -137,19 +137,19 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
               href={BIRDHOST_URL}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between text-xs text-slate-300 hover:text-[#D4AF37] px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+              className="flex items-center justify-between text-xs text-neutral-300 hover:text-[#D4AF37] px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
             >
               <span className="flex items-center gap-2 font-semibold">
                 <Server size={13} className="text-[#D4AF37]" />
                 BirdHost.cloud
               </span>
-              <span className="text-[9px] text-slate-400 uppercase">Cloud Div ↗</span>
+              <span className="text-[9px] text-neutral-400 uppercase">Cloud Div ↗</span>
             </a>
 
             <Link
               href="/"
               target="_blank"
-              className="flex items-center justify-between text-xs text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition-colors"
+              className="flex items-center justify-between text-xs text-neutral-400 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition-colors"
             >
               <span className="flex items-center gap-2">
                 <ExternalLink size={13} className="text-[#D4AF37]" />
@@ -165,7 +165,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
                 <div className="text-xs font-bold text-white truncate">
                   {adminUser?.name || "Administrator"}
                 </div>
-                <div className="text-[10px] text-slate-400 truncate">
+                <div className="text-[10px] text-neutral-400 truncate">
                   {adminUser?.email || "admin@birdhillstech.com"}
                 </div>
               </div>
@@ -173,7 +173,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
                 type="button"
                 onClick={handleLogout}
                 title="Log Out"
-                className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-white/5 transition-colors"
+                className="p-2 rounded-lg text-neutral-400 hover:text-rose-400 hover:bg-white/5 transition-colors"
               >
                 <LogOut size={16} />
               </button>

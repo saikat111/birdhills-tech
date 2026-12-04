@@ -59,7 +59,7 @@ export function TechEcosystemSection() {
   ];
 
   return (
-    <section className="py-24 bg-[#070B14] text-white relative overflow-hidden">
+    <section className="py-24 bg-[#080808] text-white relative overflow-hidden">
       {/* Subtle Background Glow */}
       <div className="absolute top-0 right-1/3 w-96 h-96 bg-[#C59B27]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-10 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none" />
@@ -73,7 +73,7 @@ export function TechEcosystemSection() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
             Engineered on modern, future-proof ecosystems.
           </h2>
-          <p className="text-base sm:text-lg text-slate-300 mt-4 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-neutral-300 mt-4 leading-relaxed font-normal">
             We avoid fragile templates and outdated CMS monoliths. Every platform is architected with modern, typed technologies built for extreme speed, strict security, and regional GCC scalability.
           </p>
         </div>
@@ -96,7 +96,7 @@ export function TechEcosystemSection() {
                   {t.name}
                 </h3>
                 <p className="text-xs font-semibold text-amber-200/70 mb-3">{t.category}</p>
-                <p className="text-xs text-slate-300 leading-relaxed font-normal">{t.desc}</p>
+                <p className="text-xs text-neutral-300 leading-relaxed font-normal">{t.desc}</p>
               </div>
             </div>
           ))}
@@ -110,7 +110,7 @@ export function TechEcosystemSection() {
                 {b.value}
               </div>
               <div className="text-sm font-bold text-white">{b.label}</div>
-              <div className="text-xs text-slate-400">{b.sub}</div>
+              <div className="text-xs text-neutral-400">{b.sub}</div>
             </div>
           ))}
         </div>

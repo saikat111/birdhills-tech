@@ -22,7 +22,7 @@ export function Logo({ variant = "dark", className = "", iconOnly = false }: Log
         className={`relative h-10 sm:h-11 w-32 sm:w-36 shrink-0 rounded-xl overflow-hidden shadow-xs flex items-center justify-center transition-all ${
           isWhite
             ? "bg-transparent"
-            : "bg-[#070B14] border border-[#C59B27]/30 px-2 py-1"
+            : "bg-[#080808] border border-[#C59B27]/30 px-2 py-1"
         }`}
       >
         <Image

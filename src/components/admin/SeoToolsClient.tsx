@@ -139,18 +139,18 @@ Common FAQs:
   return (
     <div className="space-y-6">
       {/* 1. TOP HEADER & OVERVIEW */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#070B14] text-white p-6 rounded-2xl border border-[#C59B27]/30 shadow-md">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#080808] text-white p-6 rounded-2xl border border-[#C59B27]/30 shadow-md">
         <div>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#C59B27]/20 text-[#D4AF37] border border-[#C59B27]/40">
               Interactive SEO & AEO Suite
             </span>
-            <span className="text-xs text-slate-400">Enterprise Optimization</span>
+            <span className="text-xs text-neutral-400">Enterprise Optimization</span>
           </div>
           <h1 className="text-2xl font-bold text-white mt-1">
             Search, Entity & Generative AI Tools
           </h1>
-          <p className="text-xs text-slate-300 mt-1">
+          <p className="text-xs text-neutral-300 mt-1">
             Real-time on-page SERP snippet simulator, Answer Engine Optimization (AEO/GEO) audits, and Schema.org generator.
           </p>
         </div>
@@ -174,8 +174,8 @@ Common FAQs:
           onClick={() => setActiveTab("onpage")}
           className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === "onpage"
-              ? "bg-[#070B14] text-[#D4AF37] border border-[#C59B27]/40 shadow-sm"
-              : "text-slate-600 hover:text-[#0B0F19] hover:bg-slate-50"
+              ? "bg-[#080808] text-[#D4AF37] border border-[#C59B27]/40 shadow-sm"
+              : "text-slate-600 hover:text-[#0D0D0D] hover:bg-slate-50"
           }`}
         >
           <Search size={15} />
@@ -187,8 +187,8 @@ Common FAQs:
           onClick={() => setActiveTab("aeo")}
           className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === "aeo"
-              ? "bg-[#070B14] text-[#D4AF37] border border-[#C59B27]/40 shadow-sm"
-              : "text-slate-600 hover:text-[#0B0F19] hover:bg-slate-50"
+              ? "bg-[#080808] text-[#D4AF37] border border-[#C59B27]/40 shadow-sm"
+              : "text-slate-600 hover:text-[#0D0D0D] hover:bg-slate-50"
           }`}
         >
           <Bot size={15} />
@@ -200,8 +200,8 @@ Common FAQs:
           onClick={() => setActiveTab("schema")}
           className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === "schema"
-              ? "bg-[#070B14] text-[#D4AF37] border border-[#C59B27]/40 shadow-sm"
-              : "text-slate-600 hover:text-[#0B0F19] hover:bg-slate-50"
+              ? "bg-[#080808] text-[#D4AF37] border border-[#C59B27]/40 shadow-sm"
+              : "text-slate-600 hover:text-[#0D0D0D] hover:bg-slate-50"
           }`}
         >
           <FileCode size={15} />
@@ -213,8 +213,8 @@ Common FAQs:
           onClick={() => setActiveTab("sitemap")}
           className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === "sitemap"
-              ? "bg-[#070B14] text-[#D4AF37] border border-[#C59B27]/40 shadow-sm"
-              : "text-slate-600 hover:text-[#0B0F19] hover:bg-slate-50"
+              ? "bg-[#080808] text-[#D4AF37] border border-[#C59B27]/40 shadow-sm"
+              : "text-slate-600 hover:text-[#0D0D0D] hover:bg-slate-50"
           }`}
         >
           <Globe size={15} />
@@ -236,7 +236,7 @@ Common FAQs:
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Form: Inputs */}
           <div className="lg:col-span-6 bg-white p-6 rounded-2xl border border-[#E4E7EC] shadow-2xs space-y-5">
-            <h2 className="text-sm font-bold text-[#0B0F19] uppercase tracking-wider flex items-center gap-2">
+            <h2 className="text-sm font-bold text-[#0D0D0D] uppercase tracking-wider flex items-center gap-2">
               <Search size={16} className="text-[#C59B27]" />
               <span>Metadata & SERP Parameters</span>
             </h2>
@@ -244,7 +244,7 @@ Common FAQs:
             {/* Title Tag Input */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-bold text-[#0B0F19]">
+                <label className="text-xs font-bold text-[#0D0D0D]">
                   SEO Title Tag
                 </label>
                 <span
@@ -263,7 +263,7 @@ Common FAQs:
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full p-3 text-xs border border-[#E4E7EC] rounded-xl focus:border-[#C59B27] focus:outline-none text-[#0B0F19]"
+                className="w-full p-3 text-xs border border-[#E4E7EC] rounded-xl focus:border-[#C59B27] focus:outline-none text-[#0D0D0D]"
               />
               <p className="text-[11px] text-[#667085] mt-1">
                 Google displays up to 60 characters (approx. 600px). Include primary target service and brand name.
@@ -273,7 +273,7 @@ Common FAQs:
             {/* Meta Description Input */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-bold text-[#0B0F19]">
+                <label className="text-xs font-bold text-[#0D0D0D]">
                   Meta Description
                 </label>
                 <span
@@ -292,7 +292,7 @@ Common FAQs:
                 rows={3}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full p-3 text-xs border border-[#E4E7EC] rounded-xl focus:border-[#C59B27] focus:outline-none text-[#0B0F19]"
+                className="w-full p-3 text-xs border border-[#E4E7EC] rounded-xl focus:border-[#C59B27] focus:outline-none text-[#0D0D0D]"
               />
               <p className="text-[11px] text-[#667085] mt-1">
                 Aim for 145-160 characters. Highlight unique commercial value and a direct call-to-action.
@@ -301,7 +301,7 @@ Common FAQs:
 
             {/* Canonical Slug */}
             <div>
-              <label className="block text-xs font-bold text-[#0B0F19] mb-1.5">
+              <label className="block text-xs font-bold text-[#0D0D0D] mb-1.5">
                 Canonical URL Slug
               </label>
               <div className="flex items-center gap-1 text-xs font-mono text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
@@ -310,7 +310,7 @@ Common FAQs:
                   type="text"
                   value={urlSlug}
                   onChange={(e) => setUrlSlug(e.target.value)}
-                  className="bg-transparent border-0 focus:outline-none text-[#0B0F19] font-bold flex-1"
+                  className="bg-transparent border-0 focus:outline-none text-[#0D0D0D] font-bold flex-1"
                 />
               </div>
             </div>
@@ -368,7 +368,7 @@ Common FAQs:
           <div className="lg:col-span-6 space-y-6">
             <div className="bg-white p-6 rounded-2xl border border-[#E4E7EC] shadow-2xs space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-[#0B0F19] uppercase tracking-wider flex items-center gap-1.5">
+                <h3 className="text-xs font-bold text-[#0D0D0D] uppercase tracking-wider flex items-center gap-1.5">
                   <span>Live Google Search Snippet Preview</span>
                 </h3>
                 <div className="flex items-center bg-slate-100 p-0.5 rounded-lg text-xs">
@@ -376,7 +376,7 @@ Common FAQs:
                     type="button"
                     onClick={() => setDevicePreview("desktop")}
                     className={`px-2 py-1 rounded flex items-center gap-1 font-semibold ${
-                      devicePreview === "desktop" ? "bg-white text-[#0B0F19] shadow-xs" : "text-slate-500"
+                      devicePreview === "desktop" ? "bg-white text-[#0D0D0D] shadow-xs" : "text-slate-500"
                     }`}
                   >
                     <Monitor size={12} /> Desktop
@@ -385,7 +385,7 @@ Common FAQs:
                     type="button"
                     onClick={() => setDevicePreview("mobile")}
                     className={`px-2 py-1 rounded flex items-center gap-1 font-semibold ${
-                      devicePreview === "mobile" ? "bg-white text-[#0B0F19] shadow-xs" : "text-slate-500"
+                      devicePreview === "mobile" ? "bg-white text-[#0D0D0D] shadow-xs" : "text-slate-500"
                     }`}
                   >
                     <Smartphone size={12} /> Mobile
@@ -434,7 +434,7 @@ Common FAQs:
                       "Meta HTML Tags"
                     )
                   }
-                  className="px-3 py-1.5 rounded-lg bg-[#070B14] hover:bg-[#1A2234] text-[#D4AF37] text-xs font-bold border border-[#C59B27]/40 flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-[#080808] hover:bg-[#1C1A14] text-[#D4AF37] text-xs font-bold border border-[#C59B27]/40 flex items-center gap-1.5 transition-colors"
                 >
                   <Copy size={13} />
                   <span>Copy Meta Tags</span>
@@ -444,13 +444,13 @@ Common FAQs:
 
             {/* Social Share Preview Card (LinkedIn/OpenGraph) */}
             <div className="bg-white p-6 rounded-2xl border border-[#E4E7EC] shadow-2xs space-y-3">
-              <div className="text-xs font-bold text-[#0B0F19] uppercase tracking-wider flex items-center gap-1.5">
+              <div className="text-xs font-bold text-[#0D0D0D] uppercase tracking-wider flex items-center gap-1.5">
                 <Share2 size={14} className="text-[#C59B27]" />
                 <span>OpenGraph Social Card (LinkedIn / Twitter / Meta)</span>
               </div>
 
               <div className="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
-                <div className="relative aspect-[16/9] w-full bg-slate-900 flex items-center justify-center">
+                <div className="relative aspect-[16/9] w-full bg-[#0D0D0D] flex items-center justify-center">
                   <Image
                     src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
                     alt="OG Social Card Preview"
@@ -468,10 +468,10 @@ Common FAQs:
                   </div>
                 </div>
                 <div className="p-3 bg-white border-t border-slate-100">
-                  <div className="text-[10px] uppercase font-mono text-slate-400">
+                  <div className="text-[10px] uppercase font-mono text-neutral-400">
                     birdhillstech.com
                   </div>
-                  <div className="text-xs font-bold text-[#0B0F19] truncate mt-0.5">
+                  <div className="text-xs font-bold text-[#0D0D0D] truncate mt-0.5">
                     {title}
                   </div>
                   <div className="text-[11px] text-[#667085] line-clamp-1 mt-0.5">
@@ -490,7 +490,7 @@ Common FAQs:
           <div className="lg:col-span-7 bg-white p-6 rounded-2xl border border-[#E4E7EC] shadow-2xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-bold text-[#0B0F19] uppercase tracking-wider flex items-center gap-2">
+                <h2 className="text-sm font-bold text-[#0D0D0D] uppercase tracking-wider flex items-center gap-2">
                   <Bot size={16} className="text-[#C59B27]" />
                   <span>AEO / GEO Article & Service Content Inspector</span>
                 </h2>
@@ -504,7 +504,7 @@ Common FAQs:
               rows={12}
               value={contentSample}
               onChange={(e) => setContentSample(e.target.value)}
-              className="w-full p-4 text-xs font-mono border border-[#E4E7EC] rounded-xl focus:border-[#C59B27] focus:outline-none text-[#0B0F19] leading-relaxed"
+              className="w-full p-4 text-xs font-mono border border-[#E4E7EC] rounded-xl focus:border-[#C59B27] focus:outline-none text-[#0D0D0D] leading-relaxed"
               placeholder="Paste article or service page content..."
             />
 
@@ -526,7 +526,7 @@ Common FAQs:
 
           {/* Right Column: Live AEO Scorecard */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-[#070B14] text-white p-6 rounded-2xl border border-[#C59B27]/30 shadow-md space-y-4">
+            <div className="bg-[#080808] text-white p-6 rounded-2xl border border-[#C59B27]/30 shadow-md space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-[#D4AF37]">
                   AEO Citation Readiness
@@ -552,7 +552,7 @@ Common FAQs:
                   </div>
                   <div>
                     <span className="font-bold text-white">Direct Definitional Lead</span>
-                    <p className="text-[11px] text-slate-300">
+                    <p className="text-[11px] text-neutral-300">
                       Starts with clear subject declaration (&quot;X is a...&quot;) within first 40 words for AI snippet extraction.
                     </p>
                   </div>
@@ -564,7 +564,7 @@ Common FAQs:
                   </div>
                   <div>
                     <span className="font-bold text-white">Factual & Numeric Citation</span>
-                    <p className="text-[11px] text-slate-300">
+                    <p className="text-[11px] text-neutral-300">
                       Contains concrete metrics, performance scores (99+), or percentage ROI data.
                     </p>
                   </div>
@@ -576,7 +576,7 @@ Common FAQs:
                   </div>
                   <div>
                     <span className="font-bold text-white">Structured Question Answers (Q&A)</span>
-                    <p className="text-[11px] text-slate-300">
+                    <p className="text-[11px] text-neutral-300">
                       Addresses direct user questions (What, Where, How) matching conversational search queries.
                     </p>
                   </div>
@@ -588,7 +588,7 @@ Common FAQs:
                   </div>
                   <div>
                     <span className="font-bold text-white">Geographic & Entity Authority</span>
-                    <p className="text-[11px] text-slate-300">
+                    <p className="text-[11px] text-neutral-300">
                       Grounds entity authority to global enterprise jurisdictions and organizational profiles.
                     </p>
                   </div>
@@ -597,7 +597,7 @@ Common FAQs:
             </div>
 
             <div className="bg-white p-5 rounded-2xl border border-[#E4E7EC] text-xs text-[#667085] space-y-2 shadow-2xs">
-              <span className="font-bold text-[#0B0F19] block">
+              <span className="font-bold text-[#0D0D0D] block">
                 How Generative Search Works:
               </span>
               <p>
@@ -613,14 +613,14 @@ Common FAQs:
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Form */}
           <div className="lg:col-span-6 bg-white p-6 rounded-2xl border border-[#E4E7EC] shadow-2xs space-y-4">
-            <h2 className="text-sm font-bold text-[#0B0F19] uppercase tracking-wider flex items-center gap-2">
+            <h2 className="text-sm font-bold text-[#0D0D0D] uppercase tracking-wider flex items-center gap-2">
               <MapPin size={16} className="text-[#C59B27]" />
               <span>Entity & Organization Schema Fields</span>
             </h2>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="font-bold text-[#0B0F19] block mb-1">Business Name</label>
+                <label className="font-bold text-[#0D0D0D] block mb-1">Business Name</label>
                 <input
                   type="text"
                   value={schemaData.businessName}
@@ -630,7 +630,7 @@ Common FAQs:
               </div>
 
               <div>
-                <label className="font-bold text-[#0B0F19] block mb-1">Schema Type</label>
+                <label className="font-bold text-[#0D0D0D] block mb-1">Schema Type</label>
                 <select
                   value={schemaData.serviceType}
                   onChange={(e) => setSchemaData({ ...schemaData, serviceType: e.target.value })}
@@ -643,7 +643,7 @@ Common FAQs:
               </div>
 
               <div className="col-span-2">
-                <label className="font-bold text-[#0B0F19] block mb-1">Corporate Physical Address</label>
+                <label className="font-bold text-[#0D0D0D] block mb-1">Corporate Physical Address</label>
                 <input
                   type="text"
                   value={schemaData.streetAddress}
@@ -653,7 +653,7 @@ Common FAQs:
               </div>
 
               <div>
-                <label className="font-bold text-[#0B0F19] block mb-1">Phone (International)</label>
+                <label className="font-bold text-[#0D0D0D] block mb-1">Phone (International)</label>
                 <input
                   type="text"
                   value={schemaData.phone}
@@ -663,7 +663,7 @@ Common FAQs:
               </div>
 
               <div>
-                <label className="font-bold text-[#0B0F19] block mb-1">Price Range</label>
+                <label className="font-bold text-[#0D0D0D] block mb-1">Price Range</label>
                 <input
                   type="text"
                   value={schemaData.priceRange}
@@ -673,7 +673,7 @@ Common FAQs:
               </div>
 
               <div>
-                <label className="font-bold text-[#0B0F19] block mb-1">Latitude</label>
+                <label className="font-bold text-[#0D0D0D] block mb-1">Latitude</label>
                 <input
                   type="text"
                   value={schemaData.latitude}
@@ -683,7 +683,7 @@ Common FAQs:
               </div>
 
               <div>
-                <label className="font-bold text-[#0B0F19] block mb-1">Longitude</label>
+                <label className="font-bold text-[#0D0D0D] block mb-1">Longitude</label>
                 <input
                   type="text"
                   value={schemaData.longitude}
@@ -698,7 +698,7 @@ Common FAQs:
           <div className="lg:col-span-6 bg-white p-6 rounded-2xl border border-[#E4E7EC] shadow-2xs space-y-4 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-[#0B0F19] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#0D0D0D] uppercase tracking-wider">
                   Generated JSON-LD Structured Data
                 </span>
                 <button
@@ -713,14 +713,14 @@ Common FAQs:
                       "JSON-LD Schema Script"
                     )
                   }
-                  className="px-3 py-1.5 rounded-lg bg-[#070B14] hover:bg-[#1A2234] text-[#D4AF37] text-xs font-bold border border-[#C59B27]/40 flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-[#080808] hover:bg-[#1C1A14] text-[#D4AF37] text-xs font-bold border border-[#C59B27]/40 flex items-center gap-1.5 transition-colors"
                 >
                   <Copy size={13} />
                   <span>Copy Script</span>
                 </button>
               </div>
 
-              <pre className="p-4 bg-slate-900 text-slate-200 rounded-xl text-[11px] font-mono overflow-x-auto max-h-96 leading-relaxed">
+              <pre className="p-4 bg-[#0D0D0D] text-slate-200 rounded-xl text-[11px] font-mono overflow-x-auto max-h-96 leading-relaxed">
                 {`<script type="application/ld+json">\n${JSON.stringify(
                   generatedSchema,
                   null,
@@ -749,7 +749,7 @@ Common FAQs:
         <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E4E7EC] shadow-2xs space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#0B0F19]">
+              <h2 className="text-base font-bold text-[#0D0D0D]">
                 Live Indexing Endpoints & Robots Configuration
               </h2>
               <p className="text-xs text-[#667085] mt-0.5">
@@ -761,7 +761,7 @@ Common FAQs:
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC] space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#0B0F19]">XML Sitemap</span>
+                <span className="text-xs font-bold text-[#0D0D0D]">XML Sitemap</span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                   Active
                 </span>
@@ -782,7 +782,7 @@ Common FAQs:
 
             <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC] space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#0B0F19]">Robots.txt Directive</span>
+                <span className="text-xs font-bold text-[#0D0D0D]">Robots.txt Directive</span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                   Allowed
                 </span>

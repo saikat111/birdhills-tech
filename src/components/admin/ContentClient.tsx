@@ -432,13 +432,13 @@ export function ContentClient({
   return (
     <div className="space-y-6 w-full min-w-0 overflow-x-clip">
       {/* Top Executive WordPress Studio Header */}
-      <div className="bg-[#070B14] text-white rounded-3xl p-5 sm:p-6 border border-[#C59B27]/40 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-[#080808] text-white rounded-3xl p-5 sm:p-6 border border-[#C59B27]/40 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40">
               WordPress + Yoast SEO Studio
             </span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-neutral-400">
               Visual Content, Image Upload &amp; Live Metadata Control
             </span>
           </div>
@@ -455,8 +455,8 @@ export function ContentClient({
               onClick={() => setWorkspaceMode("builder")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 workspaceMode === "builder"
-                  ? "bg-white text-[#070B14]"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-white text-[#080808]"
+                  : "text-neutral-300 hover:text-white"
               }`}
             >
               <LayoutTemplate size={13} />
@@ -468,7 +468,7 @@ export function ContentClient({
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 workspaceMode === "preview"
                   ? "bg-emerald-500 text-white"
-                  : "text-slate-300 hover:text-white"
+                  : "text-neutral-300 hover:text-white"
               }`}
             >
               <Eye size={13} />
@@ -482,8 +482,8 @@ export function ContentClient({
               onClick={() => handleScopeSwitch("ae")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 siteScope === "ae"
-                  ? "bg-[#D4AF37] text-[#070B14]"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-[#D4AF37] text-[#080808]"
+                  : "text-neutral-300 hover:text-white"
               }`}
             >
               UAE (ae.)
@@ -493,8 +493,8 @@ export function ContentClient({
               onClick={() => handleScopeSwitch("global")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 siteScope === "global"
-                  ? "bg-[#D4AF37] text-[#070B14]"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-[#D4AF37] text-[#080808]"
+                  : "text-neutral-300 hover:text-white"
               }`}
             >
               Global (.com)
@@ -531,13 +531,13 @@ export function ContentClient({
         {/* LEFT COLUMN (3 cols): Page Directory */}
         <div className="xl:col-span-3 min-w-0 bg-white rounded-2xl border border-[#E4E7EC] p-4 shadow-2xs space-y-3 xl:sticky xl:top-6">
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search pages or URLs..."
-              className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#E4E7EC] bg-[#F8FAFC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+              className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#E4E7EC] bg-[#F8FAFC] text-xs text-[#080808] focus:outline-none focus:border-[#C59B27]"
             />
           </div>
 
@@ -551,7 +551,7 @@ export function ContentClient({
                   onClick={() => setGroupFilter(grp)}
                   className={`px-2 py-1 rounded-lg text-[10px] font-bold transition-colors cursor-pointer ${
                     groupFilter === grp
-                      ? "bg-[#070B14] text-[#D4AF37]"
+                      ? "bg-[#080808] text-[#D4AF37]"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -575,8 +575,8 @@ export function ContentClient({
                   onClick={() => selectPage(p.slug)}
                   className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#070B14] text-white border-[#C59B27] shadow-sm"
-                      : "bg-white border-[#E4E7EC] hover:bg-[#FAF8F5] text-[#070B14]"
+                      ? "bg-[#080808] text-white border-[#C59B27] shadow-sm"
+                      : "bg-white border-[#E4E7EC] hover:bg-[#FAF8F5] text-[#080808]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -590,7 +590,7 @@ export function ContentClient({
                   </div>
                   <div
                     className={`text-[10px] font-mono truncate mt-0.5 ${
-                      isSelected ? "text-[#D4AF37]" : "text-slate-400"
+                      isSelected ? "text-[#D4AF37]" : "text-neutral-400"
                     }`}
                   >
                     {p.publicPath}
@@ -606,7 +606,7 @@ export function ContentClient({
           <div className="xl:col-span-6 min-w-0 space-y-4">
             <div className="bg-white rounded-2xl border border-[#E4E7EC] p-4 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
               <div>
-                <div className="text-xs font-extrabold text-[#070B14]">
+                <div className="text-xs font-extrabold text-[#080808]">
                   Live Visual Page Preview (Click any section to edit it)
                 </div>
                 <div className="text-[11px] text-slate-500">{liveFullUrl}</div>
@@ -617,7 +617,7 @@ export function ContentClient({
                     type="button"
                     onClick={() => setPreviewViewport("desktop")}
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${
-                      previewViewport === "desktop" ? "bg-white shadow-2xs text-[#070B14]" : "text-slate-500"
+                      previewViewport === "desktop" ? "bg-white shadow-2xs text-[#080808]" : "text-slate-500"
                     }`}
                   >
                     <Monitor size={12} />
@@ -627,7 +627,7 @@ export function ContentClient({
                     type="button"
                     onClick={() => setPreviewViewport("mobile")}
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${
-                      previewViewport === "mobile" ? "bg-white shadow-2xs text-[#070B14]" : "text-slate-500"
+                      previewViewport === "mobile" ? "bg-white shadow-2xs text-[#080808]" : "text-slate-500"
                     }`}
                   >
                     <Smartphone size={12} />
@@ -637,7 +637,7 @@ export function ContentClient({
                 <button
                   type="button"
                   onClick={() => setWorkspaceMode("builder")}
-                  className="px-3 py-1.5 rounded-lg bg-[#070B14] text-[#D4AF37] text-[11px] font-bold cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#080808] text-[#D4AF37] text-[11px] font-bold cursor-pointer"
                 >
                   Back to Editor
                 </button>
@@ -652,7 +652,7 @@ export function ContentClient({
               {/* Hero Live Preview */}
               <div
                 onClick={() => setWorkspaceMode("builder")}
-                className="relative py-16 px-6 bg-[#070B14] text-white text-center overflow-hidden cursor-pointer group"
+                className="relative py-16 px-6 bg-[#080808] text-white text-center overflow-hidden cursor-pointer group"
               >
                 {form.heroImage && (
                   <img
@@ -671,7 +671,7 @@ export function ContentClient({
                     {form.heroHeadline || form.title}
                   </h2>
                   {form.heroSubcopy && (
-                    <p className="text-sm text-slate-300">{form.heroSubcopy}</p>
+                    <p className="text-sm text-neutral-300">{form.heroSubcopy}</p>
                   )}
                 </div>
               </div>
@@ -693,7 +693,7 @@ export function ContentClient({
                           : "hover:ring-2 hover:ring-[#C59B27]/60 hover:ring-inset"
                       }`}
                     >
-                      <div className="absolute top-3 right-3 z-20 px-3 py-1 rounded-full bg-[#070B14]/95 text-[#D4AF37] border border-[#C59B27]/50 text-[10px] font-extrabold uppercase tracking-wider shadow-lg">
+                      <div className="absolute top-3 right-3 z-20 px-3 py-1 rounded-full bg-[#080808]/95 text-[#D4AF37] border border-[#C59B27]/50 text-[10px] font-extrabold uppercase tracking-wider shadow-lg">
                         #{idx + 1} · {sec.label || sec.type} — Click to Edit Section
                       </div>
                       {sec.sectionKey === "core_pillars" ? (
@@ -731,7 +731,7 @@ export function ContentClient({
                 <button
                   type="button"
                   onClick={handleCopyOtherSite}
-                  className="px-3 py-1.5 rounded-lg bg-[#FAF8F5] hover:bg-slate-100 border border-[#E4E7EC] text-[11px] font-bold text-[#070B14] cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#FAF8F5] hover:bg-slate-100 border border-[#E4E7EC] text-[11px] font-bold text-[#080808] cursor-pointer"
                 >
                   Copy from {siteScope === "ae" ? "Global" : "UAE"}
                 </button>
@@ -739,7 +739,7 @@ export function ContentClient({
                   href={liveFullUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#070B14] text-[#D4AF37] text-[11px] font-bold"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#080808] text-[#D4AF37] text-[11px] font-bold"
                 >
                   <span>View Live</span>
                   <ExternalLink size={12} />
@@ -757,7 +757,7 @@ export function ContentClient({
                   required
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs font-semibold text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs font-semibold text-[#080808] focus:outline-none focus:border-[#C59B27]"
                 />
               </div>
               <div>
@@ -769,7 +769,7 @@ export function ContentClient({
                   value={form.heroEyebrow}
                   onChange={(e) => setForm({ ...form, heroEyebrow: e.target.value })}
                   placeholder="e.g. CUSTOM SOFTWARE · DUBAI"
-                  className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs text-[#080808] focus:outline-none focus:border-[#C59B27]"
                 />
               </div>
             </div>
@@ -783,7 +783,7 @@ export function ContentClient({
                 value={form.heroHeadline}
                 onChange={(e) => setForm({ ...form, heroHeadline: e.target.value })}
                 placeholder="Enter primary H1 heading..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E4E7EC] text-sm font-extrabold text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E4E7EC] text-sm font-extrabold text-[#080808] focus:outline-none focus:border-[#C59B27]"
               />
             </div>
 
@@ -796,7 +796,7 @@ export function ContentClient({
                 value={form.heroSubcopy}
                 onChange={(e) => setForm({ ...form, heroSubcopy: e.target.value })}
                 placeholder="Compelling summary text shown under the H1 headline..."
-                className="w-full px-3.5 py-2 rounded-xl border border-[#E4E7EC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                className="w-full px-3.5 py-2 rounded-xl border border-[#E4E7EC] text-xs text-[#080808] focus:outline-none focus:border-[#C59B27]"
               />
             </div>
           </div>
@@ -818,14 +818,14 @@ export function ContentClient({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ImageIcon size={17} className="text-[#C59B27]" />
-                <h2 className="text-sm font-extrabold text-[#070B14]">
+                <h2 className="text-sm font-extrabold text-[#080808]">
                   Page Images &amp; Direct Upload Manager
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setMediaTarget("newGallery")}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FAF8F5] hover:bg-[#C59B27]/15 border border-[#C59B27]/40 text-[11px] font-bold text-[#070B14] cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FAF8F5] hover:bg-[#C59B27]/15 border border-[#C59B27]/40 text-[11px] font-bold text-[#080808] cursor-pointer"
               >
                 <Plus size={13} className="text-[#C59B27]" />
                 <span>Add Section Image</span>
@@ -835,7 +835,7 @@ export function ContentClient({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Featured / Hero Image Slot */}
               <div className="p-3.5 rounded-xl border border-[#E4E7EC] bg-[#F8FAFC] space-y-2.5">
-                <div className="flex items-center justify-between text-xs font-bold text-[#070B14]">
+                <div className="flex items-center justify-between text-xs font-bold text-[#080808]">
                   <span>Hero / Featured Image</span>
                   {form.heroImage && (
                     <button
@@ -847,7 +847,7 @@ export function ContentClient({
                     </button>
                   )}
                 </div>
-                <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-slate-900 border border-[#E4E7EC]">
+                <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-[#0D0D0D] border border-[#E4E7EC]">
                   {form.heroImage ? (
                     <img
                       src={form.heroImage}
@@ -855,7 +855,7 @@ export function ContentClient({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[11px] text-slate-400">
+                    <div className="w-full h-full flex items-center justify-center text-[11px] text-neutral-400">
                       Using default image
                     </div>
                   )}
@@ -863,7 +863,7 @@ export function ContentClient({
                 <button
                   type="button"
                   onClick={() => setMediaTarget("heroImage")}
-                  className="w-full py-2 rounded-lg bg-white hover:bg-[#FAF8F5] border border-[#C59B27]/40 text-xs font-bold text-[#070B14] cursor-pointer"
+                  className="w-full py-2 rounded-lg bg-white hover:bg-[#FAF8F5] border border-[#C59B27]/40 text-xs font-bold text-[#080808] cursor-pointer"
                 >
                   Upload / Change Hero Image
                 </button>
@@ -871,7 +871,7 @@ export function ContentClient({
 
               {/* Secondary Banner Image Slot */}
               <div className="p-3.5 rounded-xl border border-[#E4E7EC] bg-[#F8FAFC] space-y-2.5">
-                <div className="flex items-center justify-between text-xs font-bold text-[#070B14]">
+                <div className="flex items-center justify-between text-xs font-bold text-[#080808]">
                   <span>Secondary Section Banner</span>
                   {form.secondaryImage && (
                     <button
@@ -883,7 +883,7 @@ export function ContentClient({
                     </button>
                   )}
                 </div>
-                <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-slate-900 border border-[#E4E7EC]">
+                <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-[#0D0D0D] border border-[#E4E7EC]">
                   {form.secondaryImage ? (
                     <img
                       src={form.secondaryImage}
@@ -891,7 +891,7 @@ export function ContentClient({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[11px] text-slate-400">
+                    <div className="w-full h-full flex items-center justify-center text-[11px] text-neutral-400">
                       Optional visual banner
                     </div>
                   )}
@@ -899,7 +899,7 @@ export function ContentClient({
                 <button
                   type="button"
                   onClick={() => setMediaTarget("secondaryImage")}
-                  className="w-full py-2 rounded-lg bg-white hover:bg-[#FAF8F5] border border-[#E4E7EC] text-xs font-bold text-[#070B14] cursor-pointer"
+                  className="w-full py-2 rounded-lg bg-white hover:bg-[#FAF8F5] border border-[#E4E7EC] text-xs font-bold text-[#080808] cursor-pointer"
                 >
                   Upload / Pick Banner Image
                 </button>
@@ -969,7 +969,7 @@ export function ContentClient({
           {/* WordPress Visual WYSIWYG Content Editor */}
           <div className="space-y-2">
             <div className="flex items-center justify-between px-1">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#070B14] flex items-center gap-1.5">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#080808] flex items-center gap-1.5">
                 <FileText size={14} className="text-[#C59B27]" />
                 <span>Visual Page Content Editor (WordPress Style)</span>
               </label>
@@ -990,7 +990,7 @@ export function ContentClient({
               <div className="flex items-center gap-2">
                 <HelpCircle size={17} className="text-[#C59B27]" />
                 <div>
-                  <h2 className="text-sm font-extrabold text-[#070B14]">
+                  <h2 className="text-sm font-extrabold text-[#080808]">
                     Page FAQs &amp; JSON-LD Schema Builder
                   </h2>
                   <p className="text-[11px] text-slate-500">
@@ -1006,7 +1006,7 @@ export function ContentClient({
                     faqs: [...form.faqs, { question: "", answer: "" }],
                   })
                 }
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#C59B27]/40 text-xs font-bold text-[#070B14] cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#C59B27]/40 text-xs font-bold text-[#080808] cursor-pointer"
               >
                 <Plus size={13} className="text-[#C59B27]" />
                 <span>Add FAQ</span>
@@ -1014,7 +1014,7 @@ export function ContentClient({
             </div>
 
             {form.faqs.length === 0 ? (
-              <div className="text-xs text-slate-400 italic py-2">
+              <div className="text-xs text-neutral-400 italic py-2">
                 No custom FAQs added for this page (default template FAQs will show if defined).
               </div>
             ) : (
@@ -1076,7 +1076,7 @@ export function ContentClient({
           {/* 1. WordPress Publish Box */}
           <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 shadow-2xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#070B14]">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#080808]">
                 Publish Settings
               </h3>
               <span
@@ -1099,7 +1099,7 @@ export function ContentClient({
                 onChange={(e) =>
                   setForm({ ...form, status: e.target.value as "published" | "draft" })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs font-semibold text-[#070B14]"
+                className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs font-semibold text-[#080808]"
               >
                 <option value="published">Published (Live &amp; Indexable)</option>
                 <option value="draft">Draft (Hidden)</option>
@@ -1113,7 +1113,7 @@ export function ContentClient({
               <select
                 value={saveTarget}
                 onChange={(e) => setSaveTarget(e.target.value as "current" | "both")}
-                className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs font-semibold text-[#070B14]"
+                className="w-full px-3 py-2 rounded-xl border border-[#E4E7EC] text-xs font-semibold text-[#080808]"
               >
                 <option value="current">
                   Only {siteScope === "ae" ? "UAE (ae.birdhillstech.com)" : "Global (birdhillstech.com)"}
@@ -1126,7 +1126,7 @@ export function ContentClient({
               type="button"
               onClick={() => handleSave()}
               disabled={isSaving}
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] hover:brightness-105 text-[#070B14] text-xs font-extrabold shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] hover:brightness-105 text-[#080808] text-xs font-extrabold shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               <Save size={15} />
               <span>{isSaving ? "Publishing..." : "Publish / Update Page"}</span>
@@ -1149,7 +1149,7 @@ export function ContentClient({
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-1.5">
                 <Sparkles size={15} className="text-[#C59B27]" />
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#070B14]">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#080808]">
                   Yoast-Style SEO
                 </h3>
               </div>
@@ -1174,14 +1174,14 @@ export function ContentClient({
                   <button
                     type="button"
                     onClick={() => setSerpMode("desktop")}
-                    className={`p-1 rounded ${serpMode === "desktop" ? "bg-white shadow-2xs text-[#070B14]" : ""}`}
+                    className={`p-1 rounded ${serpMode === "desktop" ? "bg-white shadow-2xs text-[#080808]" : ""}`}
                   >
                     <Monitor size={11} />
                   </button>
                   <button
                     type="button"
                     onClick={() => setSerpMode("mobile")}
-                    className={`p-1 rounded ${serpMode === "mobile" ? "bg-white shadow-2xs text-[#070B14]" : ""}`}
+                    className={`p-1 rounded ${serpMode === "mobile" ? "bg-white shadow-2xs text-[#080808]" : ""}`}
                   >
                     <Smartphone size={11} />
                   </button>
@@ -1276,7 +1276,7 @@ export function ContentClient({
 
             {/* Robots & Canonical */}
             <div className="pt-2 border-t border-slate-100 space-y-2.5">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-400 flex items-center gap-1">
                 <Sliders size={11} />
                 <span>Advanced Indexing</span>
               </div>
@@ -1313,7 +1313,7 @@ export function ContentClient({
           <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 shadow-2xs space-y-3">
             <div className="flex items-center gap-1.5 pb-2 border-b border-slate-100">
               <Share2 size={14} className="text-[#C59B27]" />
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#070B14]">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#080808]">
                 Social Share (OG Image)
               </h3>
             </div>
@@ -1329,7 +1329,7 @@ export function ContentClient({
             <button
               type="button"
               onClick={() => setMediaTarget("ogImage")}
-              className="w-full py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#C59B27]/15 border border-[#C59B27]/40 text-xs font-bold text-[#070B14] cursor-pointer"
+              className="w-full py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#C59B27]/15 border border-[#C59B27]/40 text-xs font-bold text-[#080808] cursor-pointer"
             >
               {form.ogImage ? "Change Social Share Image" : "Upload / Pick OG Share Image"}
             </button>
@@ -1354,19 +1354,19 @@ export function ContentClient({
 
       {/* Add New WordPress Custom Page Modal */}
       {isNewPageOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#050505]/70 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleCreateCustomPage}
             className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#E4E7EC] space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#070B14]">
+              <h3 className="text-base font-extrabold text-[#080808]">
                 Create New Custom SEO Page
               </h3>
               <button
                 type="button"
                 onClick={() => setIsNewPageOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 text-neutral-400 hover:text-slate-700 cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -1419,7 +1419,7 @@ export function ContentClient({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] text-[#070B14] text-xs font-extrabold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] text-[#080808] text-xs font-extrabold cursor-pointer"
               >
                 Create &amp; Open Editor
               </button>

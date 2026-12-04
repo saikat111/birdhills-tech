@@ -8,7 +8,6 @@ import {
   X,
   ChevronDown,
   Code2,
-  Globe,
   TrendingUp,
   Bot,
   Calendar,
@@ -162,15 +161,15 @@ export function Header() {
                         className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-xs xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap ${
                           isActive || isOpen
                             ? "text-[#C59B27] bg-[#FAF8F5] font-bold"
-                            : "text-[#0B0F19] hover:text-[#C59B27] hover:bg-slate-50"
+                            : "text-[#0D0D0D] hover:text-[#C59B27] hover:bg-slate-50"
                         }`}
                       >
-                        <Icon size={14} className={isOpen || isActive ? "text-[#C59B27]" : "text-slate-400"} />
+                        <Icon size={14} className={isOpen || isActive ? "text-[#C59B27]" : "text-neutral-400"} />
                         <span>{service.name}</span>
                         <ChevronDown
                           size={12}
                           className={`transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-[#C59B27]" : "text-slate-400"
+                            isOpen ? "rotate-180 text-[#C59B27]" : "text-neutral-400"
                           }`}
                         />
                       </Link>
@@ -190,7 +189,7 @@ export function Header() {
                                   <Icon size={16} />
                                 </div>
                                 <div>
-                                  <div className="text-xs font-bold text-[#070B14]">
+                                  <div className="text-xs font-bold text-[#080808]">
                                     {service.name}
                                   </div>
                                   <div className="text-[11px] text-[#667085] leading-tight">
@@ -211,7 +210,7 @@ export function Header() {
                                   href={item.href}
                                   className="flex flex-col px-2.5 py-2 rounded-lg text-left hover:bg-[#FAF8F5] transition-all group/item border border-transparent hover:border-[#C59B27]/15"
                                 >
-                                  <span className="text-xs font-bold text-[#0B0F19] group-hover/item:text-[#C59B27] flex items-center gap-1.5 transition-colors">
+                                  <span className="text-xs font-bold text-[#0D0D0D] group-hover/item:text-[#C59B27] flex items-center gap-1.5 transition-colors">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#C59B27]/40 group-hover/item:bg-[#C59B27] shrink-0" />
                                     {item.title}
                                   </span>
@@ -251,7 +250,7 @@ export function Header() {
                   className={`inline-flex items-center gap-1.5 px-2.5 py-2 text-xs xl:text-[13px] font-bold rounded-lg transition-colors whitespace-nowrap ${
                     pathname === "/campaign"
                       ? "text-[#C59B27] bg-[#FAF8F5]"
-                      : "text-[#0B0F19] hover:text-[#C59B27] hover:bg-slate-50"
+                      : "text-[#0D0D0D] hover:text-[#C59B27] hover:bg-slate-50"
                   }`}
                 >
                   <Zap size={13} className="text-[#C59B27]" />
@@ -263,7 +262,7 @@ export function Header() {
                   className={`inline-flex items-center px-2.5 py-2 text-xs xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     pathname === "/work"
                       ? "text-[#C59B27] bg-[#FAF8F5] font-bold"
-                      : "text-[#0B0F19] hover:text-[#C59B27] hover:bg-slate-50"
+                      : "text-[#0D0D0D] hover:text-[#C59B27] hover:bg-slate-50"
                   }`}
                 >
                   Work
@@ -274,7 +273,7 @@ export function Header() {
                   className={`inline-flex items-center px-2.5 py-2 text-xs xl:text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     pathname === "/pricing"
                       ? "text-[#C59B27] bg-[#FAF8F5] font-bold"
-                      : "text-[#0B0F19] hover:text-[#C59B27] hover:bg-slate-50"
+                      : "text-[#0D0D0D] hover:text-[#C59B27] hover:bg-slate-50"
                   }`}
                 >
                   Pricing
@@ -282,31 +281,19 @@ export function Header() {
               </nav>
             </div>
 
-            {/* Right Group: BirdHost Cloud (Child Company) + Global + Consultation CTAs */}
+            {/* Right Group: BirdHost Cloud (Child Company) + Consultation CTAs */}
             <div className="hidden lg:flex items-center gap-2">
-              {/* Regional Platform Switcher */}
-              <a
-                href="https://birdhillstech.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-[#C59B27] bg-[#FAF8F5] border border-[#E4E7EC] hover:border-[#C59B27]/40 rounded-xl transition-all hover:bg-white"
-                title="Switch to Bird Hills Tech Global Platform"
-              >
-                <Globe size={13} className="text-[#C59B27]" />
-                <span className="hidden xl:inline">Global</span>
-              </a>
-
               {/* BirdHost Child Company Link (Domains & Hosting) */}
               <a
                 href={BIRDHOST_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#0B0F19] hover:text-[#C59B27] bg-white border border-[#E4E7EC] hover:border-[#C59B27]/40 rounded-xl transition-all shadow-2xs whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#0D0D0D] hover:text-[#C59B27] bg-white border border-[#E4E7EC] hover:border-[#C59B27]/40 rounded-xl transition-all shadow-2xs whitespace-nowrap"
                 title="BirdHost.cloud — Official Domain & Cloud Hosting Division of Bird Hills Tech"
               >
                 <Server size={13} className="text-[#C59B27]" />
                 <span>BirdHost Cloud</span>
-                <ArrowUpRight size={12} className="text-slate-400" />
+                <ArrowUpRight size={12} className="text-neutral-400" />
               </a>
 
               {/* Primary Consultation Shortcut */}
@@ -324,7 +311,7 @@ export function Header() {
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-              className="lg:hidden p-2 rounded-xl text-[#0B0F19] hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27]"
+              className="lg:hidden p-2 rounded-xl text-[#0D0D0D] hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27]"
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -341,7 +328,7 @@ export function Header() {
                 <span className="text-[11px] font-extrabold tracking-wider text-[#C59B27] uppercase">
                   CORE SERVICES & SOLUTIONS (UAE)
                 </span>
-                <span className="text-[10px] text-slate-400 font-semibold">
+                <span className="text-[10px] text-neutral-400 font-semibold">
                   Touch to expand
                 </span>
               </div>
@@ -362,7 +349,7 @@ export function Header() {
                         onClick={() =>
                           setMobileExpandedService(isExpanded ? null : service.id)
                         }
-                        className="w-full flex items-center justify-between p-3.5 text-left font-bold text-sm text-[#0B0F19] hover:text-[#C59B27] transition-colors"
+                        className="w-full flex items-center justify-between p-3.5 text-left font-bold text-sm text-[#0D0D0D] hover:text-[#C59B27] transition-colors"
                       >
                         <div className="flex items-center gap-2.5">
                           <div className="w-7 h-7 rounded-lg bg-[#C59B27]/10 flex items-center justify-center text-[#C59B27]">
@@ -372,7 +359,7 @@ export function Header() {
                         </div>
                         <ChevronDown
                           size={15}
-                          className={`text-slate-400 transition-transform duration-200 ${
+                          className={`text-neutral-400 transition-transform duration-200 ${
                             isExpanded ? "rotate-180 text-[#C59B27]" : ""
                           }`}
                         />
@@ -395,7 +382,7 @@ export function Header() {
                               className="flex flex-col px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-[#C59B27] hover:bg-slate-50 transition-colors"
                             >
                               <span>{sub.title}</span>
-                              <span className="text-[10px] text-slate-400 font-normal">
+                              <span className="text-[10px] text-neutral-400 font-normal">
                                 {sub.desc}
                               </span>
                             </Link>
@@ -425,28 +412,28 @@ export function Header() {
                 <Link
                   href="/pricing"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-sm font-semibold text-[#0B0F19] py-2 px-3 rounded-lg hover:bg-slate-50"
+                  className="text-sm font-semibold text-[#0D0D0D] py-2 px-3 rounded-lg hover:bg-slate-50"
                 >
                   Pricing Packages (AED)
                 </Link>
                 <Link
                   href="/work"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-sm font-semibold text-[#0B0F19] py-2 px-3 rounded-lg hover:bg-slate-50"
+                  className="text-sm font-semibold text-[#0D0D0D] py-2 px-3 rounded-lg hover:bg-slate-50"
                 >
                   Case Studies &amp; Portfolio
                 </Link>
                 <Link
                   href="/about"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-sm font-semibold text-[#0B0F19] py-2 px-3 rounded-lg hover:bg-slate-50"
+                  className="text-sm font-semibold text-[#0D0D0D] py-2 px-3 rounded-lg hover:bg-slate-50"
                 >
                   About Us (Dubai, UAE)
                 </Link>
                 <Link
                   href="/contact"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-sm font-semibold text-[#0B0F19] py-2 px-3 rounded-lg hover:bg-slate-50"
+                  className="text-sm font-semibold text-[#0D0D0D] py-2 px-3 rounded-lg hover:bg-slate-50"
                 >
                   Contact &amp; Inquiry
                 </Link>
@@ -459,7 +446,7 @@ export function Header() {
                 href={BIRDHOST_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold text-[#0B0F19] bg-[#FAF8F5] border border-[#C59B27]/30 hover:bg-slate-100 transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold text-[#0D0D0D] bg-[#FAF8F5] border border-[#C59B27]/30 hover:bg-slate-100 transition-colors"
               >
                 <Server size={14} className="text-[#C59B27]" />
                 <span>Buy Domains &amp; Hosting · BirdHost.cloud ↗</span>

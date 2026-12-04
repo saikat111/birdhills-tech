@@ -47,14 +47,14 @@ export default async function CustomCmsPage({
   return (
     <div className="flex flex-col min-h-screen pt-20">
       {/* Custom Page Hero */}
-      <section className="relative py-20 md:py-28 bg-[#070B14] text-white overflow-hidden border-b border-white/10">
+      <section className="relative py-20 md:py-28 bg-[#080808] text-white overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 z-0">
           <img
             src={heroImage}
             alt={cms.heroHeadline || cms.title}
             className="w-full h-full object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/85 via-[#070B14]/80 to-[#070B14]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/85 via-[#080808]/80 to-[#080808]" />
         </div>
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
@@ -70,7 +70,7 @@ export default async function CustomCmsPage({
           </h1>
 
           {cms.heroSubcopy && (
-            <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-neutral-300 max-w-2xl mx-auto leading-relaxed">
               {cms.heroSubcopy}
             </p>
           )}
@@ -78,7 +78,7 @@ export default async function CustomCmsPage({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
               href={cms.ctaLink || "/contact"}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] text-[#070B14] text-sm font-extrabold shadow-lg"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] text-[#080808] text-sm font-extrabold shadow-lg"
             >
               <span>{cms.ctaText || "Request Proposal"}</span>
               <ArrowRight size={15} />

@@ -39,7 +39,7 @@ export function CorePillarsHome({ region = "ae", sectionData }: CorePillarsProps
       image: "/images/generated/hero_web_dev.jpg",
       icon: Code2,
       badge: "Sub-Second Speed",
-      badgeColor: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+      badgeColor: "bg-[#D4AF37]/20 text-[#F3E7C4] border-[#C59B27]/45",
       price: isAe ? "AED 4,500" : "$1,250",
       billing: "custom scope",
       href: "/services/web-development",
@@ -61,7 +61,7 @@ export function CorePillarsHome({ region = "ae", sectionData }: CorePillarsProps
       image: "/images/generated/hero_marketing_telemetry.jpg",
       icon: TrendingUp,
       badge: "High ROAS",
-      badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      badgeColor: "bg-[#C59B27]/25 text-[#F3E7C4] border-[#D4AF37]/45",
       price: isAe ? "AED 1,500" : "$760",
       billing: "/ month",
       href: "/services/digital-marketing",
@@ -147,7 +147,7 @@ export function CorePillarsHome({ region = "ae", sectionData }: CorePillarsProps
             <Zap size={13} className="text-[#C59B27]" />
             <span>{eyebrow}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#070B14] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#080808] tracking-tight">
             {headline}
           </h2>
           <p className="text-base text-slate-600 max-w-2xl mx-auto">{subcopy}</p>
@@ -164,7 +164,7 @@ export function CorePillarsHome({ region = "ae", sectionData }: CorePillarsProps
                 className="bg-white rounded-3xl border border-[#E4E7EC] shadow-xl hover:shadow-2xl hover:border-[#C59B27]/40 transition-all flex flex-col justify-between overflow-hidden group"
               >
                 <div>
-                  <div className="relative h-48 w-full bg-[#070B14] overflow-hidden">
+                  <div className="relative h-48 w-full bg-[#080808] overflow-hidden">
                     <Image
                       src={pillar.image}
                       alt={pillar.title}
@@ -172,7 +172,7 @@ export function CorePillarsHome({ region = "ae", sectionData }: CorePillarsProps
                       sizes="(max-width: 768px) 100vw, 400px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/40 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/40 to-transparent" />
                     <span
                       className={`absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border backdrop-blur-md ${pillar.badgeColor}`}
                     >
@@ -190,10 +190,10 @@ export function CorePillarsHome({ region = "ae", sectionData }: CorePillarsProps
                     </p>
 
                     <div className="flex items-baseline gap-1.5 border-b border-slate-100 pb-4">
-                      <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
+                      <span className="text-xs text-neutral-400 font-semibold uppercase tracking-wider">
                         Starting from
                       </span>
-                      <span className="text-2xl font-black text-[#070B14] ml-auto">
+                      <span className="text-2xl font-black text-[#080808] ml-auto">
                         {pillar.price}
                       </span>
                       <span className="text-xs text-slate-500">{pillar.billing}</span>
@@ -213,7 +213,7 @@ export function CorePillarsHome({ region = "ae", sectionData }: CorePillarsProps
                 <div className="p-6 pt-0 space-y-3">
                   <Link
                     href={pillar.href}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-xs font-extrabold text-white bg-[#070B14] hover:bg-[#0B1730] transition-all shadow-md group/btn"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-xs font-extrabold text-white bg-[#080808] hover:bg-[#12100B] transition-all shadow-md group/btn"
                   >
                     <span>{pillar.ctaText}</span>
                     <ArrowRight
@@ -228,7 +228,7 @@ export function CorePillarsHome({ region = "ae", sectionData }: CorePillarsProps
         </div>
 
         {/* Dedicated Child Company Division Banner: BirdHost.cloud */}
-        <div className="mt-12 rounded-3xl bg-[#070B14] text-white p-6 sm:p-8 border border-[#C59B27]/40 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div className="mt-12 rounded-3xl bg-[#080808] text-white p-6 sm:p-8 border border-[#C59B27]/40 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
             <div className="w-14 h-14 rounded-2xl bg-[#C59B27]/15 border border-[#C59B27]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
               <Server size={26} />
@@ -239,7 +239,7 @@ export function CorePillarsHome({ region = "ae", sectionData }: CorePillarsProps
                 <span>{bannerEyebrow}</span>
               </div>
               <h3 className="text-lg sm:text-xl font-extrabold text-white">{bannerTitle}</h3>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">{bannerCopy}</p>
+              <p className="text-xs sm:text-sm text-neutral-300 max-w-2xl">{bannerCopy}</p>
             </div>
           </div>
 
@@ -247,7 +247,7 @@ export function CorePillarsHome({ region = "ae", sectionData }: CorePillarsProps
             href={bannerCtaLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full lg:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#F3E7C4] via-[#D4AF37] to-[#C59B27] hover:brightness-105 text-[#070B14] font-extrabold text-xs sm:text-sm shadow-lg shadow-[#C59B27]/25 transition-all"
+            className="w-full lg:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#F3E7C4] via-[#D4AF37] to-[#C59B27] hover:brightness-105 text-[#080808] font-extrabold text-xs sm:text-sm shadow-lg shadow-[#C59B27]/25 transition-all"
           >
             <span>{bannerCtaText}</span>
             <ArrowUpRight size={16} />

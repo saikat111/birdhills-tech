@@ -133,8 +133,8 @@ export function WorkFilterList({ initialProjects }: WorkFilterListProps) {
               onClick={() => setActiveCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                 isSelected
-                  ? "bg-[#070B14] text-[#D4AF37] border border-[#C59B27]/50 shadow-sm"
-                  : "bg-white text-[#667085] hover:text-[#070B14] hover:border-[#C59B27]/30 border border-[#E4E7EC]"
+                  ? "bg-[#080808] text-[#D4AF37] border border-[#C59B27]/50 shadow-sm"
+                  : "bg-white text-[#667085] hover:text-[#080808] hover:border-[#C59B27]/30 border border-[#E4E7EC]"
               }`}
             >
               {cat}
@@ -168,7 +168,7 @@ export function WorkFilterList({ initialProjects }: WorkFilterListProps) {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-md text-[10px] font-bold text-[#070B14] tracking-wider uppercase border border-slate-200 shadow-xs">
+                  <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-md text-[10px] font-bold text-[#080808] tracking-wider uppercase border border-slate-200 shadow-xs">
                     {project.category} · {project.industry}
                   </div>
                 </div>
@@ -187,7 +187,7 @@ export function WorkFilterList({ initialProjects }: WorkFilterListProps) {
                     ))}
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#070B14] group-hover:text-[#C59B27] transition-colors mb-2 leading-snug">
+                  <h3 className="text-xl font-bold text-[#080808] group-hover:text-[#C59B27] transition-colors mb-2 leading-snug">
                     <Link href={`/work/${project.slug}`}>{project.title}</Link>
                   </h3>
 
@@ -195,7 +195,7 @@ export function WorkFilterList({ initialProjects }: WorkFilterListProps) {
                     {project.shortDesc}
                   </p>
 
-                  <div className="text-xs text-slate-400 font-medium">
+                  <div className="text-xs text-neutral-400 font-medium">
                     {project.client}
                   </div>
                 </div>
@@ -205,7 +205,7 @@ export function WorkFilterList({ initialProjects }: WorkFilterListProps) {
               <div className="p-6 pt-0 border-t border-slate-100 mt-2">
                 <Link
                   href={`/work/${project.slug}`}
-                  className="pt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#070B14] group-hover:text-[#C59B27] transition-colors"
+                  className="pt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#080808] group-hover:text-[#C59B27] transition-colors"
                 >
                   View Case Study
                   <ExternalLink size={13} />
@@ -217,7 +217,7 @@ export function WorkFilterList({ initialProjects }: WorkFilterListProps) {
       </div>
 
       {filteredProjects.length === 0 && (
-        <div className="text-center py-16 bg-[#F7F9FC] rounded-2xl border border-dashed border-slate-300">
+        <div className="text-center py-16 bg-[#FAF8F5] rounded-2xl border border-dashed border-slate-300">
           <p className="text-slate-500 text-sm">
             No projects found in this category at this time.
           </p>

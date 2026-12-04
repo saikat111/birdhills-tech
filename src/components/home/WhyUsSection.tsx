@@ -35,7 +35,7 @@ export function WhyUsSection() {
             <div className="text-xs font-bold tracking-widest text-[#C59B27] uppercase">
               WHY BIRD HILLS TECH
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070B14] tracking-tight leading-[1.15]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#080808] tracking-tight leading-[1.15]">
               Engineering digital advantage.
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] mt-1">Driving measurable commercial growth.</span>
             </h2>
@@ -54,7 +54,7 @@ export function WhyUsSection() {
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/70 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-xs font-semibold text-white">
                   Integrated Engineering, Creative &amp; Growth Squads
                 </div>
@@ -74,7 +74,7 @@ export function WhyUsSection() {
                   <div className="w-11 h-11 rounded-xl bg-[#C59B27]/10 text-[#C59B27] flex items-center justify-center mb-5">
                     <Icon size={20} />
                   </div>
-                  <h3 className="text-lg font-bold text-[#070B14] mb-2">{feat.title}</h3>
+                  <h3 className="text-lg font-bold text-[#080808] mb-2">{feat.title}</h3>
                   <p className="text-sm text-[#667085] leading-relaxed">{feat.desc}</p>
                 </div>
               );

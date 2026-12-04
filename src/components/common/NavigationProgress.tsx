@@ -115,7 +115,7 @@ function NavigationProgressBar() {
 
       {/* Floating subtle pulse badge when loading */}
       {isLoading && (
-        <div className="fixed top-3 right-4 z-[99999] pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#070B14]/90 backdrop-blur-md border border-[#D4AF37]/40 shadow-xl text-white animate-in fade-in duration-150">
+        <div className="fixed top-3 right-4 z-[99999] pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#080808]/90 backdrop-blur-md border border-[#D4AF37]/40 shadow-xl text-white animate-in fade-in duration-150">
           <div className="w-2.5 h-2.5 rounded-full border-2 border-[#D4AF37] border-t-transparent animate-spin" />
           <span className="text-[10px] font-bold tracking-widest uppercase text-[#D4AF37]">
             Loading...

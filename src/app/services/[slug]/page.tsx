@@ -546,7 +546,7 @@ export default async function ServiceDetailPage({
   return (
     <div className="flex flex-col min-h-screen pt-24">
       {/* 1. LUXURY CORPORATE HERO SECTION */}
-      <section className="relative py-20 md:py-32 bg-[#070B14] text-white border-b border-white/10 overflow-hidden">
+      <section className="relative py-20 md:py-32 bg-[#080808] text-white border-b border-white/10 overflow-hidden">
         {/* Full-Bleed High-Res Service Background */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -557,13 +557,13 @@ export default async function ServiceDetailPage({
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/85 to-[#070B14]/50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-transparent to-[#070B14]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/85 to-[#080808]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-transparent to-[#080808]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs text-slate-300 mb-8 flex-wrap">
+          <div className="flex items-center gap-2 text-xs text-neutral-300 mb-8 flex-wrap">
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
@@ -583,10 +583,10 @@ export default async function ServiceDetailPage({
                   <Sparkles size={13} />
                   {cmsData?.heroEyebrow || `${service.category} DISCIPLINE`}
                 </span>
-                <span className="px-3.5 py-1 rounded-full text-xs font-extrabold bg-[#070B14] text-[#D4AF37] border border-[#C59B27]/40">
+                <span className="px-3.5 py-1 rounded-full text-xs font-extrabold bg-[#080808] text-[#D4AF37] border border-[#C59B27]/40">
                   {imagery.priceAed || imagery.priceUsd}
                 </span>
-                <span className="px-3.5 py-1 rounded-full text-xs font-semibold text-slate-300 bg-white/10 border border-white/15">
+                <span className="px-3.5 py-1 rounded-full text-xs font-semibold text-neutral-300 bg-white/10 border border-white/15">
                   Timeline: {imagery.timeline}
                 </span>
               </div>
@@ -622,30 +622,30 @@ export default async function ServiceDetailPage({
             </div>
 
             {/* Right Card: Quick Specs Overview */}
-            <div className="lg:col-span-4 bg-[#0B0F19]/90 backdrop-blur-xl border border-[#C59B27]/30 p-7 rounded-3xl shadow-2xl space-y-4">
+            <div className="lg:col-span-4 bg-[#0D0D0D]/90 backdrop-blur-xl border border-[#C59B27]/30 p-7 rounded-3xl shadow-2xl space-y-4">
               <div className="text-xs font-extrabold uppercase tracking-wider text-[#D4AF37] flex items-center justify-between">
                 <span>Practice Specifications</span>
                 <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
               </div>
               <div className="space-y-3 text-xs">
                 <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                  <span className="text-slate-300">Commercial Investment</span>
+                  <span className="text-neutral-300">Commercial Investment</span>
                   <span className="font-bold text-[#D4AF37] text-sm">{imagery.priceAed || imagery.priceUsd}</span>
                 </div>
                 <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                  <span className="text-slate-300">Delivery Velocity</span>
+                  <span className="text-neutral-300">Delivery Velocity</span>
                   <span className="font-bold text-white">{imagery.timeline}</span>
                 </div>
                 <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                  <span className="text-slate-300">Speed SLA Standard</span>
+                  <span className="text-neutral-300">Speed SLA Standard</span>
                   <span className="font-bold text-white">99+ Performance Score</span>
                 </div>
                 <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                  <span className="text-slate-300">Project Governance</span>
+                  <span className="text-neutral-300">Project Governance</span>
                   <span className="font-bold text-white">Complete Client Handover</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-300">Senior Director Oversight</span>
+                  <span className="text-neutral-300">Senior Director Oversight</span>
                   <span className="font-bold text-white">Included</span>
                 </div>
               </div>
@@ -666,7 +666,7 @@ export default async function ServiceDetailPage({
               <span className="text-xs font-extrabold tracking-wider uppercase text-rose-600">
                 THE COMMERCIAL CHALLENGE
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B0F19]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0D0D0D]">
                 Why conventional agency work falls short
               </h2>
               <p className="text-sm sm:text-base text-[#667085] leading-relaxed">
@@ -675,14 +675,14 @@ export default async function ServiceDetailPage({
             </div>
 
             {/* Our Approach */}
-            <div className="p-8 sm:p-10 rounded-3xl bg-[#070B14] text-white space-y-4 border border-[#C59B27]/30">
+            <div className="p-8 sm:p-10 rounded-3xl bg-[#080808] text-white space-y-4 border border-[#C59B27]/30">
               <span className="text-xs font-extrabold tracking-wider uppercase text-[#D4AF37]">
                 THE BIRD HILLS APPROACH
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
                 How we engineer measurable advantage
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
                 {detail.approach}
               </p>
             </div>
@@ -697,7 +697,7 @@ export default async function ServiceDetailPage({
             <span className="text-xs font-extrabold tracking-widest text-[#C59B27] uppercase">
               CAPABILITIES & SUB-SERVICES
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight mt-1">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D0D0D] tracking-tight mt-1">
               Deliverables & Specializations
             </h2>
             <p className="text-xs sm:text-sm text-[#667085] mt-2">
@@ -721,7 +721,7 @@ export default async function ServiceDetailPage({
                       <div className="w-8 h-8 rounded-lg bg-[#FAF8F5] text-[#C59B27] border border-[#C59B27]/20 flex items-center justify-center shrink-0">
                         <CheckCircle2 size={18} />
                       </div>
-                      <h3 className="text-sm font-bold text-[#0B0F19] leading-snug">{feat}</h3>
+                      <h3 className="text-sm font-bold text-[#0D0D0D] leading-snug">{feat}</h3>
                     </div>
                     <p className="text-xs text-[#667085] leading-relaxed pl-1">
                       {subDesc}
@@ -733,7 +733,7 @@ export default async function ServiceDetailPage({
                     </span>
                     <Link
                       href={`/contact?service=${encodeURIComponent(service.title)}&inquiry=${encodeURIComponent(feat)}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#C59B27] hover:text-[#0B0F19] transition-colors group"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#C59B27] hover:text-[#0D0D0D] transition-colors group"
                     >
                       <span>Learn More</span>
                       <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
@@ -877,7 +877,7 @@ export default async function ServiceDetailPage({
                 <span className="text-xs font-extrabold tracking-widest text-[#C59B27] uppercase">
                   {sc.eyebrow}
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight mt-1">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D0D0D] tracking-tight mt-1">
                   {sc.title}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#667085] mt-2">
@@ -891,7 +891,7 @@ export default async function ServiceDetailPage({
                     key={item.title}
                     className="group rounded-3xl overflow-hidden border border-[#E4E7EC] bg-[#FAF8F5] hover:border-[#C59B27]/40 hover:shadow-xl transition-all duration-300 flex flex-col"
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#0D0D0D]">
                       <Image
                         src={item.image}
                         alt={item.title}
@@ -899,13 +899,13 @@ export default async function ServiceDetailPage({
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent to-transparent" />
-                      <span className="absolute top-4 left-4 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#070B14]/90 text-[#D4AF37] border border-[#C59B27]/40 backdrop-blur-md">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/80 via-transparent to-transparent" />
+                      <span className="absolute top-4 left-4 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#080808]/90 text-[#D4AF37] border border-[#C59B27]/40 backdrop-blur-md">
                         {item.tag}
                       </span>
                     </div>
                     <div className="p-6 flex flex-col justify-between flex-1 space-y-2">
-                      <h3 className="text-base font-bold text-[#0B0F19] group-hover:text-[#C59B27] transition-colors">
+                      <h3 className="text-base font-bold text-[#0D0D0D] group-hover:text-[#C59B27] transition-colors">
                         {item.title}
                       </h3>
                       <p className="text-xs text-[#667085] leading-relaxed">
@@ -928,7 +928,7 @@ export default async function ServiceDetailPage({
               <span className="text-xs font-extrabold tracking-widest text-[#C59B27] uppercase">
                 METHODOLOGY
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight mt-1">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D0D0D] tracking-tight mt-1">
                 Execution Roadmap
               </h2>
             </div>
@@ -942,7 +942,7 @@ export default async function ServiceDetailPage({
                   <div className="text-2xl font-mono font-extrabold text-[#C59B27]">
                     {step.step}
                   </div>
-                  <h3 className="text-base font-bold text-[#0B0F19]">{step.title}</h3>
+                  <h3 className="text-base font-bold text-[#0D0D0D]">{step.title}</h3>
                   <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">
                     {step.desc}
                   </p>
@@ -961,7 +961,7 @@ export default async function ServiceDetailPage({
               <span className="text-xs font-extrabold text-[#C59B27] uppercase tracking-wider">
                 TECH STACK
               </span>
-              <h3 className="text-xl font-bold text-[#0B0F19] mt-0.5">
+              <h3 className="text-xl font-bold text-[#0D0D0D] mt-0.5">
                 Technologies & Tools We Leverage
               </h3>
             </div>
@@ -969,7 +969,7 @@ export default async function ServiceDetailPage({
               {detail.tools.map((t) => (
                 <span
                   key={t}
-                  className="px-3.5 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs font-bold text-[#0B0F19] shadow-2xs"
+                  className="px-3.5 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs font-bold text-[#0D0D0D] shadow-2xs"
                 >
                   {t}
                 </span>
@@ -987,7 +987,7 @@ export default async function ServiceDetailPage({
               <span className="text-xs font-extrabold tracking-widest text-[#C59B27] uppercase">
                 ROI & ADVANTAGE
               </span>
-              <h2 className="text-3xl font-extrabold text-[#0B0F19] tracking-tight mt-1">
+              <h2 className="text-3xl font-extrabold text-[#0D0D0D] tracking-tight mt-1">
                 Measurable Business Benefits
               </h2>
             </div>
@@ -1001,7 +1001,7 @@ export default async function ServiceDetailPage({
                   <div className="text-xs font-extrabold text-[#C59B27] uppercase">
                     Advantage 0{idx + 1}
                   </div>
-                  <p className="text-sm font-semibold text-[#0B0F19] leading-snug">{b}</p>
+                  <p className="text-sm font-semibold text-[#0D0D0D] leading-snug">{b}</p>
                 </div>
               ))}
             </div>
@@ -1032,7 +1032,7 @@ export default async function ServiceDetailPage({
             <div className="flex items-center justify-between mb-10">
               <div>
                 <span className="text-xs font-extrabold text-[#C59B27] uppercase">PORTFOLIO</span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B0F19] mt-1">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0D0D0D] mt-1">
                   Related Case Studies
                 </h2>
               </div>
@@ -1064,7 +1064,7 @@ export default async function ServiceDetailPage({
                       <span className="text-[10px] font-bold uppercase text-[#C59B27]">
                         {p.industry}
                       </span>
-                      <h3 className="text-base font-bold text-[#0B0F19] mt-1 mb-2 group-hover:text-[#C59B27] transition-colors">
+                      <h3 className="text-base font-bold text-[#0D0D0D] mt-1 mb-2 group-hover:text-[#C59B27] transition-colors">
                         {p.title}
                       </h3>
                       <p className="text-xs text-[#667085] line-clamp-2">{p.shortDesc}</p>

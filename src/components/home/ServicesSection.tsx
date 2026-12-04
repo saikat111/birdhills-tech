@@ -129,7 +129,7 @@ export function ServicesSection() {
               <Sparkles size={13} className="text-[#C59B27]" />
               <span>9 CORE PRACTICE DISCIPLINES</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B0F19] tracking-tight leading-tight mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0D0D0D] tracking-tight leading-tight mb-4">
               Technology, Creative &amp; Commercial Growth.
             </h2>
             <p className="text-base sm:text-lg text-[#667085] leading-relaxed">
@@ -169,25 +169,25 @@ export function ServicesSection() {
                       sizes="(max-width: 768px) 100vw, 380px"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/80 via-transparent to-transparent" />
                     
                     {/* Badge Overlay */}
                     <div className="absolute top-3 right-3 flex items-center gap-2">
-                      <span className="text-[10px] font-extrabold tracking-wider uppercase text-[#D4AF37] bg-[#070B14]/85 backdrop-blur-md px-2.5 py-1 rounded-full border border-[#C59B27]/40 shadow-xs">
+                      <span className="text-[10px] font-extrabold tracking-wider uppercase text-[#D4AF37] bg-[#080808]/85 backdrop-blur-md px-2.5 py-1 rounded-full border border-[#C59B27]/40 shadow-xs">
                         {service.tag}
                       </span>
-                      <span className="text-xs font-bold font-mono text-white/90 bg-[#070B14]/85 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/20">
+                      <span className="text-xs font-bold font-mono text-white/90 bg-[#080808]/85 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/20">
                         {service.num}
                       </span>
                     </div>
 
-                    <div className="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-md border border-white/40 flex items-center justify-center text-[#0B0F19] group-hover:text-[#C59B27] transition-colors shadow-md">
+                    <div className="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-md border border-white/40 flex items-center justify-center text-[#0D0D0D] group-hover:text-[#C59B27] transition-colors shadow-md">
                       <Icon size={20} />
                     </div>
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="text-xl font-bold text-[#0B0F19] mb-2 group-hover:text-[#C59B27] transition-colors">
+                  <h3 className="text-xl font-bold text-[#0D0D0D] mb-2 group-hover:text-[#C59B27] transition-colors">
                     {service.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#667085] leading-relaxed mb-4">
@@ -207,7 +207,7 @@ export function ServicesSection() {
                   </div>
 
                   <div className="text-[11px] font-bold text-slate-700 mb-6 flex items-center gap-1.5">
-                    <span className="text-slate-400 font-normal">Pricing Guidance:</span>
+                    <span className="text-neutral-400 font-normal">Pricing Guidance:</span>
                     <span className="text-[#C59B27] font-extrabold">{service.startingPrice}</span>
                   </div>
                 </div>
@@ -217,7 +217,7 @@ export function ServicesSection() {
                   <div className="grid grid-cols-2 gap-2">
                     <Link
                       href={`/book-a-meeting?service=${encodeURIComponent(service.title)}`}
-                      className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#070B14] hover:bg-[#1A2234] text-white text-xs font-bold transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#080808] hover:bg-[#1C1A14] text-white text-xs font-bold transition-colors"
                     >
                       <Calendar size={13} className="text-[#D4AF37]" />
                       <span>Book Meeting</span>
@@ -235,7 +235,7 @@ export function ServicesSection() {
 
                   <Link
                     href={service.href}
-                    className="w-full text-center block text-xs font-bold text-[#0B0F19] group-hover:text-[#C59B27] pt-1 transition-colors"
+                    className="w-full text-center block text-xs font-bold text-[#0D0D0D] group-hover:text-[#C59B27] pt-1 transition-colors"
                   >
                     View Practice Deliverables →
                   </Link>

@@ -314,10 +314,10 @@ export default function SubServiceDetailView({
       />
 
       {/* 1. HERO SECTION */}
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 bg-[#070B14] text-white overflow-hidden border-b border-[#1E293B]">
+      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 bg-[#080808] text-white overflow-hidden border-b border-[#26231B]">
         {/* Subtle Ambient Glow */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#C59B27]/10 blur-[130px] rounded-full pointer-events-none" />
-        <div className="absolute -top-24 right-0 w-[450px] h-[450px] bg-blue-600/10 blur-[150px] rounded-full pointer-events-none" />
+        <div className="absolute -top-24 right-0 w-[450px] h-[450px] bg-[#D4AF37]/10 blur-[150px] rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumbs */}
@@ -378,7 +378,7 @@ export default function SubServiceDetailView({
 
               {/* Commercial Terms Quick Info */}
               <div className="grid grid-cols-2 gap-4 pt-2 pb-2 max-w-md">
-                <div className="bg-[#0D1526] p-3.5 rounded-xl border border-white/10">
+                <div className="bg-[#111111] p-3.5 rounded-xl border border-white/10">
                   <div className="flex items-center gap-2 text-xs text-[#94A3B8] mb-1">
                     <TrendingUp className="w-3.5 h-3.5 text-[#C59B27]" />
                     <span>Commercial Terms</span>
@@ -387,7 +387,7 @@ export default function SubServiceDetailView({
                     {formatPriceAed(data.priceNote)}
                   </div>
                 </div>
-                <div className="bg-[#0D1526] p-3.5 rounded-xl border border-white/10">
+                <div className="bg-[#111111] p-3.5 rounded-xl border border-white/10">
                   <div className="flex items-center gap-2 text-xs text-[#94A3B8] mb-1">
                     <Clock className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Delivery SLA</span>
@@ -402,7 +402,7 @@ export default function SubServiceDetailView({
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-sm font-bold bg-[#C59B27] text-[#070B14] hover:bg-[#D4AF37] shadow-lg shadow-[#C59B27]/20 transition-all hover:gap-3"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-sm font-bold bg-[#C59B27] text-[#080808] hover:bg-[#D4AF37] shadow-lg shadow-[#C59B27]/20 transition-all hover:gap-3"
                 >
                   Schedule Strategy Session
                   <ArrowRight className="w-4 h-4" />
@@ -418,7 +418,7 @@ export default function SubServiceDetailView({
 
             {/* Right Media Preview */}
             <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 shadow-2xl shadow-black/60 bg-[#0B0F19]">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 shadow-2xl shadow-black/60 bg-[#0D0D0D]">
                 <Image
                   src={cmsData?.heroImage || data.heroImage}
                   alt={cmsData?.heroHeadline || data.title}
@@ -427,8 +427,8 @@ export default function SubServiceDetailView({
                   sizes="(max-width: 768px) 100vw, 500px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-transparent to-transparent opacity-60" />
-                <div className="absolute bottom-4 left-4 right-4 bg-[#070B14]/85 backdrop-blur-md p-4 rounded-xl border border-white/15">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent opacity-60" />
+                <div className="absolute bottom-4 left-4 right-4 bg-[#080808]/85 backdrop-blur-md p-4 rounded-xl border border-white/15">
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
                       Dubai Enterprise SLA Guarantee
@@ -437,7 +437,7 @@ export default function SubServiceDetailView({
                       Sub-15ms GCC Edge
                     </span>
                   </div>
-                  <div className="text-xs text-slate-300">
+                  <div className="text-xs text-neutral-300">
                     Engineered with zero technical debt, strict UAE PDPL data compliance,
                     and 100% intellectual property source code handover.
                   </div>
@@ -461,7 +461,7 @@ export default function SubServiceDetailView({
                   key={idx}
                   className="bg-white p-6 rounded-2xl border border-[#E4E7EC] shadow-xs hover:border-[#C59B27]/40 transition-colors"
                 >
-                  <div className="text-2xl sm:text-3xl font-extrabold text-[#0B0F19] tracking-tight">
+                  <div className="text-2xl sm:text-3xl font-extrabold text-[#0D0D0D] tracking-tight">
                     {metric.value}
                   </div>
                   <div className="text-xs font-bold text-[#C59B27] uppercase tracking-wider mt-1">
@@ -487,7 +487,7 @@ export default function SubServiceDetailView({
                 <XCircle className="w-3.5 h-3.5" />
                 The Operational Bottleneck
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B0F19] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0D0D0D] tracking-tight">
                 {data.challengeHeadline}
               </h2>
               <ul className="space-y-4">
@@ -510,7 +510,7 @@ export default function SubServiceDetailView({
                 <Zap className="w-3.5 h-3.5" />
                 The Bird Hills Tech Solution
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B0F19] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0D0D0D] tracking-tight">
                 {data.approachHeadline}
               </h2>
               <ul className="space-y-4">
@@ -527,7 +527,7 @@ export default function SubServiceDetailView({
           </div>
 
           {/* SECONDARY VISUAL: TECHNICAL ARCHITECTURE BLUEPRINT SHOWCASE */}
-          <div className="rounded-3xl bg-[#070B14] border border-[#1E293B] overflow-hidden shadow-2xl">
+          <div className="rounded-3xl bg-[#080808] border border-[#26231B] overflow-hidden shadow-2xl">
             <div className="p-6 sm:p-8 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-[#D4AF37]">
@@ -545,7 +545,7 @@ export default function SubServiceDetailView({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
-              <div className="lg:col-span-7 relative aspect-[16/10] sm:aspect-[16/9] bg-slate-950 overflow-hidden">
+              <div className="lg:col-span-7 relative aspect-[16/10] sm:aspect-[16/9] bg-[#050505] overflow-hidden">
                 <Image
                   src={visuals.secondary}
                   alt={visuals.secondaryTitle}
@@ -553,11 +553,11 @@ export default function SubServiceDetailView({
                   sizes="(max-width: 1024px) 100vw, 700px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#070B14]/80 hidden lg:block" />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#080808]/80 hidden lg:block" />
               </div>
 
               <div className="lg:col-span-5 p-6 sm:p-10 space-y-6 text-white">
-                <p className="text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm text-neutral-300 leading-relaxed">
                   {visuals.secondaryDesc}
                 </p>
 
@@ -570,7 +570,7 @@ export default function SubServiceDetailView({
                       <div className="text-xs font-bold text-white">
                         Zero-Trust Security Hardening
                       </div>
-                      <div className="text-xs text-slate-400">
+                      <div className="text-xs text-neutral-400">
                         Isolated runtime environments, TLS 1.3 encryption, and
                         strict OWASP compliance.
                       </div>
@@ -578,14 +578,14 @@ export default function SubServiceDetailView({
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-6 h-6 rounded-lg bg-[#C59B27]/20 text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
                       <Workflow className="w-3.5 h-3.5" />
                     </div>
                     <div>
                       <div className="text-xs font-bold text-white">
                         Automated CI/CD Verification
                       </div>
-                      <div className="text-xs text-slate-400">
+                      <div className="text-xs text-neutral-400">
                         Type-safe unit tests, integration validation, and zero
                         downtime rolling deploys.
                       </div>
@@ -600,7 +600,7 @@ export default function SubServiceDetailView({
                       <div className="text-xs font-bold text-white">
                         Full IP & Codebase Handover
                       </div>
-                      <div className="text-xs text-slate-400">
+                      <div className="text-xs text-neutral-400">
                         100% intellectual property rights, Git repositories, and
                         architecture docs transferred.
                       </div>
@@ -620,7 +620,7 @@ export default function SubServiceDetailView({
             <span className="text-xs font-extrabold tracking-widest text-[#C59B27] uppercase">
               DEEP TECHNICAL CAPABILITIES
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight mt-1">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D0D0D] tracking-tight mt-1">
               Everything Included in This Capability
             </h2>
             <p className="text-base text-[#667085] mt-3">
@@ -638,7 +638,7 @@ export default function SubServiceDetailView({
                 <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#E4E7EC] flex items-center justify-center text-[#C59B27] group-hover:bg-[#C59B27] group-hover:text-white transition-colors">
                   <Check className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-[#0B0F19] group-hover:text-[#C59B27] transition-colors">
+                <h3 className="text-base font-bold text-[#0D0D0D] group-hover:text-[#C59B27] transition-colors">
                   {feature.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">
@@ -651,7 +651,7 @@ export default function SubServiceDetailView({
       </section>
 
       {/* 4.5 HIGH-FIDELITY PRODUCTION VISUAL ARTIFACTS GALLERY */}
-      <section className="py-20 bg-[#070B14] text-white border-y border-[#1E293B]">
+      <section className="py-20 bg-[#080808] text-white border-y border-[#26231B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-3xl">
@@ -676,8 +676,8 @@ export default function SubServiceDetailView({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Visual Card 1: Architectural Blueprint */}
-            <div className="bg-[#0B0F19] rounded-2xl border border-white/10 overflow-hidden flex flex-col group hover:border-[#C59B27]/50 transition-all duration-300 shadow-xl">
-              <div className="relative aspect-[16/10] bg-slate-950 overflow-hidden">
+            <div className="bg-[#0D0D0D] rounded-2xl border border-white/10 overflow-hidden flex flex-col group hover:border-[#C59B27]/50 transition-all duration-300 shadow-xl">
+              <div className="relative aspect-[16/10] bg-[#050505] overflow-hidden">
                 <Image
                   src={visuals.secondary}
                   alt={visuals.secondaryTitle}
@@ -685,7 +685,7 @@ export default function SubServiceDetailView({
                   sizes="(max-width: 768px) 100vw, 400px"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-3 left-3 bg-[#070B14]/85 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider text-[#D4AF37] border border-white/10">
+                <div className="absolute top-3 left-3 bg-[#080808]/85 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider text-[#D4AF37] border border-white/10">
                   SYSTEM BLUEPRINT
                 </div>
               </div>
@@ -706,8 +706,8 @@ export default function SubServiceDetailView({
             </div>
 
             {/* Visual Card 2: Live Deliverable / SaaS Interface */}
-            <div className="bg-[#0B0F19] rounded-2xl border border-white/10 overflow-hidden flex flex-col group hover:border-[#C59B27]/50 transition-all duration-300 shadow-xl">
-              <div className="relative aspect-[16/10] bg-slate-950 overflow-hidden">
+            <div className="bg-[#0D0D0D] rounded-2xl border border-white/10 overflow-hidden flex flex-col group hover:border-[#C59B27]/50 transition-all duration-300 shadow-xl">
+              <div className="relative aspect-[16/10] bg-[#050505] overflow-hidden">
                 <Image
                   src={visuals.deliverable}
                   alt={visuals.deliverableTitle}
@@ -715,7 +715,7 @@ export default function SubServiceDetailView({
                   sizes="(max-width: 768px) 100vw, 400px"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-3 left-3 bg-[#070B14]/85 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider text-emerald-400 border border-white/10">
+                <div className="absolute top-3 left-3 bg-[#080808]/85 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider text-emerald-400 border border-white/10">
                   LIVE DELIVERABLE INTERFACE
                 </div>
               </div>
@@ -736,8 +736,8 @@ export default function SubServiceDetailView({
             </div>
 
             {/* Visual Card 3: Executive Growth & Telemetry Engine */}
-            <div className="bg-[#0B0F19] rounded-2xl border border-white/10 overflow-hidden flex flex-col group hover:border-[#C59B27]/50 transition-all duration-300 shadow-xl">
-              <div className="relative aspect-[16/10] bg-slate-950 overflow-hidden">
+            <div className="bg-[#0D0D0D] rounded-2xl border border-white/10 overflow-hidden flex flex-col group hover:border-[#C59B27]/50 transition-all duration-300 shadow-xl">
+              <div className="relative aspect-[16/10] bg-[#050505] overflow-hidden">
                 <Image
                   src="/images/generated/visual_executive_growth.jpg"
                   alt="Executive Telemetry & Real-Time Performance Engine"
@@ -745,7 +745,7 @@ export default function SubServiceDetailView({
                   sizes="(max-width: 768px) 100vw, 400px"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-3 left-3 bg-[#070B14]/85 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider text-blue-400 border border-white/10">
+                <div className="absolute top-3 left-3 bg-[#080808]/85 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider text-[#D4AF37] border border-white/10">
                   TELEMETRY ENGINE
                 </div>
               </div>
@@ -775,7 +775,7 @@ export default function SubServiceDetailView({
             <span className="text-xs font-extrabold tracking-widest text-[#C59B27] uppercase">
               STRUCTURED EXECUTION
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight mt-1">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D0D0D] tracking-tight mt-1">
               How We Deliver From Start to Finish
             </h2>
             <p className="text-base text-[#667085] mt-2">
@@ -793,7 +793,7 @@ export default function SubServiceDetailView({
                 <div className="text-xs font-bold uppercase tracking-wider text-[#C59B27] font-mono">
                   {step.step}
                 </div>
-                <h3 className="text-base font-bold text-[#0B0F19]">
+                <h3 className="text-base font-bold text-[#0D0D0D]">
                   {step.title}
                 </h3>
                 <p className="text-xs text-[#667085] leading-relaxed">
@@ -812,7 +812,7 @@ export default function SubServiceDetailView({
             <span className="text-xs font-extrabold tracking-widest text-[#C59B27] uppercase">
               TANGIBLE OUTPUTS & PRODUCTION VERIFICATION
             </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B0F19] mt-1">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0D0D0D] mt-1">
               Live Workspace Output & Guaranteed Deliverables
             </h3>
             <p className="text-xs sm:text-sm text-[#667085] mt-1 max-w-2xl">
@@ -824,12 +824,12 @@ export default function SubServiceDetailView({
           {/* TERTIARY VISUAL: PRODUCTION WORKSPACE PREVIEW IN BROWSER MOCKUP */}
           <div className="rounded-2xl border border-[#E4E7EC] bg-white shadow-xl overflow-hidden">
             {/* Browser Header Bar */}
-            <div className="bg-[#0B0F19] px-4 py-3 flex items-center justify-between border-b border-white/10">
+            <div className="bg-[#0D0D0D] px-4 py-3 flex items-center justify-between border-b border-white/10">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-rose-500 inline-block" />
                 <span className="w-3 h-3 rounded-full bg-amber-500 inline-block" />
                 <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block" />
-                <span className="ml-3 px-3 py-1 rounded-md bg-white/10 text-[11px] font-mono text-slate-300 hidden sm:inline-block">
+                <span className="ml-3 px-3 py-1 rounded-md bg-white/10 text-[11px] font-mono text-neutral-300 hidden sm:inline-block">
                   https://console.birdhillstech.com/deployments/{data.slug}
                 </span>
               </div>
@@ -840,7 +840,7 @@ export default function SubServiceDetailView({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
-              <div className="lg:col-span-7 relative aspect-[16/10] bg-slate-900 overflow-hidden">
+              <div className="lg:col-span-7 relative aspect-[16/10] bg-[#0D0D0D] overflow-hidden">
                 <Image
                   src={visuals.deliverable}
                   alt={visuals.deliverableTitle}
@@ -855,7 +855,7 @@ export default function SubServiceDetailView({
                   <span className="text-[10px] font-extrabold text-[#C59B27] uppercase tracking-wider">
                     PRODUCTION READINESS
                   </span>
-                  <h4 className="text-lg font-bold text-[#0B0F19] mt-0.5">
+                  <h4 className="text-lg font-bold text-[#0D0D0D] mt-0.5">
                     {visuals.deliverableTitle}
                   </h4>
                   <p className="text-xs text-[#667085] mt-1.5 leading-relaxed">
@@ -884,7 +884,7 @@ export default function SubServiceDetailView({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-4">
             {/* Deliverables Checklist */}
             <div className="lg:col-span-7 space-y-4">
-              <h4 className="text-base font-bold text-[#0B0F19]">
+              <h4 className="text-base font-bold text-[#0D0D0D]">
                 Handover Deliverables Checklist
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -908,7 +908,7 @@ export default function SubServiceDetailView({
                 <Layers className="w-4 h-4" />
                 <span>Technologies & Frameworks</span>
               </div>
-              <h4 className="text-lg font-bold text-[#0B0F19]">
+              <h4 className="text-lg font-bold text-[#0D0D0D]">
                 Enterprise Tooling Stack
               </h4>
               <p className="text-xs text-[#667085] leading-relaxed">
@@ -919,7 +919,7 @@ export default function SubServiceDetailView({
                 {data.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#E4E7EC] text-xs font-bold text-[#0B0F19]"
+                    className="px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#E4E7EC] text-xs font-bold text-[#0D0D0D]"
                   >
                     {tech}
                   </span>
@@ -938,7 +938,7 @@ export default function SubServiceDetailView({
               <Building2 className="w-4 h-4 text-[#C59B27]" />
               DUBAI & GCC REGIONAL ADVANTAGE
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B0F19] tracking-tight mt-1">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0D0D0D] tracking-tight mt-1">
               Why Dubai & UAE Enterprises Partner With Bird Hills Tech
             </h2>
             <p className="text-base text-[#667085] mt-2">
@@ -951,7 +951,7 @@ export default function SubServiceDetailView({
               <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#E4E7EC] flex items-center justify-center text-[#C59B27]">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-[#0B0F19]">
+              <h3 className="text-base font-bold text-[#0D0D0D]">
                 UAE PDPL Compliance
               </h3>
               <p className="text-xs text-[#667085] leading-relaxed">
@@ -963,7 +963,7 @@ export default function SubServiceDetailView({
               <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#E4E7EC] flex items-center justify-center text-[#C59B27]">
                 <Building2 className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-[#0B0F19]">
+              <h3 className="text-base font-bold text-[#0D0D0D]">
                 Deira Studio & In-Person Briefings
               </h3>
               <p className="text-xs text-[#667085] leading-relaxed">
@@ -975,7 +975,7 @@ export default function SubServiceDetailView({
               <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#E4E7EC] flex items-center justify-center text-[#C59B27]">
                 <Zap className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-[#0B0F19]">
+              <h3 className="text-base font-bold text-[#0D0D0D]">
                 Sub-15ms GCC Cloud Edge
               </h3>
               <p className="text-xs text-[#667085] leading-relaxed">
@@ -987,7 +987,7 @@ export default function SubServiceDetailView({
               <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#E4E7EC] flex items-center justify-center text-[#C59B27]">
                 <FileText className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-[#0B0F19]">
+              <h3 className="text-base font-bold text-[#0D0D0D]">
                 UAE VAT & Corporate Invoicing
               </h3>
               <p className="text-xs text-[#667085] leading-relaxed">

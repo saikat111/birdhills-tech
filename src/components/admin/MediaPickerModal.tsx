@@ -179,17 +179,17 @@ export function MediaPickerModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div className="fixed inset-0 z-[100] bg-[#050505]/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
       <div className="bg-white rounded-2xl w-full max-w-6xl h-[86vh] flex flex-col overflow-hidden shadow-2xl border border-[#E4E7EC]">
         {/* Header Bar */}
-        <div className="px-6 py-4 bg-[#070B14] text-white flex items-center justify-between border-b border-[#C59B27]/30 shrink-0">
+        <div className="px-6 py-4 bg-[#080808] text-white flex items-center justify-between border-b border-[#C59B27]/30 shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-[#C59B27]/20 border border-[#C59B27]/40 flex items-center justify-center text-[#D4AF37]">
               <ImageIcon size={17} />
             </div>
             <div>
               <h3 className="text-sm sm:text-base font-extrabold">{title}</h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-neutral-400">
                 Upload all image types (JPG, PNG, WebP, SVG, GIF, AVIF, ICO) or insert from your library
               </p>
             </div>
@@ -197,7 +197,7 @@ export function MediaPickerModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X size={20} />
           </button>
@@ -221,11 +221,11 @@ export function MediaPickerModal({
                   onClick={() => setActiveTab(tab.id as any)}
                   className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer rounded-t-lg ${
                     isActive
-                      ? "border-[#C59B27] text-[#070B14] bg-white"
-                      : "border-transparent text-slate-500 hover:text-[#070B14]"
+                      ? "border-[#C59B27] text-[#080808] bg-white"
+                      : "border-transparent text-slate-500 hover:text-[#080808]"
                   }`}
                 >
-                  <Icon size={14} className={isActive ? "text-[#C59B27]" : "text-slate-400"} />
+                  <Icon size={14} className={isActive ? "text-[#C59B27]" : "text-neutral-400"} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -234,13 +234,13 @@ export function MediaPickerModal({
 
           {(activeTab === "library" || activeTab === "studio") && (
             <div className="relative w-full sm:w-64 pb-2 sm:pb-0">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search images..."
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs text-[#080808] focus:outline-none focus:border-[#C59B27]"
               />
             </div>
           )}
@@ -291,16 +291,16 @@ export function MediaPickerModal({
                 {uploading ? (
                   <div className="space-y-3">
                     <Loader2 size={44} className="text-[#C59B27] animate-spin mx-auto" />
-                    <p className="text-sm font-bold text-[#070B14]">
+                    <p className="text-sm font-bold text-[#080808]">
                       Uploading &amp; saving to Media Library...
                     </p>
                   </div>
                 ) : (
                   <div className="space-y-3 max-w-md">
-                    <div className="w-16 h-16 rounded-2xl bg-[#070B14] text-[#D4AF37] flex items-center justify-center mx-auto shadow-lg">
+                    <div className="w-16 h-16 rounded-2xl bg-[#080808] text-[#D4AF37] flex items-center justify-center mx-auto shadow-lg">
                       <UploadCloud size={30} />
                     </div>
-                    <h4 className="text-base font-extrabold text-[#070B14]">
+                    <h4 className="text-base font-extrabold text-[#080808]">
                       Drop images anywhere to upload
                     </h4>
                     <p className="text-xs text-slate-500">
@@ -317,13 +317,13 @@ export function MediaPickerModal({
             {(activeTab === "library" || activeTab === "studio") && (
               <>
                 {loading ? (
-                  <div className="h-64 flex items-center justify-center text-slate-400 gap-2 text-xs">
+                  <div className="h-64 flex items-center justify-center text-neutral-400 gap-2 text-xs">
                     <Loader2 size={18} className="animate-spin text-[#C59B27]" />
                     <span>Loading media assets...</span>
                   </div>
                 ) : filteredList.length === 0 ? (
                   <div className="h-64 flex flex-col items-center justify-center text-center space-y-3">
-                    <ImageIcon size={36} className="text-slate-300" />
+                    <ImageIcon size={36} className="text-neutral-300" />
                     <div className="text-sm font-bold text-slate-600">
                       {activeTab === "library"
                         ? "No custom uploaded images yet"
@@ -390,7 +390,7 @@ export function MediaPickerModal({
                     value={externalUrl}
                     onChange={(e) => setExternalUrl(e.target.value)}
                     placeholder="https://example.com/image.jpg"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E4E7EC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E4E7EC] text-xs text-[#080808] focus:outline-none focus:border-[#C59B27]"
                   />
                 </div>
                 <div>
@@ -402,7 +402,7 @@ export function MediaPickerModal({
                     value={altText}
                     onChange={(e) => setAltText(e.target.value)}
                     placeholder="Descriptive alt text for Google Image SEO"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E4E7EC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E4E7EC] text-xs text-[#080808] focus:outline-none focus:border-[#C59B27]"
                   />
                 </div>
                 {externalUrl && (
@@ -431,12 +431,12 @@ export function MediaPickerModal({
                     <img
                       src={selectedItem.url}
                       alt={selectedItem.name}
-                      className="w-full h-full object-contain bg-slate-900"
+                      className="w-full h-full object-contain bg-[#0D0D0D]"
                     />
                   </div>
 
                   <div className="text-xs space-y-1">
-                    <div className="font-bold text-[#070B14] break-all">{selectedItem.name}</div>
+                    <div className="font-bold text-[#080808] break-all">{selectedItem.name}</div>
                     <div className="text-[11px] text-slate-500">
                       {selectedItem.mimeType || "image"} {selectedItem.size ? `• ${formatBytes(selectedItem.size)}` : ""}
                     </div>
@@ -451,7 +451,7 @@ export function MediaPickerModal({
                       value={altText}
                       onChange={(e) => setAltText(e.target.value)}
                       placeholder="Describe image for SEO & accessibility"
-                      className="w-full px-3 py-2 rounded-lg bg-white border border-[#E4E7EC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-[#E4E7EC] text-xs text-[#080808] focus:outline-none focus:border-[#C59B27]"
                     />
                   </div>
 
@@ -464,7 +464,7 @@ export function MediaPickerModal({
                       value={caption}
                       onChange={(e) => setCaption(e.target.value)}
                       placeholder="Optional caption below image"
-                      className="w-full px-3 py-2 rounded-lg bg-white border border-[#E4E7EC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-[#E4E7EC] text-xs text-[#080808] focus:outline-none focus:border-[#C59B27]"
                     />
                   </div>
 
@@ -506,7 +506,7 @@ export function MediaPickerModal({
                   )}
                 </div>
               ) : (
-                <div className="text-xs text-slate-400 text-center my-auto">
+                <div className="text-xs text-neutral-400 text-center my-auto">
                   Select an image to view details, edit SEO alt text, or insert into your page.
                 </div>
               )}
@@ -535,7 +535,7 @@ export function MediaPickerModal({
               type="button"
               disabled={activeTab === "url" ? !externalUrl.trim() : !selectedItem}
               onClick={handleConfirm}
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] hover:brightness-105 text-[#070B14] text-xs font-extrabold shadow-sm disabled:opacity-40 cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] hover:brightness-105 text-[#080808] text-xs font-extrabold shadow-sm disabled:opacity-40 cursor-pointer"
             >
               {buttonLabel}
             </button>

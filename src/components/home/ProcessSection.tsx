@@ -42,7 +42,7 @@ export function ProcessSection() {
           <div className="text-xs font-bold tracking-widest text-[#C59B27] uppercase mb-3">
             OUR PROCESS
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070B14] tracking-tight leading-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#080808] tracking-tight leading-tight mb-4">
             From idea to impact.
           </h2>
           <p className="text-base sm:text-lg text-[#667085] leading-relaxed">
@@ -65,10 +65,10 @@ export function ProcessSection() {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                     Phase {idx + 1}
                   </span>
-                  <h3 className="text-lg font-bold text-[#070B14] group-hover:text-[#C59B27] transition-colors">
+                  <h3 className="text-lg font-bold text-[#080808] group-hover:text-[#C59B27] transition-colors">
                     {s.title}
                   </h3>
                   <p className="text-xs text-[#667085] leading-relaxed">
@@ -89,7 +89,7 @@ export function ProcessSection() {
                 {s.num}
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-[#070B14]">{s.title}</h3>
+                <h3 className="text-base font-bold text-[#080808]">{s.title}</h3>
                 <p className="text-sm text-[#667085] leading-relaxed">{s.desc}</p>
               </div>
             </div>

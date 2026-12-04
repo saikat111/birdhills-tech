@@ -231,7 +231,7 @@ export default function SeoKnowledgeTabs() {
   const activeTab = TABS_DATA.find((t) => t.id === activeTabId) || TABS_DATA[0];
 
   return (
-    <section className="py-24 md:py-32 bg-[#0B1730] text-white relative overflow-hidden">
+    <section className="py-24 md:py-32 bg-[#12100B] text-white relative overflow-hidden">
       {/* Background Decorative Accents */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#1D68BD]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#C59B27]/10 rounded-full blur-3xl pointer-events-none" />
@@ -247,7 +247,7 @@ export default function SeoKnowledgeTabs() {
             Engineered for Organic Search &
             <span className="block text-[#D4AF37] mt-1">Measurable Commercial Dominance</span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+          <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed font-normal">
             Explore the technical benchmarks, global search strategies, and enterprise architectures that power our clients ahead of the competition.
           </p>
         </div>
@@ -263,11 +263,11 @@ export default function SeoKnowledgeTabs() {
                 onClick={() => setActiveTabId(tab.id)}
                 className={`flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-[#C59B27] text-[#070B14] shadow-lg shadow-[#C59B27]/20 ring-2 ring-[#C59B27]/50 font-extrabold scale-[1.02]"
-                    : "bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white border border-white/10"
+                    ? "bg-[#C59B27] text-[#080808] shadow-lg shadow-[#C59B27]/20 ring-2 ring-[#C59B27]/50 font-extrabold scale-[1.02]"
+                    : "bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-white border border-white/10"
                 }`}
               >
-                <Icon size={16} className={isActive ? "text-[#070B14]" : "text-[#C59B27]"} />
+                <Icon size={16} className={isActive ? "text-[#080808]" : "text-[#C59B27]"} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -291,7 +291,7 @@ export default function SeoKnowledgeTabs() {
                 </p>
               </div>
 
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
                 {activeTab.description}
               </p>
 
@@ -304,7 +304,7 @@ export default function SeoKnowledgeTabs() {
                     </div>
                     <div>
                       <h4 className="text-sm font-bold text-white">{h.title}</h4>
-                      <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">{h.desc}</p>
+                      <p className="text-xs text-neutral-300 mt-0.5 leading-relaxed">{h.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -317,7 +317,7 @@ export default function SeoKnowledgeTabs() {
                     <div className="text-2xl sm:text-3xl font-black text-[#D4AF37] tracking-tight">
                       {m.value}
                     </div>
-                    <div className="text-[11px] text-slate-400 font-medium leading-tight">
+                    <div className="text-[11px] text-neutral-400 font-medium leading-tight">
                       {m.label}
                     </div>
                   </div>
@@ -328,7 +328,7 @@ export default function SeoKnowledgeTabs() {
               <div className="pt-4 flex flex-wrap items-center gap-4">
                 <Link
                   href={activeTab.ctaHref}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-[#C59B27] hover:bg-[#b0881e] text-[#070B14] transition-colors shadow-lg shadow-[#C59B27]/25"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-[#C59B27] hover:bg-[#b0881e] text-[#080808] transition-colors shadow-lg shadow-[#C59B27]/25"
                 >
                   <span>{activeTab.ctaText}</span>
                   <ArrowRight size={15} />
@@ -352,13 +352,13 @@ export default function SeoKnowledgeTabs() {
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#070B14]/85 backdrop-blur-md border border-white/15">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#080808]/85 backdrop-blur-md border border-white/15">
                   <div className="flex items-center gap-2 text-xs font-bold text-[#D4AF37]">
                     <Zap size={14} />
                     <span>VERIFIED ENTERPRISE DEPLOYMENT BENCHMARK</span>
                   </div>
-                  <div className="text-xs text-slate-300 mt-1">
+                  <div className="text-xs text-neutral-300 mt-1">
                     Audited for peak performance, zero technical debt, and maximum conversion rates.
                   </div>
                 </div>

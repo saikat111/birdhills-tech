@@ -117,7 +117,7 @@ export default async function SingleBlogPage({
   return (
     <div className="flex flex-col min-h-screen pt-24 bg-white">
       {/* 1. ARTICLE HEADER & BREADCRUMB */}
-      <section className="pt-12 pb-16 bg-[#F7F9FC] border-b border-[#E4E7EC]">
+      <section className="pt-12 pb-16 bg-[#FAF8F5] border-b border-[#E4E7EC]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumbs */}
           <div className="flex items-center gap-2 text-xs text-[#667085] mb-6 flex-wrap">
@@ -140,7 +140,7 @@ export default async function SingleBlogPage({
                 <ChevronRight size={12} />
               </>
             )}
-            <span className="text-[#070B14] font-semibold truncate max-w-xs">
+            <span className="text-[#080808] font-semibold truncate max-w-xs">
               {post.title}
             </span>
           </div>
@@ -165,7 +165,7 @@ export default async function SingleBlogPage({
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070B14] tracking-tight leading-[1.18]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#080808] tracking-tight leading-[1.18]">
               {post.title}
             </h1>
 
@@ -180,7 +180,7 @@ export default async function SingleBlogPage({
                   {post.author.charAt(0)}
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-[#070B14]">{post.author}</div>
+                  <div className="text-xs font-bold text-[#080808]">{post.author}</div>
                   <div className="text-[11px] text-[#667085]">Bird Hills Tech Editorial Board</div>
                 </div>
               </div>
@@ -289,7 +289,7 @@ export default async function SingleBlogPage({
                 return (
                   <h2
                     key={i}
-                    className="text-2xl sm:text-3xl font-extrabold text-[#070B14] tracking-tight pt-6 pb-2 border-b border-slate-100"
+                    className="text-2xl sm:text-3xl font-extrabold text-[#080808] tracking-tight pt-6 pb-2 border-b border-slate-100"
                   >
                     {para.replace("## ", "")}
                   </h2>
@@ -299,7 +299,7 @@ export default async function SingleBlogPage({
                 return (
                   <h3
                     key={i}
-                    className="text-xl font-bold text-[#070B14] tracking-tight pt-4"
+                    className="text-xl font-bold text-[#080808] tracking-tight pt-4"
                   >
                     {para.replace("### ", "")}
                   </h3>
@@ -346,7 +346,7 @@ export default async function SingleBlogPage({
               <div className="text-xs font-bold uppercase tracking-wider text-[#C59B27]">
                 WRITTEN BY
               </div>
-              <h4 className="text-lg font-bold text-[#070B14]">{post.author}</h4>
+              <h4 className="text-lg font-bold text-[#080808]">{post.author}</h4>
               <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">
                 Senior Technology & Digital Strategy Specialist at Bird Hills Tech. Advising enterprise leadership on modern Next.js cloud architecture, high-converting digital branding, and revenue-centric digital transformation globally.
               </p>
@@ -354,7 +354,7 @@ export default async function SingleBlogPage({
           </div>
 
           {/* Direct Consultation Trigger */}
-          <div className="mt-12 p-8 rounded-3xl bg-[#070B14] border border-[#C59B27]/30 text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
+          <div className="mt-12 p-8 rounded-3xl bg-[#080808] border border-[#C59B27]/30 text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#C59B27]/15 via-transparent to-transparent pointer-events-none" />
             <div className="space-y-2 relative z-10">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">
@@ -363,7 +363,7 @@ export default async function SingleBlogPage({
               <h3 className="text-xl font-bold text-white">
                 Ready to implement this architecture in your business?
               </h3>
-              <p className="text-xs text-slate-300 max-w-md">
+              <p className="text-xs text-neutral-300 max-w-md">
                 Schedule a 30-minute technical session with our senior architects to review your systems.
               </p>
             </div>
@@ -385,7 +385,7 @@ export default async function SingleBlogPage({
               <span className="text-xs font-bold tracking-widest uppercase text-[#C59B27]">
                 FURTHER READING
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#070B14] mt-1">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#080808] mt-1">
                 Related Articles & Perspectives
               </h2>
             </div>
@@ -410,7 +410,7 @@ export default async function SingleBlogPage({
                       <span className="text-[10px] font-bold uppercase text-[#C59B27]">
                         {r.category?.name || "Insight"}
                       </span>
-                      <h3 className="text-base font-bold text-[#070B14] group-hover:text-[#C59B27] transition-colors line-clamp-2">
+                      <h3 className="text-base font-bold text-[#080808] group-hover:text-[#C59B27] transition-colors line-clamp-2">
                         {r.title}
                       </h3>
                       <p className="text-xs text-[#667085] line-clamp-2">

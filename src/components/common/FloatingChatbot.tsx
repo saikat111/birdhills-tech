@@ -137,7 +137,7 @@ export function FloatingChatbot({ settings = {} }: FloatingChatbotProps) {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#070B14] text-white shadow-xl hover:shadow-2xl border border-[#C59B27]/40 hover:bg-[#0B0F19] transition-all duration-300 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27]"
+          className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#080808] text-white shadow-xl hover:shadow-2xl border border-[#C59B27]/40 hover:bg-[#0D0D0D] transition-all duration-300 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27]"
           aria-label="Open Bird Hills AI Assistant"
         >
           <div className="relative w-9 h-9 rounded-full bg-white flex items-center justify-center p-1.5 shrink-0 shadow-sm border border-[#C59B27]/40 overflow-hidden">
@@ -148,7 +148,7 @@ export function FloatingChatbot({ settings = {} }: FloatingChatbotProps) {
               height={26}
               className="object-contain"
             />
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#070B14] rounded-full"></span>
+            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#080808] rounded-full"></span>
           </div>
           <span className="text-sm font-semibold tracking-tight text-white pr-1">
             Ask Bird Hills AI
@@ -160,7 +160,7 @@ export function FloatingChatbot({ settings = {} }: FloatingChatbotProps) {
       {isOpen && (
         <div className="w-[360px] sm:w-[400px] h-[550px] max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-slate-200/80 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
           {/* Header */}
-          <div className="bg-[#070B14] text-white p-4 flex items-center justify-between border-b border-[#C59B27]/20 shrink-0">
+          <div className="bg-[#080808] text-white p-4 flex items-center justify-between border-b border-[#C59B27]/20 shrink-0">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-white p-1.5 flex items-center justify-center shrink-0 border border-[#C59B27]/40 shadow-sm overflow-hidden">
                 <Image
@@ -183,7 +183,7 @@ export function FloatingChatbot({ settings = {} }: FloatingChatbotProps) {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1 text-slate-400 hover:text-white rounded-md transition-colors"
+                className="p-1 text-neutral-400 hover:text-white rounded-md transition-colors"
                 title="Minimize"
               >
                 <Minimize2 size={16} />
@@ -191,7 +191,7 @@ export function FloatingChatbot({ settings = {} }: FloatingChatbotProps) {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1 text-slate-400 hover:text-white rounded-md transition-colors"
+                className="p-1 text-neutral-400 hover:text-white rounded-md transition-colors"
                 title="Close"
               >
                 <X size={18} />
@@ -239,7 +239,7 @@ export function FloatingChatbot({ settings = {} }: FloatingChatbotProps) {
                   className={`rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed max-w-[82%] whitespace-pre-line shadow-xs ${
                     m.sender === "user"
                       ? "bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] text-white rounded-tr-none font-medium shadow-[#C59B27]/20"
-                      : "bg-white text-[#101828] border border-slate-200/80 rounded-tl-none"
+                      : "bg-white text-[#141414] border border-slate-200/80 rounded-tl-none"
                   }`}
                 >
                   {m.text}
@@ -263,7 +263,7 @@ export function FloatingChatbot({ settings = {} }: FloatingChatbotProps) {
                     className="object-contain"
                   />
                 </div>
-                <div className="bg-white border border-[#E4E7EC] rounded-2xl rounded-tl-none px-4 py-3 text-xs text-slate-400 flex items-center gap-1.5">
+                <div className="bg-white border border-[#E4E7EC] rounded-2xl rounded-tl-none px-4 py-3 text-xs text-neutral-400 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C59B27] animate-bounce"></span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C59B27] animate-bounce [animation-delay:0.2s]"></span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C59B27] animate-bounce [animation-delay:0.4s]"></span>
@@ -281,7 +281,7 @@ export function FloatingChatbot({ settings = {} }: FloatingChatbotProps) {
                 type="button"
                 onClick={() => handleSendMessage(action)}
                 disabled={isLoading}
-                className="text-[11px] font-medium bg-[#FAF8F5] hover:bg-[#C59B27]/10 text-[#101828] hover:text-[#C59B27] border border-[#E4E7EC] hover:border-[#C59B27]/30 rounded-full px-2.5 py-1 transition-colors disabled:opacity-50"
+                className="text-[11px] font-medium bg-[#FAF8F5] hover:bg-[#C59B27]/10 text-[#141414] hover:text-[#C59B27] border border-[#E4E7EC] hover:border-[#C59B27]/30 rounded-full px-2.5 py-1 transition-colors disabled:opacity-50"
               >
                 {action}
               </button>
@@ -301,7 +301,7 @@ export function FloatingChatbot({ settings = {} }: FloatingChatbotProps) {
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Type your project goals or question..."
-              className="flex-1 text-xs sm:text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:bg-white transition-all"
+              className="flex-1 text-xs sm:text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:bg-white transition-all"
               disabled={isLoading}
             />
             <button

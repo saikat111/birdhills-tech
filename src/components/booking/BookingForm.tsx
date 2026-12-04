@@ -89,7 +89,7 @@ export function BookingForm() {
           <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
             <CheckCircle2 size={36} />
           </div>
-          <h3 className="text-2xl font-extrabold text-[#0B1730]">Meeting Requested</h3>
+          <h3 className="text-2xl font-extrabold text-[#12100B]">Meeting Requested</h3>
           <p className="text-sm sm:text-base text-[#667085] max-w-md mx-auto leading-relaxed">
             {feedbackMessage}
           </p>
@@ -97,7 +97,7 @@ export function BookingForm() {
             <button
               type="button"
               onClick={() => setStatus("idle")}
-              className="px-6 py-2.5 rounded-xl bg-[#0B1730] text-white text-xs font-semibold hover:bg-[#152342] transition-colors"
+              className="px-6 py-2.5 rounded-xl bg-[#12100B] text-white text-xs font-semibold hover:bg-[#1F1B12] transition-colors"
             >
               Book Another Meeting
             </button>
@@ -114,7 +114,7 @@ export function BookingForm() {
 
           {/* Meeting Format Pill Selector */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+            <label className="text-xs font-bold text-[#080808] uppercase tracking-wider">
               Meeting Location / Format
             </label>
             <div className="grid grid-cols-2 gap-3">
@@ -124,7 +124,7 @@ export function BookingForm() {
                 className={`py-3 px-4 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                   formData.meetingType.includes("Video")
                     ? "bg-[#C59B27]/15 border-[#C59B27] text-[#B38728] shadow-sm"
-                    : "bg-[#F7F9FC] border-[#E4E7EC] text-[#667085] hover:border-slate-300"
+                    : "bg-[#FAF8F5] border-[#E4E7EC] text-[#667085] hover:border-slate-300"
                 }`}
               >
                 <Video size={16} />
@@ -136,7 +136,7 @@ export function BookingForm() {
                 className={`py-3 px-4 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                   formData.meetingType.includes("In-Person")
                     ? "bg-[#C59B27]/15 border-[#C59B27] text-[#B38728] shadow-sm"
-                    : "bg-[#F7F9FC] border-[#E4E7EC] text-[#667085] hover:border-slate-300"
+                    : "bg-[#FAF8F5] border-[#E4E7EC] text-[#667085] hover:border-slate-300"
                 }`}
               >
                 <MapPin size={16} />
@@ -148,7 +148,7 @@ export function BookingForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {/* Preferred Date */}
             <div className="space-y-1.5">
-              <label htmlFor="date" className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+              <label htmlFor="date" className="text-xs font-bold text-[#080808] uppercase tracking-wider">
                 Preferred Date <span className="text-rose-500">*</span>
               </label>
               <input
@@ -158,20 +158,20 @@ export function BookingForm() {
                 min={minDateStr}
                 value={formData.date}
                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                className="w-full text-sm bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#101828] focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors"
+                className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#141414] focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors"
               />
             </div>
 
             {/* Time Slot */}
             <div className="space-y-1.5">
-              <label htmlFor="timeSlot" className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+              <label htmlFor="timeSlot" className="text-xs font-bold text-[#080808] uppercase tracking-wider">
                 Time Window <span className="text-rose-500">*</span>
               </label>
               <select
                 id="timeSlot"
                 value={formData.timeSlot}
                 onChange={(e) => setFormData({ ...formData, timeSlot: e.target.value })}
-                className="w-full text-sm bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#101828] focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors cursor-pointer"
+                className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#141414] focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors cursor-pointer"
               >
                 {timeSlots.map((slot) => (
                   <option key={slot} value={slot}>
@@ -183,7 +183,7 @@ export function BookingForm() {
 
             {/* Name */}
             <div className="space-y-1.5">
-              <label htmlFor="bname" className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+              <label htmlFor="bname" className="text-xs font-bold text-[#080808] uppercase tracking-wider">
                 Full Name <span className="text-rose-500">*</span>
               </label>
               <input
@@ -193,13 +193,13 @@ export function BookingForm() {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="e.g. Sultan Al-Ketbi"
-                className="w-full text-sm bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#101828] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors"
+                className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#141414] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors"
               />
             </div>
 
             {/* Company */}
             <div className="space-y-1.5">
-              <label htmlFor="bcompany" className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+              <label htmlFor="bcompany" className="text-xs font-bold text-[#080808] uppercase tracking-wider">
                 Company Name
               </label>
               <input
@@ -208,13 +208,13 @@ export function BookingForm() {
                 value={formData.company}
                 onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                 placeholder="e.g. Apex Global Technologies"
-                className="w-full text-sm bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#101828] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors"
+                className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#141414] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors"
               />
             </div>
 
             {/* Email */}
             <div className="space-y-1.5">
-              <label htmlFor="bemail" className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+              <label htmlFor="bemail" className="text-xs font-bold text-[#080808] uppercase tracking-wider">
                 Business Email <span className="text-rose-500">*</span>
               </label>
               <input
@@ -224,13 +224,13 @@ export function BookingForm() {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="director@company.com"
-                className="w-full text-sm bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#101828] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors"
+                className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#141414] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors"
               />
             </div>
 
             {/* Phone */}
             <div className="space-y-1.5">
-              <label htmlFor="bphone" className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+              <label htmlFor="bphone" className="text-xs font-bold text-[#080808] uppercase tracking-wider">
                 WhatsApp / Mobile <span className="text-rose-500">*</span>
               </label>
               <input
@@ -240,21 +240,21 @@ export function BookingForm() {
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 placeholder="+1 555 000 0000"
-                className="w-full text-sm bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#101828] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors"
+                className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#141414] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors"
               />
             </div>
           </div>
 
           {/* Service */}
           <div className="space-y-1.5">
-            <label htmlFor="bservice" className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+            <label htmlFor="bservice" className="text-xs font-bold text-[#080808] uppercase tracking-wider">
               Discussion Topic / Service Focus
             </label>
             <select
               id="bservice"
               value={formData.service}
               onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-              className="w-full text-sm bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#101828] focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors cursor-pointer"
+              className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#141414] focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors cursor-pointer"
             >
               {serviceOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -266,7 +266,7 @@ export function BookingForm() {
 
           {/* Brief */}
           <div className="space-y-1.5">
-            <label htmlFor="bmsg" className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+            <label htmlFor="bmsg" className="text-xs font-bold text-[#080808] uppercase tracking-wider">
               Topics to Cover or Project Context
             </label>
             <textarea
@@ -275,7 +275,7 @@ export function BookingForm() {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               placeholder="Provide any specific goals, questions, or existing systems you would like to discuss..."
-              className="w-full text-sm bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#101828] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors resize-y"
+              className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-4 py-3 text-[#141414] placeholder-slate-400 focus:outline-none focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] focus:bg-white transition-colors resize-y"
             />
           </div>
 

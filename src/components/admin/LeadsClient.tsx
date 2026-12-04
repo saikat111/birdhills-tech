@@ -129,13 +129,13 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
       <div className="bg-white p-4 rounded-2xl border border-[#E4E7EC] shadow-2xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
-          <Search size={16} className="absolute left-3.5 top-3 text-slate-400" />
+          <Search size={16} className="absolute left-3.5 top-3 text-neutral-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by name, company, email, service..."
-            className="w-full text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl pl-10 pr-4 py-2.5 text-[#101828] focus:outline-none focus:border-[#C59B27]"
+            className="w-full text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl pl-10 pr-4 py-2.5 text-[#141414] focus:outline-none focus:border-[#C59B27]"
           />
         </div>
 
@@ -147,7 +147,7 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-lg px-2.5 py-1.5 text-[#101828] focus:outline-none"
+              className="text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-lg px-2.5 py-1.5 text-[#141414] focus:outline-none"
             >
               <option value="All">All Statuses</option>
               {statusOptions.map((s) => (
@@ -163,7 +163,7 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
             <select
               value={sourceFilter}
               onChange={(e) => setSourceFilter(e.target.value)}
-              className="text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-lg px-2.5 py-1.5 text-[#101828] focus:outline-none"
+              className="text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-lg px-2.5 py-1.5 text-[#141414] focus:outline-none"
             >
               <option value="All">All Sources</option>
               <option value="Contact Form">Contact Form</option>
@@ -179,7 +179,7 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#F7F9FC] border-b border-[#E4E7EC] text-[11px] font-bold text-[#667085] uppercase tracking-wider">
+              <tr className="bg-[#FAF8F5] border-b border-[#E4E7EC] text-[11px] font-bold text-[#667085] uppercase tracking-wider">
                 <th className="py-3 px-4">Lead Name / Company</th>
                 <th className="py-3 px-4">Service & Budget</th>
                 <th className="py-3 px-4">Source</th>
@@ -196,14 +196,14 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
                   onClick={() => openDrawer(lead)}
                 >
                   <td className="py-3 px-4">
-                    <div className="font-bold text-[#070B14]">{lead.name}</div>
+                    <div className="font-bold text-[#080808]">{lead.name}</div>
                     <div className="text-[#667085] text-[11px]">
                       {lead.company ? `${lead.company} · ` : ""}
                       {lead.email}
                     </div>
                   </td>
                   <td className="py-3 px-4">
-                    <div className="font-medium text-[#101828]">
+                    <div className="font-medium text-[#141414]">
                       {lead.service || "General Inquiry"}
                     </div>
                     {lead.budget && (
@@ -240,14 +240,14 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
                       ))}
                     </select>
                   </td>
-                  <td className="py-3 px-4 text-slate-400">
+                  <td className="py-3 px-4 text-neutral-400">
                     {new Date(lead.createdAt).toLocaleDateString()}
                   </td>
                   <td className="py-3 px-4 text-right" onClick={(e) => e.stopPropagation()}>
                     <button
                       type="button"
                       onClick={() => handleDeleteLead(lead.id)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                       title="Delete lead"
                     >
                       <Trash2 size={15} />
@@ -258,7 +258,7 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
 
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-slate-400 text-xs">
+                  <td colSpan={6} className="py-12 text-center text-neutral-400 text-xs">
                     No leads found matching current filter parameters.
                   </td>
                 </tr>
@@ -279,14 +279,14 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#C59B27] bg-[#FAF5EB] px-2 py-0.5 rounded">
                     Lead File · {selectedLead.source}
                   </span>
-                  <h3 className="text-xl font-extrabold text-[#070B14] mt-1.5">
+                  <h3 className="text-xl font-extrabold text-[#080808] mt-1.5">
                     {selectedLead.name}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedLead(null)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700"
+                  className="p-1.5 rounded-lg text-neutral-400 hover:text-slate-700"
                 >
                   <X size={20} />
                 </button>
@@ -300,7 +300,7 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
                 <select
                   value={selectedLead.status}
                   onChange={(e) => handleStatusChange(selectedLead.id, e.target.value)}
-                  className="w-full text-xs font-bold bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2.5 text-[#070B14]"
+                  className="w-full text-xs font-bold bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2.5 text-[#080808]"
                 >
                   {statusOptions.map((st) => (
                     <option key={st} value={st}>
@@ -311,7 +311,7 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
               </div>
 
               {/* Contact Information */}
-              <div className="bg-[#F7F9FC] p-4 rounded-xl border border-[#E4E7EC] space-y-3 text-xs">
+              <div className="bg-[#FAF8F5] p-4 rounded-xl border border-[#E4E7EC] space-y-3 text-xs">
                 <div className="flex items-center gap-2">
                   <Mail size={14} className="text-[#C59B27]" />
                   <a href={`mailto:${selectedLead.email}`} className="text-[#C59B27] font-semibold underline">
@@ -328,7 +328,7 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
                 )}
                 {selectedLead.company && (
                   <div className="flex items-center gap-2 text-slate-700">
-                    <Building size={14} className="text-slate-400" />
+                    <Building size={14} className="text-neutral-400" />
                     <span>Company: {selectedLead.company}</span>
                   </div>
                 )}
@@ -339,7 +339,7 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
                 <label className="text-[11px] font-bold text-slate-500 uppercase">
                   Inquiry / Requirement Details
                 </label>
-                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-[#101828] leading-relaxed whitespace-pre-line">
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-[#141414] leading-relaxed whitespace-pre-line">
                   {selectedLead.message || "No specific requirement message provided."}
                 </div>
               </div>
@@ -354,13 +354,13 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
                   value={editingNotes}
                   onChange={(e) => setEditingNotes(e.target.value)}
                   placeholder="Record call summary, meeting outcomes, or next follow-up dates..."
-                  className="w-full text-xs bg-white border border-[#E4E7EC] rounded-xl p-3 text-[#101828] focus:outline-none focus:border-[#C59B27]"
+                  className="w-full text-xs bg-white border border-[#E4E7EC] rounded-xl p-3 text-[#141414] focus:outline-none focus:border-[#C59B27]"
                 />
                 <button
                   type="button"
                   onClick={() => handleSaveNotes(selectedLead.id)}
                   disabled={isUpdating}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#070B14] text-white text-xs font-semibold hover:bg-[#111622] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#080808] text-white text-xs font-semibold hover:bg-[#111622] transition-colors"
                 >
                   <Save size={13} />
                   {isUpdating ? "Saving Notes..." : "Save Internal Notes"}
@@ -368,7 +368,7 @@ export function LeadsClient({ initialLeads }: LeadsClientProps) {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+            <div className="pt-6 border-t border-slate-100 flex items-center justify-between text-xs text-neutral-400">
               <span>Registered: {new Date(selectedLead.createdAt).toLocaleString()}</span>
               <button
                 type="button"

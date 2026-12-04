@@ -138,7 +138,7 @@ export function BlogCategoriesClient({ initialCategories }: BlogCategoriesClient
               Back to Blog Articles
             </Link>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#070B14]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#080808]">
             Blog Categories
           </h1>
           <p className="text-xs sm:text-sm text-[#667085] mt-1">
@@ -171,7 +171,7 @@ export function BlogCategoriesClient({ initialCategories }: BlogCategoriesClient
                   <button
                     type="button"
                     onClick={() => openEditModal(cat)}
-                    className="p-1.5 text-slate-400 hover:text-[#C59B27] hover:bg-slate-100 rounded-lg transition-colors"
+                    className="p-1.5 text-neutral-400 hover:text-[#C59B27] hover:bg-slate-100 rounded-lg transition-colors"
                     title="Edit"
                   >
                     <Edit2 size={14} />
@@ -179,7 +179,7 @@ export function BlogCategoriesClient({ initialCategories }: BlogCategoriesClient
                   <button
                     type="button"
                     onClick={() => handleDelete(cat)}
-                    className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                    className="p-1.5 text-neutral-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                     title="Delete"
                   >
                     <Trash2 size={14} />
@@ -187,8 +187,8 @@ export function BlogCategoriesClient({ initialCategories }: BlogCategoriesClient
                 </div>
               </div>
 
-              <h3 className="text-base font-bold text-[#070B14] mb-1">{cat.name}</h3>
-              <p className="text-xs font-mono text-slate-400 mb-2">/category/{cat.slug}</p>
+              <h3 className="text-base font-bold text-[#080808] mb-1">{cat.name}</h3>
+              <p className="text-xs font-mono text-neutral-400 mb-2">/category/{cat.slug}</p>
               <p className="text-xs text-[#667085] line-clamp-2">
                 {cat.description || "No description provided."}
               </p>
@@ -213,16 +213,16 @@ export function BlogCategoriesClient({ initialCategories }: BlogCategoriesClient
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#070B14]/80 flex items-center justify-center p-4 backdrop-blur-2xs">
+        <div className="fixed inset-0 z-50 bg-[#080808]/80 flex items-center justify-center p-4 backdrop-blur-2xs">
           <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-200">
             <div className="p-5 border-b border-[#E4E7EC] flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#070B14]">
+              <h3 className="text-base font-bold text-[#080808]">
                 {editingCat ? "Edit Category" : "Create New Category"}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100"
+                className="p-1 text-neutral-400 hover:text-slate-700 rounded-lg hover:bg-slate-100"
               >
                 <X size={18} />
               </button>
@@ -246,7 +246,7 @@ export function BlogCategoriesClient({ initialCategories }: BlogCategoriesClient
                   value={form.name}
                   onChange={(e) => handleNameChange(e.target.value)}
                   placeholder="e.g. Artificial Intelligence"
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export function BlogCategoriesClient({ initialCategories }: BlogCategoriesClient
                   value={form.slug}
                   onChange={(e) => setForm({ ...form, slug: e.target.value })}
                   placeholder="artificial-intelligence"
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs font-mono text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs font-mono text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -273,7 +273,7 @@ export function BlogCategoriesClient({ initialCategories }: BlogCategoriesClient
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Brief synopsis for the category archive header..."
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 

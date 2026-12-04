@@ -27,21 +27,21 @@ export function Footer({ settings = {} }: FooterProps) {
   }
 
   return (
-    <footer className="bg-[#070B14] text-slate-300 border-t border-[#C59B27]/25">
+    <footer className="bg-[#080808] text-neutral-300 border-t border-[#C59B27]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
           {/* Brand Col */}
           <div className="lg:col-span-4 space-y-4">
             <Logo variant="white" />
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
+            <p className="text-sm text-neutral-400 max-w-sm leading-relaxed">
               Bird Hills Tech combines custom software engineering, creative brand architecture, and commercial performance marketing to build measurable growth in Dubai and the UAE.
             </p>
-            <div className="p-3.5 rounded-xl bg-[#0F172A] border border-[#C59B27]/30 space-y-1.5 max-w-sm">
+            <div className="p-3.5 rounded-xl bg-[#121212] border border-[#C59B27]/30 space-y-1.5 max-w-sm">
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#D4AF37] flex items-center gap-1.5">
                 <Server size={12} />
                 <span>BirdHost · A Bird Hills Company</span>
               </div>
-              <p className="text-xs text-slate-400 leading-snug">
+              <p className="text-xs text-neutral-400 leading-snug">
                 Looking to buy domains or high-speed cloud hosting? Visit our official cloud division.
               </p>
               <a
@@ -107,10 +107,10 @@ export function Footer({ settings = {} }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="https://birdhillstech.com"
+                  href="https://birdhillstech.com/?region=global"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-slate-300 hover:text-[#D4AF37] transition-colors flex items-center gap-1 font-semibold"
+                  className="text-neutral-300 hover:text-[#D4AF37] transition-colors flex items-center gap-1 font-semibold"
                 >
                   <span>Global Edition</span>
                   <ArrowUpRight size={11} />
@@ -188,7 +188,7 @@ export function Footer({ settings = {} }: FooterProps) {
             <h3 className="text-xs font-extrabold tracking-wider text-[#D4AF37] uppercase">
               UAE &amp; GCC Operations
             </h3>
-            <div className="space-y-3 text-xs sm:text-sm text-slate-400">
+            <div className="space-y-3 text-xs sm:text-sm text-neutral-400">
               <div className="flex items-start gap-2.5">
                 <MapPin size={16} className="text-[#D4AF37] shrink-0 mt-0.5" />
                 <span className="leading-snug">{address}</span>
@@ -222,7 +222,7 @@ export function Footer({ settings = {} }: FooterProps) {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
           <div>
             © {new Date().getFullYear()} {companyName}. All rights reserved. Cloud division powered by{" "}
             <a href={BIRDHOST_URL} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:underline">

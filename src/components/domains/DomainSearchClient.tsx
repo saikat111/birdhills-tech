@@ -95,13 +95,13 @@ export function DomainSearchClient() {
       <form onSubmit={handleSearch} className="relative z-20">
         <div className="flex flex-col sm:flex-row items-center bg-white rounded-2xl p-2.5 sm:p-3 shadow-2xl border-2 border-white/20 ring-4 ring-[#C59B27]/15 gap-2">
           <div className="flex items-center gap-3 flex-1 px-3 w-full">
-            <Search className="text-slate-400 shrink-0" size={20} />
+            <Search className="text-neutral-400 shrink-0" size={20} />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Enter your ideal corporate brand (e.g. mycompany)"
-              className="w-full text-sm sm:text-base font-medium text-[#070B14] placeholder-slate-400 focus:outline-none bg-transparent"
+              className="w-full text-sm sm:text-base font-medium text-[#080808] placeholder-slate-400 focus:outline-none bg-transparent"
             />
           </div>
           <button
@@ -125,8 +125,8 @@ export function DomainSearchClient() {
       </form>
 
       {/* Featured TLD Pill Badges */}
-      <div className="flex flex-wrap items-center justify-center gap-3 mt-4 text-xs font-semibold text-slate-300">
-        <span className="text-slate-400 text-[11px] uppercase tracking-wider">Top Extensions:</span>
+      <div className="flex flex-wrap items-center justify-center gap-3 mt-4 text-xs font-semibold text-neutral-300">
+        <span className="text-neutral-400 text-[11px] uppercase tracking-wider">Top Extensions:</span>
         <button
           type="button"
           onClick={() => {
@@ -174,10 +174,10 @@ export function DomainSearchClient() {
         <div className="mt-8 bg-white rounded-3xl p-6 shadow-xl border border-[#E4E7EC] animate-in fade-in slide-in-from-top-4 duration-200">
           <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
             <div>
-              <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">
+              <span className="text-xs text-neutral-400 font-bold uppercase tracking-wider">
                 Availability Results for
               </span>
-              <h3 className="text-lg font-extrabold text-[#070B14]">
+              <h3 className="text-lg font-extrabold text-[#080808]">
                 &ldquo;{searchedDomain}&rdquo;
               </h3>
             </div>
@@ -214,7 +214,7 @@ export function DomainSearchClient() {
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-base font-extrabold text-[#070B14]">
+                        <span className="text-base font-extrabold text-[#080808]">
                           {searchedDomain}
                           <span className="text-[#C59B27]">{r.tld}</span>
                         </span>
@@ -240,8 +240,8 @@ export function DomainSearchClient() {
 
                   <div className="flex items-center gap-3 self-end sm:self-center">
                     <div className="text-right">
-                      <div className="text-xl font-black text-[#070B14]">{r.price}</div>
-                      <span className="text-[10px] text-slate-400 font-medium">Renews at {r.renewal}</span>
+                      <div className="text-xl font-black text-[#080808]">{r.price}</div>
+                      <span className="text-[10px] text-neutral-400 font-medium">Renews at {r.renewal}</span>
                     </div>
 
                     {r.status === "available" ? (

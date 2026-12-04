@@ -17,34 +17,34 @@ function getThemeWrapper(theme?: "light" | "dark" | "cream"): {
 } {
   if (theme === "dark") {
     return {
-      wrapper: "bg-[#070B14] text-white border-y border-white/10",
+      wrapper: "bg-[#080808] text-white border-y border-white/10",
       eyebrow: "bg-[#C59B27]/15 text-[#D4AF37] border-[#C59B27]/35",
       heading: "text-white",
-      subcopy: "text-slate-300",
-      card: "bg-[#0B1730] border-white/10 text-white",
+      subcopy: "text-neutral-300",
+      card: "bg-[#12100B] border-white/10 text-white",
       prose:
-        "prose-invert [&_h2]:text-white [&_h3]:text-white [&_p]:text-slate-300 [&_li]:text-slate-300",
+        "prose-invert [&_h2]:text-white [&_h3]:text-white [&_p]:text-neutral-300 [&_li]:text-neutral-300",
     };
   }
   if (theme === "cream") {
     return {
-      wrapper: "bg-[#FAF8F5] text-[#070B14] border-y border-[#E4E7EC]",
+      wrapper: "bg-[#FAF8F5] text-[#080808] border-y border-[#E4E7EC]",
       eyebrow: "bg-[#C59B27]/15 text-[#9A7418] border-[#C59B27]/35",
-      heading: "text-[#070B14]",
+      heading: "text-[#080808]",
       subcopy: "text-slate-600",
-      card: "bg-white border-[#E4E7EC] text-[#070B14]",
+      card: "bg-white border-[#E4E7EC] text-[#080808]",
       prose:
-        "prose-slate [&_h2]:text-[#070B14] [&_h3]:text-[#070B14] [&_p]:text-slate-700",
+        "prose-slate [&_h2]:text-[#080808] [&_h3]:text-[#080808] [&_p]:text-slate-700",
     };
   }
   return {
-    wrapper: "bg-white text-[#070B14] border-y border-[#E4E7EC]",
+    wrapper: "bg-white text-[#080808] border-y border-[#E4E7EC]",
     eyebrow: "bg-[#C59B27]/10 text-[#9A7418] border-[#C59B27]/30",
-    heading: "text-[#070B14]",
+    heading: "text-[#080808]",
     subcopy: "text-slate-600",
-    card: "bg-[#FAF8F5] border-[#E4E7EC] text-[#070B14]",
+    card: "bg-[#FAF8F5] border-[#E4E7EC] text-[#080808]",
     prose:
-      "prose-slate [&_h2]:text-[#070B14] [&_h3]:text-[#070B14] [&_p]:text-slate-700",
+      "prose-slate [&_h2]:text-[#080808] [&_h3]:text-[#080808] [&_p]:text-slate-700",
   };
 }
 
@@ -106,7 +106,7 @@ export function VisualSectionsRenderer({
                         {section.ctaText && (
                           <Link
                             href={section.ctaLink || "/contact"}
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] text-[#070B14] text-sm font-extrabold shadow-md hover:brightness-105"
+                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] text-[#080808] text-sm font-extrabold shadow-md hover:brightness-105"
                           >
                             <span>{section.ctaText}</span>
                             <ArrowRight size={15} />
@@ -132,7 +132,7 @@ export function VisualSectionsRenderer({
                       imgLeft ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
-                    <div className="rounded-3xl overflow-hidden border border-[#C59B27]/30 shadow-xl bg-[#0B1730] aspect-[16/11]">
+                    <div className="rounded-3xl overflow-hidden border border-[#C59B27]/30 shadow-xl bg-[#12100B] aspect-[16/11]">
                       {section.image ? (
                         <img
                           src={section.image}
@@ -141,7 +141,7 @@ export function VisualSectionsRenderer({
                           loading="lazy"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-xs text-slate-400 p-6 text-center">
+                        <div className="w-full h-full flex items-center justify-center text-xs text-neutral-400 p-6 text-center">
                           Select or upload a section image in the Visual Builder
                         </div>
                       )}
@@ -190,7 +190,7 @@ export function VisualSectionsRenderer({
                       className={`rounded-2xl border overflow-hidden shadow-xs flex flex-col ${t.card}`}
                     >
                       {card.image && (
-                        <div className="aspect-[16/10] bg-slate-900 overflow-hidden">
+                        <div className="aspect-[16/10] bg-[#0D0D0D] overflow-hidden">
                           <img
                             src={card.image}
                             alt={card.title}
@@ -274,7 +274,7 @@ export function VisualSectionsRenderer({
           return (
             <section
               key={section.id}
-              className={`relative py-16 sm:py-20 overflow-hidden bg-[#070B14] text-white border-y border-white/10`}
+              className={`relative py-16 sm:py-20 overflow-hidden bg-[#080808] text-white border-y border-white/10`}
             >
               {section.image && (
                 <div className="absolute inset-0 z-0">
@@ -284,7 +284,7 @@ export function VisualSectionsRenderer({
                     className="w-full h-full object-cover opacity-25"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/90 via-[#070B14]/80 to-[#070B14]/90" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/90 via-[#080808]/80 to-[#080808]/90" />
                 </div>
               )}
               <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-5 text-white">
@@ -299,7 +299,7 @@ export function VisualSectionsRenderer({
                   </h2>
                 )}
                 {section.subcopy && (
-                  <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
+                  <p className="text-base sm:text-lg text-neutral-300 max-w-2xl mx-auto">
                     {section.subcopy}
                   </p>
                 )}
@@ -307,7 +307,7 @@ export function VisualSectionsRenderer({
                   {section.ctaText && (
                     <Link
                       href={section.ctaLink || "/contact"}
-                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] text-[#070B14] text-sm font-extrabold shadow-lg hover:brightness-105"
+                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] text-[#080808] text-sm font-extrabold shadow-lg hover:brightness-105"
                     >
                       <span>{section.ctaText}</span>
                       <ArrowRight size={15} />
@@ -361,7 +361,7 @@ export function VisualSectionsRenderer({
                       key={item.id}
                       className={`rounded-2xl overflow-hidden border shadow-xs ${t.card}`}
                     >
-                      <div className="aspect-[16/10] bg-slate-900 overflow-hidden">
+                      <div className="aspect-[16/10] bg-[#0D0D0D] overflow-hidden">
                         <img
                           src={item.url}
                           alt={item.alt || item.label}
@@ -459,13 +459,13 @@ export function CmsRichContent({
         <section
           className={`py-14 sm:py-20 ${
             isDark
-              ? "bg-[#070B14] text-white border-y border-white/10"
-              : "bg-white text-[#0B0F19] border-y border-[#E4E7EC]"
+              ? "bg-[#080808] text-white border-y border-white/10"
+              : "bg-white text-[#0D0D0D] border-y border-[#E4E7EC]"
           }`}
         >
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             {hasSecondary && data.secondaryImage && (
-              <div className="rounded-3xl overflow-hidden border border-[#C59B27]/30 shadow-xl bg-[#070B14]">
+              <div className="rounded-3xl overflow-hidden border border-[#C59B27]/30 shadow-xl bg-[#080808]">
                 <img
                   src={data.secondaryImage}
                   alt={data.heroHeadline || data.title}
@@ -478,8 +478,8 @@ export function CmsRichContent({
               <div
                 className={`prose max-w-none leading-relaxed ${
                   isDark
-                    ? "prose-invert [&_h2]:text-white [&_h3]:text-white [&_p]:text-slate-300"
-                    : "prose-slate [&_h2]:text-[#070B14] [&_h3]:text-[#070B14] [&_p]:text-slate-700"
+                    ? "prose-invert [&_h2]:text-white [&_h3]:text-white [&_p]:text-neutral-300"
+                    : "prose-slate [&_h2]:text-[#080808] [&_h3]:text-[#080808] [&_p]:text-slate-700"
                 } [&_h2]:text-2xl sm:[&_h2]:text-3xl [&_h2]:font-extrabold [&_h2]:mt-6 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-5 [&_h3]:mb-2 [&_a]:text-[#C59B27] [&_a]:font-semibold [&_a]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_blockquote]:border-l-4 [&_blockquote]:border-[#C59B27] [&_blockquote]:pl-4 [&_blockquote]:italic`}
                 dangerouslySetInnerHTML={{ __html: data.bodyHtml }}
               />
@@ -491,10 +491,10 @@ export function CmsRichContent({
                   <div
                     key={item.id}
                     className={`rounded-2xl overflow-hidden border ${
-                      isDark ? "bg-[#0B1730] border-white/10" : "bg-[#FAF8F5] border-[#E4E7EC]"
+                      isDark ? "bg-[#12100B] border-white/10" : "bg-[#FAF8F5] border-[#E4E7EC]"
                     } shadow-sm`}
                   >
-                    <div className="aspect-[16/10] bg-slate-900 overflow-hidden">
+                    <div className="aspect-[16/10] bg-[#0D0D0D] overflow-hidden">
                       <img
                         src={item.url}
                         alt={item.alt || item.label}
@@ -507,7 +507,7 @@ export function CmsRichContent({
                         {item.label && (
                           <h4
                             className={`text-sm font-bold ${
-                              isDark ? "text-white" : "text-[#070B14]"
+                              isDark ? "text-white" : "text-[#080808]"
                             }`}
                           >
                             {item.label}
@@ -516,7 +516,7 @@ export function CmsRichContent({
                         {item.caption && (
                           <p
                             className={`text-xs ${
-                              isDark ? "text-slate-400" : "text-slate-600"
+                              isDark ? "text-neutral-400" : "text-slate-600"
                             }`}
                           >
                             {item.caption}

@@ -41,7 +41,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-12">
+    <div className="min-h-screen bg-[#FAF8F5] flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-3xl border border-[#E4E7EC] shadow-2xl">
         {/* Brand */}
         <div className="flex flex-col items-center text-center space-y-3">
@@ -52,7 +52,7 @@ export default function AdminLoginPage() {
               INTERNAL MANAGEMENT CMS
             </span>
           </div>
-          <h1 className="text-2xl font-extrabold text-[#070B14]">
+          <h1 className="text-2xl font-extrabold text-[#080808]">
             Sign in to Administration
           </h1>
           <p className="text-xs text-[#667085]">
@@ -69,35 +69,35 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-5">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+            <label className="text-xs font-bold text-[#080808] uppercase tracking-wider">
               Corporate Email
             </label>
             <div className="relative">
-              <Mail size={16} className="absolute left-3.5 top-3.5 text-slate-400" />
+              <Mail size={16} className="absolute left-3.5 top-3.5 text-neutral-400" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl pl-10 pr-4 py-3 text-[#101828] focus:outline-none focus:border-[#C59B27] focus:bg-white transition-colors"
+                className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl pl-10 pr-4 py-3 text-[#141414] focus:outline-none focus:border-[#C59B27] focus:bg-white transition-colors"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+            <label className="text-xs font-bold text-[#080808] uppercase tracking-wider">
               Password
             </label>
             <div className="relative">
-              <Lock size={16} className="absolute left-3.5 top-3.5 text-slate-400" />
+              <Lock size={16} className="absolute left-3.5 top-3.5 text-neutral-400" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl pl-10 pr-4 py-3 text-[#101828] focus:outline-none focus:border-[#C59B27] focus:bg-white transition-colors"
+                className="w-full text-sm bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl pl-10 pr-4 py-3 text-[#141414] focus:outline-none focus:border-[#C59B27] focus:bg-white transition-colors"
               />
             </div>
           </div>

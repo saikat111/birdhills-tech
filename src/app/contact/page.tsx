@@ -45,7 +45,7 @@ export default async function ContactPage() {
   return (
     <div className="flex flex-col min-h-screen pt-24">
       {/* 1. VISUAL HERO WITH GLOBAL CORPORATE BACKGROUND */}
-      <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
+      <section className="relative py-24 md:py-32 bg-[#080808] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src={cmsData?.heroImage || "/images/generated/page_contact_hero.jpg"}
@@ -55,8 +55,8 @@ export default async function ContactPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/80 to-[#070B14]/50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-transparent to-[#070B14]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/80 to-[#080808]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-transparent to-[#080808]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -67,7 +67,7 @@ export default async function ContactPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
               {cmsData?.heroHeadline || "Let's talk about your next digital milestone."}
             </h1>
-            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
+            <p className="text-lg sm:text-xl text-neutral-300 leading-relaxed font-normal">
               {cmsData?.heroSubcopy ||
                 "Whether you are planning an enterprise web application, corporate rebrand, or high-intent customer acquisition campaign, our team is ready to assist."}
             </p>
@@ -95,7 +95,7 @@ export default async function ContactPage() {
                     <MessageSquare size={22} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-[#070B14]">Immediate WhatsApp Response</h3>
+                    <h3 className="text-lg font-bold text-[#080808]">Immediate WhatsApp Response</h3>
                     <div className="text-xs text-emerald-700 font-semibold">Average response under 15 minutes during business hours</div>
                   </div>
                 </div>
@@ -122,7 +122,7 @@ export default async function ContactPage() {
                   <Calendar size={15} />
                   Direct Video or Executive Consultation
                 </div>
-                <h3 className="text-base font-bold text-[#070B14]">
+                <h3 className="text-base font-bold text-[#080808]">
                   Prefer a Scheduled 30-Minute Briefing?
                 </h3>
                 <p className="text-xs text-[#667085] leading-relaxed">
@@ -140,13 +140,13 @@ export default async function ContactPage() {
 
               {/* Corporate Coordinates */}
               <div className="p-8 rounded-3xl bg-white border border-[#E4E7EC] space-y-6 shadow-sm">
-                <h3 className="text-base font-bold text-[#070B14]">Global Operations Coordinates</h3>
+                <h3 className="text-base font-bold text-[#080808]">Global Operations Coordinates</h3>
 
                 <div className="space-y-4 text-xs sm:text-sm text-[#667085]">
                   <div className="flex items-start gap-3">
                     <MapPin size={18} className="text-[#C59B27] shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-semibold text-[#070B14]">Operations Location</div>
+                      <div className="font-semibold text-[#080808]">Operations Location</div>
                       <div className="mt-0.5 leading-relaxed">{settings.address}</div>
                     </div>
                   </div>
@@ -154,8 +154,8 @@ export default async function ContactPage() {
                   <div className="flex items-start gap-3">
                     <Phone size={18} className="text-[#C59B27] shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-semibold text-[#070B14]">Direct Telephone / Hotline</div>
-                      <a href={`tel:${cleanPhone}`} className="hover:text-[#C59B27] text-[#070B14] font-medium transition-colors">
+                      <div className="font-semibold text-[#080808]">Direct Telephone / Hotline</div>
+                      <a href={`tel:${cleanPhone}`} className="hover:text-[#C59B27] text-[#080808] font-medium transition-colors">
                         {settings.phone}
                       </a>
                     </div>
@@ -164,10 +164,10 @@ export default async function ContactPage() {
                   <div className="flex items-start gap-3">
                     <Mail size={18} className="text-[#C59B27] shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-semibold text-[#070B14]">Official Inquiries Email</div>
+                      <div className="font-semibold text-[#080808]">Official Inquiries Email</div>
                       <a
                         href={`mailto:${settings.email}`}
-                        className="hover:text-[#C59B27] text-[#070B14] font-medium transition-colors"
+                        className="hover:text-[#C59B27] text-[#080808] font-medium transition-colors"
                       >
                         {settings.email}
                       </a>
@@ -177,7 +177,7 @@ export default async function ContactPage() {
                   <div className="flex items-start gap-3">
                     <Clock size={18} className="text-[#C59B27] shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-semibold text-[#070B14]">Operating Hours</div>
+                      <div className="font-semibold text-[#080808]">Operating Hours</div>
                       <div>{settings.working_hours}</div>
                     </div>
                   </div>
@@ -196,26 +196,26 @@ export default async function ContactPage() {
               <span className="text-xs font-bold tracking-wider uppercase text-[#C59B27]">
                 WORLDWIDE STRATEGIC ENGAGEMENTS
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#070B14]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#080808]">
                 Direct Executive Access &amp; Global Operations
               </h2>
               <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">
                 Our unified engineering and creative practice operates globally, delivering seamless collaboration across time zones:
               </p>
               <div className="space-y-2.5 pt-2">
-                <div className="flex items-center gap-2 text-xs text-[#070B14]">
+                <div className="flex items-center gap-2 text-xs text-[#080808]">
                   <Navigation size={14} className="text-[#C59B27]" />
                   <span>Synchronized collaboration across Americas, EMEA, and APAC time zones</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-[#070B14]">
+                <div className="flex items-center gap-2 text-xs text-[#080808]">
                   <Navigation size={14} className="text-[#C59B27]" />
                   <span>Direct Slack and WhatsApp access with senior solution architects</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-[#070B14]">
+                <div className="flex items-center gap-2 text-xs text-[#080808]">
                   <Navigation size={14} className="text-[#C59B27]" />
                   <span>Weekly executive progress briefings and interactive staging demos</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-[#070B14]">
+                <div className="flex items-center gap-2 text-xs text-[#080808]">
                   <Navigation size={14} className="text-[#C59B27]" />
                   <span>Transparent project governance, SLA warranties, and full IP handover</span>
                 </div>
@@ -223,7 +223,7 @@ export default async function ContactPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative rounded-3xl overflow-hidden aspect-[16/10] bg-slate-900 border border-slate-200 shadow-lg">
+              <div className="relative rounded-3xl overflow-hidden aspect-[16/10] bg-[#0D0D0D] border border-slate-200 shadow-lg">
                 <Image
                   src="/images/generated/hero_dubai_tech.jpg"
                   alt="Bird Hills Tech global headquarters and executive conference room"
@@ -231,12 +231,12 @@ export default async function ContactPage() {
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/90 via-[#070B14]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-[#080808]/30 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-white/95 backdrop-blur-md shadow-md text-left border border-slate-200">
                   <div className="text-xs font-bold uppercase text-[#C59B27]">
                     Bird Hills Tech Global Operations
                   </div>
-                  <div className="text-sm font-extrabold text-[#070B14]">
+                  <div className="text-sm font-extrabold text-[#080808]">
                     Worldwide Digital Operations
                   </div>
                   <div className="text-[11px] text-[#667085] mt-0.5">
@@ -253,7 +253,7 @@ export default async function ContactPage() {
       <section className="py-20 bg-[#FAF8F5] border-t border-[#E4E7EC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E4E7EC] shadow-xl bg-slate-900">
+            <div className="lg:col-span-6 relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E4E7EC] shadow-xl bg-[#0D0D0D]">
               <Image
                 src="/images/generated/page_contact_support.jpg"
                 alt="24/7 Global Client Support & Network Operations Center"
@@ -261,12 +261,12 @@ export default async function ContactPage() {
                 sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 bg-[#070B14]/90 backdrop-blur-md p-4 rounded-xl border border-white/10">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/80 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 bg-[#080808]/90 backdrop-blur-md p-4 rounded-xl border border-white/10">
                 <div className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
                   24/7 GLOBAL CLIENT DESK
                 </div>
-                <div className="text-xs text-slate-300">
+                <div className="text-xs text-neutral-300">
                   Direct WhatsApp (+971 52 440 5785) & emergency technical escalation channel.
                 </div>
               </div>
@@ -276,7 +276,7 @@ export default async function ContactPage() {
               <span className="text-xs font-bold tracking-widest uppercase text-[#C59B27]">
                 CONTINUOUS AVAILABILITY
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#070B14] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#080808] tracking-tight">
                 Rapid Technical Triage & Director Escalation
               </h2>
               <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">
@@ -284,11 +284,11 @@ export default async function ContactPage() {
               </p>
               <div className="grid grid-cols-2 gap-4 pt-1">
                 <div className="p-4 rounded-xl bg-white border border-[#E4E7EC]">
-                  <div className="text-lg font-bold text-[#070B14]">&lt; 4 Hours</div>
+                  <div className="text-lg font-bold text-[#080808]">&lt; 4 Hours</div>
                   <div className="text-xs text-[#667085] mt-0.5">Standard Response SLA</div>
                 </div>
                 <div className="p-4 rounded-xl bg-white border border-[#E4E7EC]">
-                  <div className="text-lg font-bold text-[#070B14]">Direct Director</div>
+                  <div className="text-lg font-bold text-[#080808]">Direct Director</div>
                   <div className="text-xs text-[#667085] mt-0.5">Solution Architect Assigned</div>
                 </div>
               </div>

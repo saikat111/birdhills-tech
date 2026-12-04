@@ -123,13 +123,13 @@ export default async function ProjectDetailPage({
   return (
     <div className="flex flex-col min-h-screen pt-24 bg-white">
       {/* 1. PORTFOLIO SHOWCASE HEADER */}
-      <section className="pt-12 pb-16 bg-[#070B14] text-white border-b border-white/10 relative overflow-hidden">
+      <section className="pt-12 pb-16 bg-[#080808] text-white border-b border-white/10 relative overflow-hidden">
         {/* Subtle background glow */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#C59B27]/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs text-slate-400 mb-8">
+          <div className="flex items-center gap-2 text-xs text-neutral-400 mb-8">
             <Link href="/" className="hover:text-[#D4AF37] transition-colors">
               Home
             </Link>
@@ -149,10 +149,10 @@ export default async function ProjectDetailPage({
                 <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C59B27]/20 text-[#D4AF37] border border-[#C59B27]/40">
                   {project.category}
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-semibold text-slate-300 bg-white/10 border border-white/15">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold text-neutral-300 bg-white/10 border border-white/15">
                   {project.industry}
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-mono text-slate-300 bg-white/5 border border-white/10">
+                <span className="px-3 py-1 rounded-full text-xs font-mono text-neutral-300 bg-white/5 border border-white/10">
                   Year: 2026
                 </span>
               </div>
@@ -161,7 +161,7 @@ export default async function ProjectDetailPage({
                 {project.title}
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl font-normal">
+              <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-3xl font-normal">
                 {project.shortDesc}
               </p>
             </div>
@@ -193,13 +193,13 @@ export default async function ProjectDetailPage({
           {/* Quick Specifications Ribbon */}
           <div className="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs">
             <div>
-              <div className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+              <div className="text-neutral-400 font-bold uppercase tracking-wider text-[10px]">
                 Client / Partner
               </div>
               <div className="font-bold text-white text-sm mt-1">{project.client}</div>
             </div>
             <div>
-              <div className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+              <div className="text-neutral-400 font-bold uppercase tracking-wider text-[10px]">
                 Core Disciplines
               </div>
               <div className="font-bold text-white text-sm mt-1">
@@ -207,13 +207,13 @@ export default async function ProjectDetailPage({
               </div>
             </div>
             <div>
-              <div className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+              <div className="text-neutral-400 font-bold uppercase tracking-wider text-[10px]">
                 Target Market
               </div>
               <div className="font-bold text-white text-sm mt-1">Global Enterprises</div>
             </div>
             <div>
-              <div className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+              <div className="text-neutral-400 font-bold uppercase tracking-wider text-[10px]">
                 Delivery Standard
               </div>
               <div className="font-bold text-[#25D366] text-sm mt-1 flex items-center gap-1">
@@ -231,7 +231,7 @@ export default async function ProjectDetailPage({
           {/* Browser Window Frame Mockup */}
           <div className="rounded-3xl overflow-hidden shadow-2xl border border-slate-300/80 bg-white">
             {/* Browser chrome header bar */}
-            <div className="bg-[#070B14] px-5 py-3.5 flex items-center justify-between border-b border-slate-800">
+            <div className="bg-[#080808] px-5 py-3.5 flex items-center justify-between border-b border-neutral-800">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-rose-500" />
                 <span className="w-3 h-3 rounded-full bg-amber-500" />
@@ -239,19 +239,19 @@ export default async function ProjectDetailPage({
               </div>
 
               {/* Fake URL Bar */}
-              <div className="hidden sm:flex items-center gap-2 px-4 py-1.5 rounded-lg bg-slate-800/80 text-slate-300 text-xs font-mono max-w-md w-full justify-center">
+              <div className="hidden sm:flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#181818]/80 text-neutral-300 text-xs font-mono max-w-md w-full justify-center">
                 <Globe size={13} className="text-[#D4AF37]" />
                 <span>https://client-portal.birdhillstech.com/{project.slug}</span>
               </div>
 
-              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-300">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-300">
                 <ShieldCheck size={14} className="text-emerald-400" />
                 <span className="hidden md:inline">Verified Production Build</span>
               </div>
             </div>
 
             {/* Full-width Screenshot inside Browser */}
-            <div className="relative aspect-[16/9] w-full bg-slate-950 overflow-hidden">
+            <div className="relative aspect-[16/9] w-full bg-[#050505] overflow-hidden">
               <Image
                 src={project.coverImage}
                 alt={`${project.title} digital application interface`}
@@ -272,14 +272,14 @@ export default async function ProjectDetailPage({
             <span className="text-xs font-bold tracking-widest uppercase text-[#C59B27]">
               MEASURABLE RESULTS
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#070B14] mt-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#080808] mt-1">
               Commercial & Technical Impact
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC] hover:border-[#C59B27]/30 transition-all space-y-1">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+              <div className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
                 Performance Score
               </div>
               <div className="text-3xl font-black text-[#C59B27]">99+ Score</div>
@@ -289,7 +289,7 @@ export default async function ProjectDetailPage({
             </div>
 
             <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC] hover:border-[#C59B27]/30 transition-all space-y-1">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+              <div className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
                 Conversion Growth
               </div>
               <div className="text-3xl font-black text-[#25D366]">+280%</div>
@@ -299,20 +299,20 @@ export default async function ProjectDetailPage({
             </div>
 
             <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC] hover:border-[#C59B27]/30 transition-all space-y-1">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+              <div className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
                 System Availability
               </div>
-              <div className="text-3xl font-black text-[#070B14]">99.98%</div>
+              <div className="text-3xl font-black text-[#080808]">99.98%</div>
               <p className="text-xs text-[#667085] leading-relaxed">
                 High-availability edge architecture deployed with automated zero-downtime failover.
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC] hover:border-[#C59B27]/30 transition-all space-y-1">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+              <div className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
                 Delivery Timeline
               </div>
-              <div className="text-3xl font-black text-[#070B14]">6 Weeks</div>
+              <div className="text-3xl font-black text-[#080808]">6 Weeks</div>
               <p className="text-xs text-[#667085] leading-relaxed">
                 On-time milestone delivery from initial architectural sprint to production handover.
               </p>
@@ -328,7 +328,7 @@ export default async function ProjectDetailPage({
             <span className="text-xs font-bold tracking-widest uppercase text-[#C59B27]">
               CASE STUDY BREAKDOWN
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#070B14] mt-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#080808] mt-1">
               Architecture & Execution Narrative
             </h2>
           </div>
@@ -339,7 +339,7 @@ export default async function ProjectDetailPage({
               <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-sm">
                 01
               </div>
-              <h3 className="text-lg font-bold text-[#070B14]">The Business Challenge</h3>
+              <h3 className="text-lg font-bold text-[#080808]">The Business Challenge</h3>
               <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">
                 {project.challenge}
               </p>
@@ -350,7 +350,7 @@ export default async function ProjectDetailPage({
               <div className="w-10 h-10 rounded-xl bg-[#C59B27]/15 text-[#C59B27] flex items-center justify-center font-bold text-sm">
                 02
               </div>
-              <h3 className="text-lg font-bold text-[#070B14]">Strategic Architecture</h3>
+              <h3 className="text-lg font-bold text-[#080808]">Strategic Architecture</h3>
               <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">
                 {project.approach}
               </p>
@@ -361,7 +361,7 @@ export default async function ProjectDetailPage({
               <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">
                 03
               </div>
-              <h3 className="text-lg font-bold text-[#070B14]">Delivered Solution</h3>
+              <h3 className="text-lg font-bold text-[#080808]">Delivered Solution</h3>
               <p className="text-xs sm:text-sm text-[#667085] leading-relaxed">
                 {project.solution}
               </p>
@@ -390,7 +390,7 @@ export default async function ProjectDetailPage({
               <span className="text-xs font-bold tracking-widest uppercase text-[#C59B27]">
                 SYSTEM COMPOSITION
               </span>
-              <h3 className="text-xl font-bold text-[#070B14] mt-1">
+              <h3 className="text-xl font-bold text-[#080808] mt-1">
                 Technology Stack Deployed
               </h3>
             </div>
@@ -398,7 +398,7 @@ export default async function ProjectDetailPage({
               {technologies.map((t) => (
                 <span
                   key={t}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] text-[#070B14] border border-[#E4E7EC] flex items-center gap-2"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] text-[#080808] border border-[#E4E7EC] flex items-center gap-2"
                 >
                   <span className="w-2 h-2 rounded-full bg-[#C59B27]" />
                   <span>{t}</span>
@@ -410,7 +410,7 @@ export default async function ProjectDetailPage({
       </section>
 
       {/* 6. NEXT & PREVIOUS PROJECT NAVIGATION BAR */}
-      <section className="py-16 bg-[#070B14] text-white">
+      <section className="py-16 bg-[#080808] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Previous Project */}
@@ -423,7 +423,7 @@ export default async function ProjectDetailPage({
                   <ArrowLeft size={16} />
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold text-slate-400 uppercase">
+                  <div className="text-[11px] font-bold text-neutral-400 uppercase">
                     Previous Project
                   </div>
                   <div className="text-sm font-bold text-white group-hover:text-[#D4AF37] transition-colors truncate">
@@ -440,7 +440,7 @@ export default async function ProjectDetailPage({
                 className="p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#C59B27]/40 transition-all flex items-center justify-between group text-right"
               >
                 <div>
-                  <div className="text-[11px] font-bold text-slate-400 uppercase">
+                  <div className="text-[11px] font-bold text-neutral-400 uppercase">
                     Next Project
                   </div>
                   <div className="text-sm font-bold text-white group-hover:text-[#D4AF37] transition-colors truncate">

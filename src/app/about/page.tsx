@@ -186,7 +186,7 @@ export default async function AboutPage() {
   return (
     <div className="flex flex-col min-h-screen pt-24">
       {/* 1. VISUAL HERO WITH GLOBAL CORPORATE BACKGROUND */}
-      <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
+      <section className="relative py-24 md:py-32 bg-[#080808] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src={cmsData?.heroImage || "/images/generated/page_about_hero.jpg"}
@@ -196,8 +196,8 @@ export default async function AboutPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/80 to-[#070B14]/50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-transparent to-[#070B14]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/80 to-[#080808]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-transparent to-[#080808]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -208,7 +208,7 @@ export default async function AboutPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
               {cmsData?.heroHeadline || "Built to bridge the divide between technology and growth."}
             </h1>
-            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
+            <p className="text-lg sm:text-xl text-neutral-300 leading-relaxed font-normal">
               {cmsData?.heroSubcopy ||
                 "Bird Hills Tech is a modern technology, creative, and digital growth firm. We engineer digital assets that command commercial authority and generate real business revenue worldwide."}
             </p>
@@ -231,7 +231,7 @@ export default async function AboutPage() {
               <div className="text-xs font-bold tracking-widest text-[#C59B27] uppercase">
                 {philosophySec?.eyebrow || "OUR PHILOSOPHY"}
               </div>
-              <blockquote className="text-2xl sm:text-3xl font-bold text-[#070B14] leading-snug border-l-4 border-[#C59B27] pl-6 italic">
+              <blockquote className="text-2xl sm:text-3xl font-bold text-[#080808] leading-snug border-l-4 border-[#C59B27] pl-6 italic">
                 &ldquo;{philosophySec?.headline || "Technology should not simply exist. It should create commercial momentum for the business behind it."}&rdquo;
               </blockquote>
               <p className="text-base text-[#667085] leading-relaxed">
@@ -244,7 +244,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-slate-900 border border-slate-200">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-[#0D0D0D] border border-slate-200">
                 <Image
                   src={philosophySec?.image || "/images/generated/hero_software_squad.jpg"}
                   alt={philosophySec?.imageAlt || "Bird Hills Tech engineering and creative leadership team collaborating on enterprise digital platforms"}
@@ -252,12 +252,12 @@ export default async function AboutPage() {
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-white/95 backdrop-blur-md shadow-lg border border-[#C59B27]/30 text-left">
                   <div className="text-xs font-bold uppercase tracking-wider text-[#C59B27]">
                     LEADERSHIP &amp; ENGINEERING
                   </div>
-                  <div className="text-sm font-extrabold text-[#070B14]">
+                  <div className="text-sm font-extrabold text-[#080808]">
                     Integrated Tech, Creative &amp; Growth Squads
                   </div>
                   <div className="text-xs text-[#667085] mt-0.5">
@@ -278,7 +278,7 @@ export default async function AboutPage() {
             <span className="text-xs font-bold tracking-wider uppercase text-[#C59B27]">
               THE THREE CORNERSTONES
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#070B14] tracking-tight mt-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#080808] tracking-tight mt-2">
               Technology × Creative × Growth
             </h2>
             <p className="text-base text-[#667085] mt-3">
@@ -296,12 +296,12 @@ export default async function AboutPage() {
                   <div className="w-12 h-12 rounded-2xl bg-[#C59B27]/10 text-[#C59B27] font-bold text-lg flex items-center justify-center mb-6">
                     {c.domain.charAt(0)}
                   </div>
-                  <h3 className="text-2xl font-bold text-[#070B14] mb-2">{c.domain}</h3>
+                  <h3 className="text-2xl font-bold text-[#080808] mb-2">{c.domain}</h3>
                   <p className="text-xs text-[#667085] leading-relaxed mb-6">{c.focus}</p>
 
                   <div className="space-y-2.5 pt-4 border-t border-slate-100">
                     {c.items.map((item) => (
-                      <div key={item} className="flex items-start gap-2 text-xs text-[#070B14]">
+                      <div key={item} className="flex items-start gap-2 text-xs text-[#080808]">
                         <CheckCircle2 size={13} className="text-[#C59B27] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </div>
@@ -315,7 +315,7 @@ export default async function AboutPage() {
       </section>
 
       {/* 4. ENGINEERING STANDARDS & SECURITY GUARANTEES (NEW) */}
-      <section className="py-24 bg-[#0B1730] text-white border-t border-white/10">
+      <section className="py-24 bg-[#12100B] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#D4AF37] uppercase bg-[#C59B27]/15 border border-[#C59B27]/30 mb-4">
@@ -325,7 +325,7 @@ export default async function AboutPage() {
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Rigorous Standards for Mission-Critical Operations
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+            <p className="text-sm sm:text-base text-neutral-300 mt-3 leading-relaxed">
               We eliminate technical debt before it starts with uncompromising performance budgets, regional security standards, and zero proprietary lock-in.
             </p>
           </div>
@@ -343,7 +343,7 @@ export default async function AboutPage() {
                       <Icon size={22} />
                     </div>
                     <h3 className="text-lg font-bold text-white mb-2">{g.title}</h3>
-                    <p className="text-xs text-slate-300 leading-relaxed">{g.desc}</p>
+                    <p className="text-xs text-neutral-300 leading-relaxed">{g.desc}</p>
                   </div>
                 </div>
               );
@@ -359,7 +359,7 @@ export default async function AboutPage() {
             <span className="text-xs font-bold tracking-wider uppercase text-[#C59B27]">
               OUR JOURNEY & TRAJECTORY
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#070B14] tracking-tight mt-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#080808] tracking-tight mt-2">
               Milestones of Growth &amp; Innovation
             </h2>
           </div>
@@ -372,7 +372,7 @@ export default async function AboutPage() {
                   <span className="inline-block px-3 py-1 rounded-full text-xs font-bold font-mono bg-[#C59B27]/15 text-[#B38728] mb-2">
                     {m.year}
                   </span>
-                  <h3 className="text-lg font-bold text-[#070B14]">{m.title}</h3>
+                  <h3 className="text-lg font-bold text-[#080808]">{m.title}</h3>
                   <p className="text-xs sm:text-sm text-[#667085] mt-1.5 leading-relaxed">
                     {m.desc}
                   </p>
@@ -390,7 +390,7 @@ export default async function AboutPage() {
             <span className="text-xs font-bold tracking-wider uppercase text-[#C59B27]">
               INSIDE BIRD HILLS TECH
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#070B14] tracking-tight mt-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#080808] tracking-tight mt-2">
               Our Studio &amp; Engineering Practice
             </h2>
           </div>
@@ -399,7 +399,7 @@ export default async function AboutPage() {
             {studioImages.map((s) => (
               <div
                 key={s.title}
-                className="group relative aspect-square rounded-2xl overflow-hidden shadow-sm border border-[#E4E7EC] bg-slate-900"
+                className="group relative aspect-square rounded-2xl overflow-hidden shadow-sm border border-[#E4E7EC] bg-[#0D0D0D]"
               >
                 <Image
                   src={s.image}
@@ -408,7 +408,7 @@ export default async function AboutPage() {
                   sizes="(max-width: 768px) 100vw, 25vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/90 via-[#070B14]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-[#080808]/30 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">
                   <div className="text-xs font-bold text-white">{s.title}</div>
                 </div>
@@ -431,7 +431,7 @@ export default async function AboutPage() {
       {/* 8. GLOBAL STRATEGIC ENGAGEMENTS */}
       <section className="py-20 bg-white border-t border-[#E4E7EC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 rounded-3xl bg-[#070B14] border border-[#C59B27]/25 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
+          <div className="p-8 sm:p-12 rounded-3xl bg-[#080808] border border-[#C59B27]/25 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
             <div className="space-y-3">
               <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
                 STRATEGIC CONSULTATIONS &amp; BRIEFINGS
@@ -439,7 +439,7 @@ export default async function AboutPage() {
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
                 Schedule an Executive Consultation or Briefing
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+              <p className="text-xs sm:text-sm text-neutral-300 max-w-xl">
                 Connect with our directors for a strategic project discovery session. We welcome meetings with founders, CXOs, and directors worldwide.
               </p>
             </div>

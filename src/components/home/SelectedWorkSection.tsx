@@ -21,7 +21,7 @@ interface SelectedWorkProps {
 
 export function SelectedWorkSection({ projects }: SelectedWorkProps) {
   return (
-    <section className="py-24 bg-[#F7F9FC] border-t border-[#E4E7EC]">
+    <section className="py-24 bg-[#FAF8F5] border-t border-[#E4E7EC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
@@ -29,7 +29,7 @@ export function SelectedWorkSection({ projects }: SelectedWorkProps) {
             <div className="text-xs font-bold tracking-widest text-[#C59B27] uppercase mb-3">
               SELECTED WORK
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070B14] tracking-tight leading-tight mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#080808] tracking-tight leading-tight mb-4">
               Real projects.
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728]">Real impact.</span>
             </h2>
@@ -40,7 +40,7 @@ export function SelectedWorkSection({ projects }: SelectedWorkProps) {
           <div>
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#E4E7EC] hover:border-[#C59B27]/40 text-sm font-semibold text-[#101828] hover:text-[#C59B27] shadow-2xs transition-all group"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#E4E7EC] hover:border-[#C59B27]/40 text-sm font-semibold text-[#141414] hover:text-[#C59B27] shadow-2xs transition-all group"
             >
               View All Work & Case Studies
               <ArrowRight
@@ -76,7 +76,7 @@ export function SelectedWorkSection({ projects }: SelectedWorkProps) {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-md text-[11px] font-bold text-[#070B14] tracking-wider uppercase border border-slate-200">
+                    <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-md text-[11px] font-bold text-[#080808] tracking-wider uppercase border border-slate-200">
                       {project.industry}
                     </div>
                   </div>
@@ -95,7 +95,7 @@ export function SelectedWorkSection({ projects }: SelectedWorkProps) {
                       ))}
                     </div>
 
-                    <h3 className="text-xl font-bold text-[#070B14] group-hover:text-[#C59B27] transition-colors mb-2 leading-snug">
+                    <h3 className="text-xl font-bold text-[#080808] group-hover:text-[#C59B27] transition-colors mb-2 leading-snug">
                       <Link href={`/work/${project.slug}`}>{project.title}</Link>
                     </h3>
 
@@ -103,7 +103,7 @@ export function SelectedWorkSection({ projects }: SelectedWorkProps) {
                       {project.shortDesc}
                     </p>
 
-                    <div className="text-xs text-slate-400 font-medium">
+                    <div className="text-xs text-neutral-400 font-medium">
                       Client: {project.client}
                     </div>
                   </div>
@@ -113,7 +113,7 @@ export function SelectedWorkSection({ projects }: SelectedWorkProps) {
                 <div className="p-6 pt-0 border-t border-slate-100 mt-2">
                   <Link
                     href={`/work/${project.slug}`}
-                    className="pt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#070B14] group-hover:text-[#C59B27] transition-colors"
+                    className="pt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#080808] group-hover:text-[#C59B27] transition-colors"
                   >
                     View Case Study
                     <ExternalLink size={13} />

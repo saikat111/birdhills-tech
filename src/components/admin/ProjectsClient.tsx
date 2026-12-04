@@ -215,13 +215,13 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
       {/* Top bar */}
       <div className="bg-white p-4 rounded-2xl border border-[#E4E7EC] shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div className="relative flex-1 max-w-md">
-          <Search size={16} className="absolute left-3.5 top-3 text-slate-400" />
+          <Search size={16} className="absolute left-3.5 top-3 text-neutral-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search projects by title, client, category..."
-            className="w-full text-xs bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl pl-10 pr-4 py-2.5 text-[#101828] focus:outline-none focus:border-[#C59B27]"
+            className="w-full text-xs bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl pl-10 pr-4 py-2.5 text-[#141414] focus:outline-none focus:border-[#C59B27]"
           />
         </div>
 
@@ -252,7 +252,7 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
                   className="object-cover"
                 />
                 <div className="absolute top-2 left-2 flex items-center gap-1">
-                  <span className="bg-white/95 px-2 py-0.5 rounded text-[10px] font-bold text-[#070B14]">
+                  <span className="bg-white/95 px-2 py-0.5 rounded text-[10px] font-bold text-[#080808]">
                     {p.category}
                   </span>
                   {p.featured && (
@@ -265,7 +265,7 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
 
               <div className="p-5 space-y-2">
                 <div className="text-[11px] text-[#C59B27] font-semibold">{p.client}</div>
-                <h3 className="text-base font-bold text-[#070B14] leading-snug">
+                <h3 className="text-base font-bold text-[#080808] leading-snug">
                   <a
                     href={`/work/${p.slug}`}
                     target="_blank"
@@ -273,7 +273,7 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
                     className="hover:underline flex items-center gap-1"
                   >
                     {p.title}
-                    <ExternalLink size={12} className="text-slate-400" />
+                    <ExternalLink size={12} className="text-neutral-400" />
                   </a>
                 </h3>
                 <p className="text-xs text-[#667085] line-clamp-2 leading-relaxed">
@@ -282,14 +282,14 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
               </div>
             </div>
 
-            <div className="p-4 bg-[#F7F9FC] border-t border-slate-100 flex items-center justify-between">
+            <div className="p-4 bg-[#FAF8F5] border-t border-slate-100 flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => toggleFeatured(p)}
                 className={`text-[11px] font-semibold px-2 py-1 rounded transition-colors flex items-center gap-1 ${
                   p.featured
                     ? "text-amber-700 bg-amber-50"
-                    : "text-slate-400 hover:text-slate-600"
+                    : "text-neutral-400 hover:text-slate-600"
                 }`}
               >
                 <Star size={12} className={p.featured ? "fill-amber-500" : ""} />
@@ -300,7 +300,7 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
                 <button
                   type="button"
                   onClick={() => openEditModal(p)}
-                  className="p-1.5 text-slate-400 hover:text-[#C59B27] rounded-lg"
+                  className="p-1.5 text-neutral-400 hover:text-[#C59B27] rounded-lg"
                   title="Edit"
                 >
                   <Edit2 size={15} />
@@ -308,7 +308,7 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
                 <button
                   type="button"
                   onClick={() => handleDelete(p.id)}
-                  className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg"
+                  className="p-1.5 text-neutral-400 hover:text-rose-600 rounded-lg"
                   title="Delete"
                 >
                   <Trash2 size={15} />
@@ -324,13 +324,13 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-2xs animate-in fade-in">
           <div className="bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] shadow-2xl border border-[#E4E7EC] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-[#070B14]">
+              <h3 className="text-lg font-bold text-[#080808]">
                 {editingProject ? "Edit Case Study" : "Add New Case Study"}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700"
+                className="p-1 rounded-lg text-neutral-400 hover:text-slate-700"
               >
                 <X size={18} />
               </button>
@@ -339,7 +339,7 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
             <form onSubmit={handleSave} className="p-6 overflow-y-auto space-y-4 flex-1 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-bold text-[#070B14] uppercase">Project Title</label>
+                  <label className="font-bold text-[#080808] uppercase">Project Title</label>
                   <input
                     type="text"
                     required
@@ -354,47 +354,47 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
                           : form.slug,
                       });
                     }}
-                    className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-bold text-[#070B14] uppercase">Slug</label>
+                  <label className="font-bold text-[#080808] uppercase">Slug</label>
                   <input
                     type="text"
                     required
                     value={form.slug}
                     onChange={(e) => setForm({ ...form, slug: e.target.value })}
-                    className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="font-bold text-[#070B14] uppercase">Client Name</label>
+                  <label className="font-bold text-[#080808] uppercase">Client Name</label>
                   <input
                     type="text"
                     required
                     value={form.client}
                     onChange={(e) => setForm({ ...form, client: e.target.value })}
-                    className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-bold text-[#070B14] uppercase">Industry</label>
+                  <label className="font-bold text-[#080808] uppercase">Industry</label>
                   <input
                     type="text"
                     value={form.industry}
                     onChange={(e) => setForm({ ...form, industry: e.target.value })}
-                    className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-bold text-[#070B14] uppercase">Category</label>
+                  <label className="font-bold text-[#080808] uppercase">Category</label>
                   <select
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   >
                     <option value="Web">Web</option>
                     <option value="E-commerce">E-commerce</option>
@@ -407,14 +407,14 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-[#070B14] uppercase">Cover Image URL</label>
+                <label className="font-bold text-[#080808] uppercase">Cover Image URL</label>
                 <div className="flex gap-3 items-center">
                   <input
                     type="text"
                     required
                     value={form.coverImage}
                     onChange={(e) => setForm({ ...form, coverImage: e.target.value })}
-                    className="flex-1 bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                    className="flex-1 bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                   />
                   {form.coverImage && (
                     <img
@@ -427,82 +427,82 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-[#070B14] uppercase">Short Description (Cards)</label>
+                <label className="font-bold text-[#080808] uppercase">Short Description (Cards)</label>
                 <input
                   type="text"
                   required
                   value={form.shortDesc}
                   onChange={(e) => setForm({ ...form, shortDesc: e.target.value })}
-                  className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#101828]"
+                  className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2 text-[#141414]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-[#070B14] uppercase">Full Overview</label>
+                <label className="font-bold text-[#080808] uppercase">Full Overview</label>
                 <textarea
                   rows={2}
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl p-3 text-[#101828]"
+                  className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl p-3 text-[#141414]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="font-bold text-[#070B14] uppercase">01. Challenge</label>
+                  <label className="font-bold text-[#080808] uppercase">01. Challenge</label>
                   <textarea
                     rows={2}
                     value={form.challenge}
                     onChange={(e) => setForm({ ...form, challenge: e.target.value })}
-                    className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl p-3 text-[#101828]"
+                    className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl p-3 text-[#141414]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-bold text-[#070B14] uppercase">02. Approach</label>
+                  <label className="font-bold text-[#080808] uppercase">02. Approach</label>
                   <textarea
                     rows={2}
                     value={form.approach}
                     onChange={(e) => setForm({ ...form, approach: e.target.value })}
-                    className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl p-3 text-[#101828]"
+                    className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl p-3 text-[#141414]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-bold text-[#070B14] uppercase">03. Solution</label>
+                  <label className="font-bold text-[#080808] uppercase">03. Solution</label>
                   <textarea
                     rows={2}
                     value={form.solution}
                     onChange={(e) => setForm({ ...form, solution: e.target.value })}
-                    className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl p-3 text-[#101828]"
+                    className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl p-3 text-[#141414]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-bold text-[#070B14] uppercase">04. Results & Metrics</label>
+                  <label className="font-bold text-[#080808] uppercase">04. Results & Metrics</label>
                   <textarea
                     rows={2}
                     value={form.results}
                     onChange={(e) => setForm({ ...form, results: e.target.value })}
-                    className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl p-3 text-[#101828]"
+                    className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl p-3 text-[#141414]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="font-bold text-[#070B14] uppercase">Services (One per line)</label>
+                  <label className="font-bold text-[#080808] uppercase">Services (One per line)</label>
                   <textarea
                     rows={2}
                     value={form.servicesRaw}
                     onChange={(e) => setForm({ ...form, servicesRaw: e.target.value })}
-                    className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl p-3 text-[#101828]"
+                    className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl p-3 text-[#141414]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-bold text-[#070B14] uppercase">Tech Stack (Comma separated)</label>
+                  <label className="font-bold text-[#080808] uppercase">Tech Stack (Comma separated)</label>
                   <textarea
                     rows={2}
                     value={form.techRaw}
                     onChange={(e) => setForm({ ...form, techRaw: e.target.value })}
-                    className="w-full bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl p-3 text-[#101828]"
+                    className="w-full bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl p-3 text-[#141414]"
                   />
                 </div>
               </div>

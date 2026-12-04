@@ -137,7 +137,7 @@ export default function DomainsPage() {
   return (
     <div className="flex flex-col min-h-screen pt-24">
       {/* 1. HERO SECTION WITH LIVE DOMAIN CHECKER */}
-      <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
+      <section className="relative py-24 md:py-32 bg-[#080808] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/generated/sub_domain_dns.jpg"
@@ -147,8 +147,8 @@ export default function DomainsPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/85 to-[#070B14]/50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-transparent to-[#070B14]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/85 to-[#080808]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-transparent to-[#080808]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -160,7 +160,7 @@ export default function DomainsPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
               Secure Your Corporate Identity with the Perfect Domain.
             </h1>
-            <p className="text-lg text-slate-300 leading-relaxed font-normal">
+            <p className="text-lg text-neutral-300 leading-relaxed font-normal">
               Premium international TLDs, instant DNS propagation, free WHOIS privacy, and zero hidden renewal markups.
             </p>
           </div>
@@ -177,7 +177,7 @@ export default function DomainsPage() {
             <span className="text-xs font-bold tracking-wider uppercase text-[#C59B27]">
               TRANSPARENT TLD PRICING IN USD ($)
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#070B14] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#080808] tracking-tight">
               Honest Domain Pricing with Zero Markup Traps
             </h2>
             <p className="text-sm text-[#667085]">
@@ -202,7 +202,7 @@ export default function DomainsPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-2xl font-black text-[#070B14]">{tld.extension}</span>
+                      <span className="text-2xl font-black text-[#080808]">{tld.extension}</span>
                       {tld.badge && (
                         <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-md bg-[#C59B27]/15 text-[#B38728]">
                           {tld.badge}
@@ -216,8 +216,8 @@ export default function DomainsPage() {
 
                   <div className="pt-4 border-t border-slate-200/80 flex items-center justify-between">
                     <div>
-                      <div className="text-2xl font-black text-[#070B14]">{tld.price}</div>
-                      <span className="text-[10px] text-slate-400 font-medium">{tld.period}</span>
+                      <div className="text-2xl font-black text-[#080808]">{tld.price}</div>
+                      <span className="text-[10px] text-neutral-400 font-medium">{tld.period}</span>
                     </div>
 
                     <a
@@ -244,7 +244,7 @@ export default function DomainsPage() {
             <span className="text-xs font-bold tracking-wider uppercase text-[#C59B27]">
               ENTERPRISE DOMAIN MANAGEMENT
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#070B14] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#080808] tracking-tight">
               Everything Included With Every Domain Name
             </h2>
             <p className="text-sm text-[#667085]">
@@ -263,7 +263,7 @@ export default function DomainsPage() {
                   <div className="w-12 h-12 rounded-2xl bg-[#C59B27]/10 flex items-center justify-center text-[#C59B27]">
                     <Icon size={22} />
                   </div>
-                  <h3 className="text-base font-extrabold text-[#070B14]">{f.title}</h3>
+                  <h3 className="text-base font-extrabold text-[#080808]">{f.title}</h3>
                   <p className="text-xs text-[#667085] leading-relaxed">{f.desc}</p>
                 </div>
               );
@@ -276,7 +276,7 @@ export default function DomainsPage() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E4E7EC] shadow-2xl bg-slate-900">
+            <div className="lg:col-span-6 relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E4E7EC] shadow-2xl bg-[#0D0D0D]">
               <Image
                 src="/images/generated/page_domains_network.jpg"
                 alt="Global Anycast DNS Mesh and Sovereign Domain Infrastructure"
@@ -284,12 +284,12 @@ export default function DomainsPage() {
                 sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 bg-[#070B14]/90 backdrop-blur-md p-4 rounded-xl border border-white/10">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/80 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 bg-[#080808]/90 backdrop-blur-md p-4 rounded-xl border border-white/10">
                 <div className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
                   ANYCAST DNS PROPAGATION MESH
                 </div>
-                <div className="text-xs text-slate-300">
+                <div className="text-xs text-neutral-300">
                   Distributed root nameservers across Europe, North America, Middle East, and Asia Pacific.
                 </div>
               </div>
@@ -299,7 +299,7 @@ export default function DomainsPage() {
               <span className="text-xs font-bold tracking-widest uppercase text-[#C59B27]">
                 EDGE RESOLUTION PERFORMANCE
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#070B14] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#080808] tracking-tight">
                 Sub-Millisecond Query Resolution Standard
               </h2>
               <p className="text-sm sm:text-base text-[#667085] leading-relaxed">
@@ -308,11 +308,11 @@ export default function DomainsPage() {
 
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E4E7EC]">
-                  <div className="text-xl font-black text-[#070B14]">&lt; 10ms</div>
+                  <div className="text-xl font-black text-[#080808]">&lt; 10ms</div>
                   <div className="text-xs text-[#667085] mt-1 font-medium">Global DNS Lookup Latency</div>
                 </div>
                 <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E4E7EC]">
-                  <div className="text-xl font-black text-[#070B14]">100%</div>
+                  <div className="text-xl font-black text-[#080808]">100%</div>
                   <div className="text-xs text-[#667085] mt-1 font-medium">Anycast DNS Uptime Guarantee</div>
                 </div>
               </div>
@@ -322,7 +322,7 @@ export default function DomainsPage() {
       </section>
 
       {/* 4. DOMAIN TRANSFER & CONSOLIDATION SECTION */}
-      <section className="py-20 bg-gradient-to-br from-[#070B14] via-[#0F1420] to-[#070B14] border-t border-[#C59B27]/25 text-white" id="transfer">
+      <section className="py-20 bg-gradient-to-br from-[#080808] via-[#0F1420] to-[#080808] border-t border-[#C59B27]/25 text-white" id="transfer">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
@@ -332,25 +332,25 @@ export default function DomainsPage() {
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
                 Transfer Your Existing Domains with Zero Interruption.
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
                 Consolidate your domains and cloud hosting under a single authoritative technology partner. Every domain transfer includes an automatic 1-year renewal extension and dedicated technical oversight.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#C59B27]/30 transition-colors">
                   <div className="text-lg font-bold text-white">01. Unlock</div>
-                  <p className="text-[11px] text-slate-300 mt-1">
+                  <p className="text-[11px] text-neutral-300 mt-1">
                     Disable registrar lock at your current provider
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#C59B27]/30 transition-colors">
                   <div className="text-lg font-bold text-white">02. Auth Code</div>
-                  <p className="text-[11px] text-slate-300 mt-1">
+                  <p className="text-[11px] text-neutral-300 mt-1">
                     Copy your domain EPP or Authorization key
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#C59B27]/30 transition-colors">
                   <div className="text-lg font-bold text-white">03. Renew +1 Yr</div>
-                  <p className="text-[11px] text-slate-300 mt-1">
+                  <p className="text-[11px] text-neutral-300 mt-1">
                     We complete transfer with full year added
                   </p>
                 </div>
@@ -359,7 +359,7 @@ export default function DomainsPage() {
 
             <div className="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 space-y-6">
               <h3 className="text-xl font-bold text-white">Transfer Your Corporate Portfolio</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-neutral-300 leading-relaxed">
                 Managing multiple domains across GoDaddy, Namecheap, or Google Domains? Let our registrar squad manage your transfer smoothly.
               </p>
               <div className="space-y-3">
@@ -374,7 +374,7 @@ export default function DomainsPage() {
                 </a>
                 <Link
                   href="/hosting"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-white text-[#070B14] hover:bg-slate-100 text-xs font-bold transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-white text-[#080808] hover:bg-slate-100 text-xs font-bold transition-all"
                 >
                   <Server size={14} />
                   <span>Pair with Cloud Hosting Plans</span>

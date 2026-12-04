@@ -116,7 +116,7 @@ export function WordPressVisualEditor({
   };
 
   const handleInsertCtaBlock = () => {
-    const ctaHtml = `<div style="margin:24px 0;padding:24px;border-radius:18px;background:#070B14;color:#ffffff;border:1px solid rgba(197,155,39,0.45);"><p style="font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#D4AF37;margin:0 0 8px 0;">EXCLUSIVE OFFER</p><h3 style="font-size:20px;font-weight:800;color:#ffffff;margin:0 0 8px 0;">Ready to Launch Your Project?</h3><p style="font-size:14px;color:#cbd5e1;margin:0 0 14px 0;">Connect directly with our senior team on WhatsApp or schedule a free strategy call.</p><p style="margin:0;"><a href="/contact" style="display:inline-block;padding:10px 18px;border-radius:10px;background:#D4AF37;color:#070B14;font-weight:800;font-size:13px;text-decoration:none;">Get Started Today →</a></p></div><p><br/></p>`;
+    const ctaHtml = `<div style="margin:24px 0;padding:24px;border-radius:18px;background:#080808;color:#ffffff;border:1px solid rgba(197,155,39,0.45);"><p style="font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#D4AF37;margin:0 0 8px 0;">EXCLUSIVE OFFER</p><h3 style="font-size:20px;font-weight:800;color:#ffffff;margin:0 0 8px 0;">Ready to Launch Your Project?</h3><p style="font-size:14px;color:#cbd5e1;margin:0 0 14px 0;">Connect directly with our senior team on WhatsApp or schedule a free strategy call.</p><p style="margin:0;"><a href="/contact" style="display:inline-block;padding:10px 18px;border-radius:10px;background:#D4AF37;color:#080808;font-weight:800;font-size:13px;text-decoration:none;">Get Started Today →</a></p></div><p><br/></p>`;
     insertHtmlAtCursor(ctaHtml);
   };
 
@@ -134,7 +134,7 @@ export function WordPressVisualEditor({
               saveSelection();
               setIsMediaOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#FAF8F5] border border-[#C59B27]/40 text-xs font-extrabold text-[#070B14] shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#FAF8F5] border border-[#C59B27]/40 text-xs font-extrabold text-[#080808] shadow-2xs transition-colors cursor-pointer"
           >
             <ImageIcon size={14} className="text-[#C59B27]" />
             <span>Add Media / Upload Image</span>
@@ -146,7 +146,7 @@ export function WordPressVisualEditor({
               saveSelection();
               handleInsertCtaBlock();
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#FAF8F5] border border-[#E4E7EC] text-xs font-bold text-[#070B14] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#FAF8F5] border border-[#E4E7EC] text-xs font-bold text-[#080808] transition-colors cursor-pointer"
           >
             <Plus size={13} className="text-[#C59B27]" />
             <span>Insert CTA Block</span>
@@ -159,7 +159,7 @@ export function WordPressVisualEditor({
             type="button"
             onClick={() => setMode("visual")}
             className={`inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
-              mode === "visual" ? "bg-white text-[#070B14] shadow-2xs" : "text-slate-600"
+              mode === "visual" ? "bg-white text-[#080808] shadow-2xs" : "text-slate-600"
             }`}
           >
             <Eye size={12} />
@@ -169,7 +169,7 @@ export function WordPressVisualEditor({
             type="button"
             onClick={() => setMode("code")}
             className={`inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
-              mode === "code" ? "bg-white text-[#070B14] shadow-2xs" : "text-slate-600"
+              mode === "code" ? "bg-white text-[#080808] shadow-2xs" : "text-slate-600"
             }`}
           >
             <Code size={12} />
@@ -188,7 +188,7 @@ export function WordPressVisualEditor({
               e.target.value = "p";
             }}
             defaultValue="p"
-            className="px-2 py-1 rounded-lg border border-[#E4E7EC] text-xs font-semibold text-[#070B14] bg-[#F8FAFC] focus:outline-none mr-1 cursor-pointer"
+            className="px-2 py-1 rounded-lg border border-[#E4E7EC] text-xs font-semibold text-[#080808] bg-[#F8FAFC] focus:outline-none mr-1 cursor-pointer"
           >
             <option value="p">Paragraph</option>
             <option value="h2">Heading 2 (H2)</option>
@@ -214,7 +214,7 @@ export function WordPressVisualEditor({
                   saveSelection();
                   exec(btn.cmd);
                 }}
-                className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-[#070B14] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-[#080808] transition-colors cursor-pointer"
               >
                 <Icon size={15} />
               </button>
@@ -239,7 +239,7 @@ export function WordPressVisualEditor({
                   saveSelection();
                   exec(btn.cmd, btn.val);
                 }}
-                className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-[#070B14] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-[#080808] transition-colors cursor-pointer"
               >
                 <Icon size={15} />
               </button>
@@ -264,7 +264,7 @@ export function WordPressVisualEditor({
                   saveSelection();
                   exec(btn.cmd);
                 }}
-                className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-[#070B14] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-[#080808] transition-colors cursor-pointer"
               >
                 <Icon size={15} />
               </button>
@@ -295,7 +295,7 @@ export function WordPressVisualEditor({
               saveSelection();
               setLinkPopoverOpen(!linkPopoverOpen);
             }}
-            className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-[#070B14] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-[#080808] transition-colors cursor-pointer"
           >
             <Link2 size={15} />
           </button>
@@ -341,7 +341,7 @@ export function WordPressVisualEditor({
           {/* Link Popover */}
           {linkPopoverOpen && (
             <div className="absolute top-full left-3 mt-1 z-30 bg-white border border-[#C59B27]/40 rounded-xl shadow-xl p-3 w-72 space-y-2">
-              <div className="text-[11px] font-bold text-[#070B14]">Insert Link</div>
+              <div className="text-[11px] font-bold text-[#080808]">Insert Link</div>
               <input
                 type="text"
                 value={linkUrl}
@@ -390,21 +390,21 @@ export function WordPressVisualEditor({
           }}
           data-placeholder={placeholder}
           style={{ minHeight }}
-          className="p-5 sm:p-6 text-sm text-[#0B0F19] leading-relaxed focus:outline-none prose prose-slate max-w-none [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:mt-5 [&_h2]:mb-2 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-4 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_blockquote]:border-l-4 [&_blockquote]:border-[#C59B27] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_a]:text-[#C59B27] [&_a]:underline empty:before:content-[attr(data-placeholder)] empty:before:text-slate-400"
+          className="p-5 sm:p-6 text-sm text-[#0D0D0D] leading-relaxed focus:outline-none prose prose-slate max-w-none [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:mt-5 [&_h2]:mb-2 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-4 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_blockquote]:border-l-4 [&_blockquote]:border-[#C59B27] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_a]:text-[#C59B27] [&_a]:underline empty:before:content-[attr(data-placeholder)] empty:before:text-neutral-400"
         />
       ) : (
         <textarea
           value={value}
           onChange={(e) => onChange(e.target.value)}
           style={{ minHeight }}
-          className="w-full p-5 font-mono text-xs bg-[#070B14] text-emerald-300 focus:outline-none leading-relaxed"
+          className="w-full p-5 font-mono text-xs bg-[#080808] text-emerald-300 focus:outline-none leading-relaxed"
           placeholder="<h2>Custom HTML Content</h2>..."
         />
       )}
 
       {/* Footer Status Bar */}
       <div className="px-4 py-2 bg-[#F8FAFC] border-t border-[#E4E7EC] flex items-center justify-between text-[11px] text-slate-500">
-        <span>Word count: <strong className="text-[#070B14]">{wordCount}</strong></span>
+        <span>Word count: <strong className="text-[#080808]">{wordCount}</strong></span>
         <span>Visual WYSIWYG · Drag &amp; Drop Image Support Ready</span>
       </div>
 

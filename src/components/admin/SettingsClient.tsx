@@ -125,7 +125,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4E7EC]">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#070B14]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#080808]">
             System & Site Settings
           </h1>
           <p className="text-xs sm:text-sm text-[#667085] mt-1">
@@ -156,7 +156,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2 ${
             activeTab === "seo"
               ? "border-[#C59B27] text-[#C59B27]"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              : "border-transparent text-slate-500 hover:text-neutral-800"
           }`}
         >
           <Search size={15} />
@@ -169,7 +169,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2 ${
             activeTab === "general"
               ? "border-[#C59B27] text-[#C59B27]"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              : "border-transparent text-slate-500 hover:text-neutral-800"
           }`}
         >
           <Building2 size={15} />
@@ -182,7 +182,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2 ${
             activeTab === "social"
               ? "border-[#C59B27] text-[#C59B27]"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              : "border-transparent text-slate-500 hover:text-neutral-800"
           }`}
         >
           <Globe size={15} />
@@ -195,7 +195,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2 ${
             activeTab === "ai"
               ? "border-[#C59B27] text-[#C59B27]"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              : "border-transparent text-slate-500 hover:text-neutral-800"
           }`}
         >
           <Bot size={15} />
@@ -208,7 +208,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2 ${
             activeTab === "notifications"
               ? "border-[#C59B27] text-[#C59B27]"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              : "border-transparent text-slate-500 hover:text-neutral-800"
           }`}
         >
           <Mail size={15} />
@@ -222,7 +222,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div>
-                <h3 className="text-sm font-bold text-[#070B14] uppercase tracking-wider">
+                <h3 className="text-sm font-bold text-[#080808] uppercase tracking-wider">
                   Site Title &amp; Global Meta Description
                 </h3>
                 <p className="text-xs text-[#667085] mt-0.5">
@@ -240,7 +240,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                 <label className="block text-xs font-bold text-slate-700">
                   Global Site Title (Browser Tab &amp; Primary Google Search Title)
                 </label>
-                <span className={`text-[11px] font-mono ${form.site_title.length > 65 ? "text-amber-600 font-bold" : "text-slate-400"}`}>
+                <span className={`text-[11px] font-mono ${form.site_title.length > 65 ? "text-amber-600 font-bold" : "text-neutral-400"}`}>
                   {form.site_title.length} characters (recommended: 50–65)
                 </span>
               </div>
@@ -249,9 +249,9 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                 value={form.site_title}
                 onChange={(e) => handleChange("site_title", e.target.value)}
                 placeholder="Bird Hills Tech | Digital Marketing & Web Development Agency"
-                className="w-full px-3.5 py-2.5 border border-[#E4E7EC] rounded-xl text-xs sm:text-sm text-[#070B14] focus:border-[#C59B27] focus:outline-none font-medium"
+                className="w-full px-3.5 py-2.5 border border-[#E4E7EC] rounded-xl text-xs sm:text-sm text-[#080808] focus:border-[#C59B27] focus:outline-none font-medium"
               />
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] text-neutral-400 mt-1">
                 Appears in browser tabs and as the main blue headline on Google search engine results.
               </p>
             </div>
@@ -262,7 +262,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                 <label className="block text-xs font-bold text-slate-700">
                   Global Meta Description (Search Snippet &amp; Social Share Previews)
                 </label>
-                <span className={`text-[11px] font-mono ${form.site_description.length > 165 ? "text-amber-600 font-bold" : "text-slate-400"}`}>
+                <span className={`text-[11px] font-mono ${form.site_description.length > 165 ? "text-amber-600 font-bold" : "text-neutral-400"}`}>
                   {form.site_description.length} characters (recommended: 120–160)
                 </span>
               </div>
@@ -271,9 +271,9 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                 value={form.site_description}
                 onChange={(e) => handleChange("site_description", e.target.value)}
                 placeholder="Bird Hills Tech delivers Digital Marketing, AI Business Automation, Web Development, Domain & Hosting Services for smarter, scalable business growth."
-                className="w-full px-3.5 py-2.5 border border-[#E4E7EC] rounded-xl text-xs sm:text-sm text-[#070B14] focus:border-[#C59B27] focus:outline-none leading-relaxed"
+                className="w-full px-3.5 py-2.5 border border-[#E4E7EC] rounded-xl text-xs sm:text-sm text-[#080808] focus:border-[#C59B27] focus:outline-none leading-relaxed"
               />
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] text-neutral-400 mt-1">
                 A concise description displayed below your title on Google search results and when links are shared on WhatsApp, LinkedIn, or Facebook.
               </p>
             </div>
@@ -288,13 +288,13 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                 value={form.site_keywords}
                 onChange={(e) => handleChange("site_keywords", e.target.value)}
                 placeholder="Web Development Company, Digital Marketing Agency, AI Business Automation, ..."
-                className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
               />
             </div>
 
             {/* Google Crawling / Indexing Control */}
             <div className="p-4 rounded-xl border border-slate-200 bg-[#FAF8F5] space-y-2">
-              <label className="block text-xs font-bold text-[#070B14]">
+              <label className="block text-xs font-bold text-[#080808]">
                 Search Engine Indexing &amp; Crawling Status
               </label>
               <p className="text-[11px] text-[#667085]">
@@ -351,7 +351,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
         {/* Tab 1: General */}
         {activeTab === "general" && (
           <div className="space-y-6">
-            <h3 className="text-sm font-bold text-[#070B14] uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-[#080808] uppercase tracking-wider">
               Corporate Headquarters & Identity
             </h3>
 
@@ -364,7 +364,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   type="text"
                   value={form.company_name}
                   onChange={(e) => handleChange("company_name", e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -376,7 +376,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   type="text"
                   value={form.tagline}
                   onChange={(e) => handleChange("tagline", e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
             </div>
@@ -389,9 +389,9 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                 type="text"
                 value={form.address}
                 onChange={(e) => handleChange("address", e.target.value)}
-                className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
               />
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] text-neutral-400 mt-1">
                 Standard: Global Operations & Technology Headquarters
               </p>
             </div>
@@ -405,7 +405,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   type="text"
                   value={form.phone}
                   onChange={(e) => handleChange("phone", e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -417,7 +417,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   type="text"
                   value={form.whatsapp}
                   onChange={(e) => handleChange("whatsapp", e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -429,7 +429,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   type="email"
                   value={form.email}
                   onChange={(e) => handleChange("email", e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
             </div>
@@ -443,7 +443,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   type="url"
                   value={form.website}
                   onChange={(e) => handleChange("website", e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -455,7 +455,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   type="text"
                   value={form.working_hours}
                   onChange={(e) => handleChange("working_hours", e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
             </div>
@@ -465,7 +465,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
         {/* Tab 2: Social */}
         {activeTab === "social" && (
           <div className="space-y-6">
-            <h3 className="text-sm font-bold text-[#070B14] uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-[#080808] uppercase tracking-wider">
               Social Profiles & Regional Channels
             </h3>
 
@@ -479,7 +479,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   value={form.linkedin_url}
                   onChange={(e) => handleChange("linkedin_url", e.target.value)}
                   placeholder="https://linkedin.com/company/..."
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -492,7 +492,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   value={form.twitter_url}
                   onChange={(e) => handleChange("twitter_url", e.target.value)}
                   placeholder="https://twitter.com/..."
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -505,7 +505,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   value={form.instagram_url}
                   onChange={(e) => handleChange("instagram_url", e.target.value)}
                   placeholder="https://instagram.com/..."
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -518,7 +518,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   value={form.github_url}
                   onChange={(e) => handleChange("github_url", e.target.value)}
                   placeholder="https://github.com/..."
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
             </div>
@@ -528,7 +528,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
         {/* Tab 3: AI Assistant */}
         {activeTab === "ai" && (
           <div className="space-y-6">
-            <h3 className="text-sm font-bold text-[#070B14] uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-[#080808] uppercase tracking-wider">
               Autonomous AI Chatbot Directives
             </h3>
 
@@ -541,7 +541,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                   type="text"
                   value={form.ai_bot_name}
                   onChange={(e) => handleChange("ai_bot_name", e.target.value)}
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
             </div>
@@ -554,7 +554,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                 rows={2}
                 value={form.ai_welcome_message}
                 onChange={(e) => handleChange("ai_welcome_message", e.target.value)}
-                className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
               />
             </div>
 
@@ -566,7 +566,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                 rows={4}
                 value={form.ai_qualification_notes}
                 onChange={(e) => handleChange("ai_qualification_notes", e.target.value)}
-                className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
               />
             </div>
           </div>
@@ -575,7 +575,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
         {/* Tab 4: Notifications */}
         {activeTab === "notifications" && (
           <div className="space-y-6">
-            <h3 className="text-sm font-bold text-[#070B14] uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-[#080808] uppercase tracking-wider">
               Administrative Notifications & Dispatch
             </h3>
 
@@ -587,9 +587,9 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
                 type="email"
                 value={form.lead_notification_email}
                 onChange={(e) => handleChange("lead_notification_email", e.target.value)}
-                className="w-full sm:w-96 px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                className="w-full sm:w-96 px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
               />
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] text-neutral-400 mt-1">
                 New contact form submissions and qualified AI chatbot leads will be dispatched here.
               </p>
             </div>

@@ -84,7 +84,7 @@ export default async function WorkPage() {
   return (
     <div className="flex flex-col min-h-screen pt-24">
       {/* 1. VISUAL HERO WITH GLOBAL CORPORATE ARCHITECTURE */}
-      <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
+      <section className="relative py-24 md:py-32 bg-[#080808] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src={cmsData?.heroImage || "/images/generated/page_work_hero.jpg"}
@@ -94,8 +94,8 @@ export default async function WorkPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/80 to-[#070B14]/50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-transparent to-[#070B14]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/80 to-[#080808]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-transparent to-[#080808]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -111,7 +111,7 @@ export default async function WorkPage() {
                 </>
               )}
             </h1>
-            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
+            <p className="text-lg sm:text-xl text-neutral-300 leading-relaxed font-normal">
               {cmsData?.heroSubcopy ||
                 "Explore selected digital experiences and custom platforms engineered across technology, creative brand architecture, and performance acquisition for ambitious global enterprises."}
             </p>
@@ -131,7 +131,7 @@ export default async function WorkPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {impactStats.map((s) => (
               <div key={s.label} className="p-4 border-l-2 border-[#C59B27] space-y-1">
-                <div className="text-3xl sm:text-4xl font-black text-[#070B14] tracking-tight">
+                <div className="text-3xl sm:text-4xl font-black text-[#080808] tracking-tight">
                   {s.value}
                 </div>
                 <div className="text-xs text-[#667085] leading-snug">{s.label}</div>
@@ -148,7 +148,7 @@ export default async function WorkPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-[#C59B27]">
               CASE STUDY ARCHIVE
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#070B14] mt-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#080808] mt-1">
               Featured Global Client Deployments
             </h2>
           </div>
@@ -164,7 +164,7 @@ export default async function WorkPage() {
             <span className="text-xs font-bold tracking-wider uppercase text-[#C59B27]">
               HOW WE DELIVER EXCELLENCE
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#070B14] tracking-tight mt-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#080808] tracking-tight mt-2">
               Our 4-Phase Delivery Framework
             </h2>
           </div>
@@ -172,7 +172,7 @@ export default async function WorkPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC] hover:border-[#C59B27]/40 shadow-sm transition-all space-y-2">
               <span className="text-xs font-mono font-bold text-[#C59B27]">PHASE 01</span>
-              <h3 className="text-base font-bold text-[#070B14]">Discovery & Architecture</h3>
+              <h3 className="text-base font-bold text-[#080808]">Discovery & Architecture</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Deep technical scope, database schema modeling, and interactive wireframing.
               </p>
@@ -180,7 +180,7 @@ export default async function WorkPage() {
 
             <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC] hover:border-[#C59B27]/40 shadow-sm transition-all space-y-2">
               <span className="text-xs font-mono font-bold text-[#C59B27]">PHASE 02</span>
-              <h3 className="text-base font-bold text-[#070B14]">Design & Prototyping</h3>
+              <h3 className="text-base font-bold text-[#080808]">Design & Prototyping</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Tokenized Figma design systems, WCAG accessibility, and high-fidelity clickable flows.
               </p>
@@ -188,7 +188,7 @@ export default async function WorkPage() {
 
             <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC] hover:border-[#C59B27]/40 shadow-sm transition-all space-y-2">
               <span className="text-xs font-mono font-bold text-[#C59B27]">PHASE 03</span>
-              <h3 className="text-base font-bold text-[#070B14]">Type-Safe Engineering</h3>
+              <h3 className="text-base font-bold text-[#080808]">Type-Safe Engineering</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Next.js, TypeScript, peak performance optimizations, and penetration security scans.
               </p>
@@ -196,7 +196,7 @@ export default async function WorkPage() {
 
             <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E4E7EC] hover:border-[#C59B27]/40 shadow-sm transition-all space-y-2">
               <span className="text-xs font-mono font-bold text-[#C59B27]">PHASE 04</span>
-              <h3 className="text-base font-bold text-[#070B14]">Deployment & Growth</h3>
+              <h3 className="text-base font-bold text-[#080808]">Deployment & Growth</h3>
               <p className="text-xs text-[#667085] leading-relaxed">
                 Zero-downtime launch, 90-day SLA warranty, and closed-loop B2B customer acquisition.
               </p>

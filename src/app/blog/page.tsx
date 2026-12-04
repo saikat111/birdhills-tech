@@ -51,7 +51,7 @@ export default async function BlogListingPage() {
   return (
     <div className="flex flex-col min-h-screen pt-24">
       {/* 1. VIBRANT HIGH-VISIBILITY HERO */}
-      <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
+      <section className="relative py-24 md:py-32 bg-[#080808] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/generated/sub_mktg_content.jpg"
@@ -61,8 +61,8 @@ export default async function BlogListingPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/80 to-[#070B14]/40" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-transparent to-[#070B14]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/80 to-[#080808]/40" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-transparent to-[#080808]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -87,7 +87,7 @@ export default async function BlogListingPage() {
           <div className="flex items-center gap-2 overflow-x-auto py-4 scrollbar-none">
             <Link
               href="/blog"
-              className="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-[#070B14] text-[#D4AF37] border border-[#C59B27]/50 shadow-xs"
+              className="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-[#080808] text-[#D4AF37] border border-[#C59B27]/50 shadow-xs"
             >
               All Articles ({posts.length})
             </Link>
@@ -120,7 +120,7 @@ export default async function BlogListingPage() {
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Visual Cover */}
-                <div className="lg:col-span-7 relative h-72 lg:h-auto min-h-[340px] bg-slate-900 overflow-hidden">
+                <div className="lg:col-span-7 relative h-72 lg:h-auto min-h-[340px] bg-[#0D0D0D] overflow-hidden">
                   <img
                     src={featuredPost.coverImage}
                     alt={featuredPost.title}
@@ -128,7 +128,7 @@ export default async function BlogListingPage() {
                     loading="eager"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#070B14] shadow-sm">
+                    <span className="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#080808] shadow-sm">
                       {featuredPost.category?.name || "Technology"}
                     </span>
                   </div>
@@ -152,7 +152,7 @@ export default async function BlogListingPage() {
                       </span>
                     </div>
 
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#070B14] group-hover:text-[#C59B27] transition-colors leading-tight">
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#080808] group-hover:text-[#C59B27] transition-colors leading-tight">
                       {featuredPost.title}
                     </h2>
 
@@ -166,7 +166,7 @@ export default async function BlogListingPage() {
                       <div className="w-8 h-8 rounded-full bg-[#C59B27]/10 text-[#C59B27] flex items-center justify-center font-bold text-xs">
                         <User size={14} />
                       </div>
-                      <span className="text-xs font-bold text-[#070B14]">
+                      <span className="text-xs font-bold text-[#080808]">
                         {featuredPost.author}
                       </span>
                     </div>
@@ -191,7 +191,7 @@ export default async function BlogListingPage() {
               <span className="text-xs font-bold tracking-widest uppercase text-[#C59B27]">
                 LATEST PERSPECTIVES
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#070B14] mt-1">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#080808] mt-1">
                 Recent Engineering & Strategy Articles
               </h2>
             </div>
@@ -215,7 +215,7 @@ export default async function BlogListingPage() {
                       loading="lazy"
                     />
                     <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#070B14] shadow-sm">
+                      <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#080808] shadow-sm">
                         {post.category?.name || "Technology"}
                       </span>
                     </div>
@@ -239,7 +239,7 @@ export default async function BlogListingPage() {
                     </div>
 
                     <Link href={`/blog/${post.slug}`}>
-                      <h3 className="text-lg font-bold text-[#070B14] group-hover:text-[#C59B27] transition-colors leading-snug">
+                      <h3 className="text-lg font-bold text-[#080808] group-hover:text-[#C59B27] transition-colors leading-snug">
                         {post.title}
                       </h3>
                     </Link>
@@ -270,7 +270,7 @@ export default async function BlogListingPage() {
       </section>
 
       {/* 5. NEWSLETTER / EXECUTIVE BRIEFING SUBSCRIPTION */}
-      <section className="py-20 bg-[#070B14] text-white border-t border-[#C59B27]/20 relative overflow-hidden">
+      <section className="py-20 bg-[#080808] text-white border-t border-[#C59B27]/20 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#C59B27]/10 via-transparent to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#D4AF37] uppercase bg-[#C59B27]/10 border border-[#C59B27]/30">
@@ -279,14 +279,14 @@ export default async function BlogListingPage() {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
             Stay Ahead of the Global Digital Curve
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-neutral-300 max-w-xl mx-auto">
             Get our monthly technical research and executive frameworks delivered directly to your inbox. No fluff, only actionable engineering and growth benchmarks.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto pt-2">
             <input
               type="email"
               placeholder="Enter your corporate email"
-              className="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-slate-400 text-xs focus:outline-none focus:border-[#C59B27]"
+              className="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-neutral-400 text-xs focus:outline-none focus:border-[#C59B27]"
             />
             <button
               type="button"

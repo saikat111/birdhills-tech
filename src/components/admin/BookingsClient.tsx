@@ -102,7 +102,7 @@ export function BookingsClient({ initialBookings }: BookingsClientProps) {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#F7F9FC] border-b border-[#E4E7EC] text-[11px] font-bold text-[#667085] uppercase tracking-wider">
+              <tr className="bg-[#FAF8F5] border-b border-[#E4E7EC] text-[11px] font-bold text-[#667085] uppercase tracking-wider">
                 <th className="py-3 px-4">Client / Company</th>
                 <th className="py-3 px-4">Service Focus</th>
                 <th className="py-3 px-4">Scheduled Date & Time</th>
@@ -121,15 +121,15 @@ export function BookingsClient({ initialBookings }: BookingsClientProps) {
                   }}
                 >
                   <td className="py-3 px-4">
-                    <div className="font-bold text-[#070B14]">{b.name}</div>
+                    <div className="font-bold text-[#080808]">{b.name}</div>
                     <div className="text-[#667085] text-[11px]">
                       {b.company ? `${b.company} · ` : ""}
                       {b.phone}
                     </div>
                   </td>
-                  <td className="py-3 px-4 font-medium text-[#101828]">{b.service}</td>
+                  <td className="py-3 px-4 font-medium text-[#141414]">{b.service}</td>
                   <td className="py-3 px-4">
-                    <div className="font-semibold text-[#070B14] flex items-center gap-1.5">
+                    <div className="font-semibold text-[#080808] flex items-center gap-1.5">
                       <CalendarIcon size={13} className="text-[#C59B27]" />
                       <span>{b.date}</span>
                     </div>
@@ -160,7 +160,7 @@ export function BookingsClient({ initialBookings }: BookingsClientProps) {
                     <button
                       type="button"
                       onClick={() => handleDelete(b.id)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                       title="Delete booking"
                     >
                       <Trash2 size={15} />
@@ -171,7 +171,7 @@ export function BookingsClient({ initialBookings }: BookingsClientProps) {
 
               {bookings.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-slate-400 text-xs">
+                  <td colSpan={5} className="py-12 text-center text-neutral-400 text-xs">
                     No bookings found.
                   </td>
                 </tr>
@@ -191,14 +191,14 @@ export function BookingsClient({ initialBookings }: BookingsClientProps) {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#C59B27] bg-[#FAF5EB] px-2 py-0.5 rounded">
                     Consultation File
                   </span>
-                  <h3 className="text-xl font-extrabold text-[#070B14] mt-1.5">
+                  <h3 className="text-xl font-extrabold text-[#080808] mt-1.5">
                     {selectedBooking.name}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedBooking(null)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700"
+                  className="p-1.5 rounded-lg text-neutral-400 hover:text-slate-700"
                 >
                   <X size={20} />
                 </button>
@@ -212,7 +212,7 @@ export function BookingsClient({ initialBookings }: BookingsClientProps) {
                 <select
                   value={selectedBooking.status}
                   onChange={(e) => handleStatusChange(selectedBooking.id, e.target.value)}
-                  className="w-full text-xs font-bold bg-[#F7F9FC] border border-[#E4E7EC] rounded-xl px-3 py-2.5 text-[#070B14]"
+                  className="w-full text-xs font-bold bg-[#FAF8F5] border border-[#E4E7EC] rounded-xl px-3 py-2.5 text-[#080808]"
                 >
                   {statusOptions.map((st) => (
                     <option key={st} value={st}>
@@ -235,7 +235,7 @@ export function BookingsClient({ initialBookings }: BookingsClientProps) {
               </div>
 
               {/* Contact Info */}
-              <div className="bg-[#F7F9FC] p-4 rounded-xl border border-[#E4E7EC] space-y-2 text-xs">
+              <div className="bg-[#FAF8F5] p-4 rounded-xl border border-[#E4E7EC] space-y-2 text-xs">
                 <div className="flex items-center gap-2">
                   <Mail size={14} className="text-[#C59B27]" />
                   <a href={`mailto:${selectedBooking.email}`} className="text-[#C59B27] underline">
@@ -250,7 +250,7 @@ export function BookingsClient({ initialBookings }: BookingsClientProps) {
                 </div>
                 {selectedBooking.company && (
                   <div className="flex items-center gap-2 text-slate-700">
-                    <Building size={14} className="text-slate-400" />
+                    <Building size={14} className="text-neutral-400" />
                     <span>Company: {selectedBooking.company}</span>
                   </div>
                 )}
@@ -262,7 +262,7 @@ export function BookingsClient({ initialBookings }: BookingsClientProps) {
                   <label className="text-[11px] font-bold text-slate-500 uppercase">
                     Discussion Request
                   </label>
-                  <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-[#101828]">
+                  <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-[#141414]">
                     {selectedBooking.message}
                   </div>
                 </div>
@@ -278,13 +278,13 @@ export function BookingsClient({ initialBookings }: BookingsClientProps) {
                   value={editingNotes}
                   onChange={(e) => setEditingNotes(e.target.value)}
                   placeholder="Record Google Meet link, attendee names, or meeting outcomes..."
-                  className="w-full text-xs bg-white border border-[#E4E7EC] rounded-xl p-3 text-[#101828] focus:outline-none focus:border-[#C59B27]"
+                  className="w-full text-xs bg-white border border-[#E4E7EC] rounded-xl p-3 text-[#141414] focus:outline-none focus:border-[#C59B27]"
                 />
                 <button
                   type="button"
                   onClick={() => handleSaveNotes(selectedBooking.id)}
                   disabled={isUpdating}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#070B14] text-white text-xs font-semibold hover:bg-[#111622] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#080808] text-white text-xs font-semibold hover:bg-[#111622] transition-colors"
                 >
                   <Save size={13} />
                   {isUpdating ? "Saving..." : "Save Notes"}
@@ -292,7 +292,7 @@ export function BookingsClient({ initialBookings }: BookingsClientProps) {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+            <div className="pt-6 border-t border-slate-100 flex items-center justify-between text-xs text-neutral-400">
               <span>Booked on: {new Date(selectedBooking.createdAt).toLocaleString()}</span>
               <button
                 type="button"

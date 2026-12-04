@@ -2,16 +2,17 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #101828;
-  --soft-bg: #f7f9fc;
-  --navy: #070b14;
+  --foreground: #141414;
+  --soft-bg: #FAF8F5;
+  --navy: #080808;
+  --brand-black: #080808;
   --brand-blue: #c59b27;
   --brand-blue-hover: #b38728;
   --brand-blue-light: #faf5ea;
   --brand-gold: #c59b27;
   --brand-gold-hover: #b38728;
   --brand-gold-light: #faf5ea;
-  --text-muted: #667085;
+  --text-muted: #57534e;
   --border-color: #e4e7ec;
 }
 
@@ -20,6 +21,7 @@
   --color-foreground: var(--foreground);
   --color-soft-bg: var(--soft-bg);
   --color-navy: var(--navy);
+  --color-brand-black: var(--brand-black);
   --color-brand-blue: var(--brand-blue);
   --color-brand-blue-hover: var(--brand-blue-hover);
   --color-brand-blue-light: var(--brand-blue-light);
@@ -49,17 +51,17 @@ body {
   color: #ffffff;
 }
 
-/* Custom modern corporate scrollbar */
+/* Custom luxury Black & Gold scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f9fc;
+  background: #FAF8F5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d6d3d1;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #c59b27;
 }

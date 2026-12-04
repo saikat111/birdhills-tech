@@ -117,7 +117,7 @@ export function MediaClient({ initialMedia }: MediaClientProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4E7EC]">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#070B14]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#080808]">
             WordPress-Style Media Library
           </h1>
           <p className="text-xs sm:text-sm text-[#667085] mt-1">
@@ -129,7 +129,7 @@ export function MediaClient({ initialMedia }: MediaClientProps) {
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={isUploading}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] hover:brightness-105 text-[#070B14] text-xs font-extrabold shadow-sm cursor-pointer shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C59B27] hover:brightness-105 text-[#080808] text-xs font-extrabold shadow-sm cursor-pointer shrink-0"
         >
           {isUploading ? <Loader2 size={15} className="animate-spin" /> : <Plus size={15} />}
           <span>{isUploading ? "Uploading..." : "Upload New Images"}</span>
@@ -166,11 +166,11 @@ export function MediaClient({ initialMedia }: MediaClientProps) {
           }}
         />
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#070B14] text-[#D4AF37] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#080808] text-[#D4AF37] flex items-center justify-center shrink-0">
             {isUploading ? <Loader2 size={22} className="animate-spin" /> : <UploadCloud size={22} />}
           </div>
           <div className="text-center sm:text-left">
-            <div className="text-sm font-bold text-[#070B14]">
+            <div className="text-sm font-bold text-[#080808]">
               Drag &amp; drop multiple images here, or click to browse
             </div>
             <div className="text-xs text-[#667085] mt-0.5">
@@ -202,7 +202,7 @@ export function MediaClient({ initialMedia }: MediaClientProps) {
             onClick={() => setTab("uploaded")}
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               tab === "uploaded"
-                ? "bg-[#070B14] text-white"
+                ? "bg-[#080808] text-white"
                 : "text-slate-600 hover:bg-slate-100"
             }`}
           >
@@ -214,7 +214,7 @@ export function MediaClient({ initialMedia }: MediaClientProps) {
             onClick={() => setTab("studio")}
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               tab === "studio"
-                ? "bg-[#070B14] text-white"
+                ? "bg-[#080808] text-white"
                 : "text-slate-600 hover:bg-slate-100"
             }`}
           >
@@ -224,13 +224,13 @@ export function MediaClient({ initialMedia }: MediaClientProps) {
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter by filename or path..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#E4E7EC] text-xs text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+            className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#E4E7EC] text-xs text-[#080808] focus:outline-none focus:border-[#C59B27]"
           />
         </div>
       </div>
@@ -238,7 +238,7 @@ export function MediaClient({ initialMedia }: MediaClientProps) {
       {/* Visual Grid */}
       {filtered.length === 0 ? (
         <div className="bg-white rounded-2xl border border-[#E4E7EC] p-12 text-center space-y-2">
-          <ImageIcon size={36} className="mx-auto text-slate-300" />
+          <ImageIcon size={36} className="mx-auto text-neutral-300" />
           <div className="text-sm font-bold text-slate-700">No images found</div>
           <p className="text-xs text-slate-500">
             Upload your first image above or switch to Studio 3D Assets.
@@ -251,7 +251,7 @@ export function MediaClient({ initialMedia }: MediaClientProps) {
               key={item.id}
               className="bg-white rounded-2xl border border-[#E4E7EC] overflow-hidden shadow-2xs hover:shadow-md hover:border-[#C59B27]/40 transition-all flex flex-col"
             >
-              <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
+              <div className="relative aspect-[16/10] bg-[#0D0D0D] overflow-hidden">
                 <img
                   src={item.url}
                   alt={item.name}
@@ -265,10 +265,10 @@ export function MediaClient({ initialMedia }: MediaClientProps) {
 
               <div className="p-3.5 flex-1 flex flex-col justify-between space-y-3">
                 <div>
-                  <div className="text-xs font-bold text-[#070B14] truncate" title={item.name}>
+                  <div className="text-xs font-bold text-[#080808] truncate" title={item.name}>
                     {item.name}
                   </div>
-                  <div className="text-[10px] text-slate-400 font-mono truncate mt-0.5">
+                  <div className="text-[10px] text-neutral-400 font-mono truncate mt-0.5">
                     {item.url}
                   </div>
                   <div className="text-[10px] text-slate-500 mt-1">
@@ -280,7 +280,7 @@ export function MediaClient({ initialMedia }: MediaClientProps) {
                   <button
                     type="button"
                     onClick={() => copyToClipboard(item.id, item.url)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-[#FAF8F5] hover:bg-[#C59B27]/15 border border-[#E4E7EC] text-[11px] font-bold text-[#070B14] transition-colors cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-[#FAF8F5] hover:bg-[#C59B27]/15 border border-[#E4E7EC] text-[11px] font-bold text-[#080808] transition-colors cursor-pointer"
                   >
                     {copiedId === item.id ? (
                       <>
@@ -299,7 +299,7 @@ export function MediaClient({ initialMedia }: MediaClientProps) {
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-1.5 rounded-lg border border-[#E4E7EC] text-slate-500 hover:text-[#070B14] hover:bg-slate-50"
+                    className="p-1.5 rounded-lg border border-[#E4E7EC] text-slate-500 hover:text-[#080808] hover:bg-slate-50"
                     title="Open full image"
                   >
                     <ExternalLink size={13} />

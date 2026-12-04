@@ -155,7 +155,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4E7EC]">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#070B14]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#080808]">
             Testimonials & Social Proof
           </h1>
           <p className="text-xs sm:text-sm text-[#667085] mt-1">
@@ -197,18 +197,18 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                     type="button"
                     onClick={() => toggleActive(t)}
                     title={t.active ? "Published (Click to hide)" : "Hidden (Click to publish)"}
-                    className="p-1 rounded-md text-slate-400 hover:text-slate-700"
+                    className="p-1 rounded-md text-neutral-400 hover:text-slate-700"
                   >
                     {t.active ? (
                       <CheckCircle2 size={16} className="text-emerald-600" />
                     ) : (
-                      <XCircle size={16} className="text-slate-400" />
+                      <XCircle size={16} className="text-neutral-400" />
                     )}
                   </button>
                   <button
                     type="button"
                     onClick={() => openEditModal(t)}
-                    className="p-1.5 text-slate-400 hover:text-[#C59B27] rounded-lg hover:bg-slate-100"
+                    className="p-1.5 text-neutral-400 hover:text-[#C59B27] rounded-lg hover:bg-slate-100"
                     title="Edit"
                   >
                     <Edit2 size={14} />
@@ -216,7 +216,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                   <button
                     type="button"
                     onClick={() => handleDelete(t.id, t.authorName)}
-                    className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50"
+                    className="p-1.5 text-neutral-400 hover:text-rose-600 rounded-lg hover:bg-rose-50"
                     title="Delete"
                   >
                     <Trash2 size={14} />
@@ -224,7 +224,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                 </div>
               </div>
 
-              <blockquote className="text-xs text-[#070B14] italic line-clamp-4 mb-4 leading-relaxed">
+              <blockquote className="text-xs text-[#080808] italic line-clamp-4 mb-4 leading-relaxed">
                 &ldquo;{t.quote}&rdquo;
               </blockquote>
             </div>
@@ -242,7 +242,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                 </div>
               )}
               <div className="min-w-0">
-                <div className="font-bold text-xs text-[#070B14] truncate">{t.authorName}</div>
+                <div className="font-bold text-xs text-[#080808] truncate">{t.authorName}</div>
                 <div className="text-[11px] text-[#667085] truncate">
                   {t.role}, {t.company}
                 </div>
@@ -252,7 +252,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
         ))}
 
         {testimonials.length === 0 && (
-          <div className="col-span-full p-12 text-center text-xs text-slate-400 bg-white rounded-2xl border border-[#E4E7EC]">
+          <div className="col-span-full p-12 text-center text-xs text-neutral-400 bg-white rounded-2xl border border-[#E4E7EC]">
             No testimonials added yet. Click &ldquo;Add Testimonial&rdquo; to create your first client review.
           </div>
         )}
@@ -263,13 +263,13 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 backdrop-blur-2xs">
           <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
             <div className="p-5 border-b border-[#E4E7EC] flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#070B14]">
+              <h3 className="text-base font-bold text-[#080808]">
                 {editingItem ? "Edit Testimonial" : "Add Testimonial"}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100"
+                className="p-1 text-neutral-400 hover:text-slate-700 rounded-lg hover:bg-slate-100"
               >
                 <X size={18} />
               </button>
@@ -294,7 +294,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                     value={form.authorName}
                     onChange={(e) => setForm({ ...form, authorName: e.target.value })}
                     placeholder="e.g. Tariq Al-Mansoor"
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   />
                 </div>
 
@@ -308,7 +308,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                     value={form.role}
                     onChange={(e) => setForm({ ...form, role: e.target.value })}
                     placeholder="e.g. Chief Operating Officer"
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   />
                 </div>
               </div>
@@ -324,7 +324,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                     value={form.company}
                     onChange={(e) => setForm({ ...form, company: e.target.value })}
                     placeholder="e.g. Vantage Gulf Properties"
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   />
                 </div>
 
@@ -335,7 +335,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                   <select
                     value={form.rating}
                     onChange={(e) => setForm({ ...form, rating: Number(e.target.value) })}
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   >
                     <option value={5}>★★★★★ (5 Stars)</option>
                     <option value={4}>★★★★☆ (4 Stars)</option>
@@ -353,7 +353,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                   value={form.avatarUrl}
                   onChange={(e) => setForm({ ...form, avatarUrl: e.target.value })}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -367,7 +367,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                   value={form.quote}
                   onChange={(e) => setForm({ ...form, quote: e.target.value })}
                   placeholder="What did the client say about Bird Hills Tech's execution, engineering, or growth results?"
-                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                 />
               </div>
 
@@ -380,7 +380,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                     type="number"
                     value={form.sortOrder}
                     onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })}
-                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs text-[#080808] focus:border-[#C59B27] focus:outline-none"
                   />
                 </div>
 
@@ -401,7 +401,7 @@ export function TestimonialsClient({ initialTestimonials }: TestimonialsClientPr
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#F7F9FC] text-slate-700 text-xs font-semibold rounded-xl transition-colors"
+                  className="px-4 py-2 border border-[#E4E7EC] hover:bg-[#FAF8F5] text-slate-700 text-xs font-semibold rounded-xl transition-colors"
                 >
                   Cancel
                 </button>

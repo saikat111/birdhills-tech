@@ -59,7 +59,7 @@ export default function FaqAccordion({
   const isDark = theme === "dark";
 
   return (
-    <section className={`py-20 md:py-28 relative overflow-hidden ${isDark ? "bg-[#070B14] text-white" : "bg-[#F7F9FC] text-[#070B14]"}`}>
+    <section className={`py-20 md:py-28 relative overflow-hidden ${isDark ? "bg-[#080808] text-white" : "bg-[#FAF8F5] text-[#080808]"}`}>
       {includeSchema && (
         <script
           type="application/ld+json"
@@ -76,11 +76,11 @@ export default function FaqAccordion({
               {eyebrow}
             </span>
           )}
-          <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight ${isDark ? "text-white" : "text-[#070B14]"}`}>
+          <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight ${isDark ? "text-white" : "text-[#080808]"}`}>
             {title}
           </h2>
           {description && (
-            <p className={`mt-4 text-base sm:text-lg leading-relaxed ${isDark ? "text-slate-300" : "text-[#475467]"}`}>
+            <p className={`mt-4 text-base sm:text-lg leading-relaxed ${isDark ? "text-neutral-300" : "text-[#475467]"}`}>
               {description}
             </p>
           )}
@@ -97,9 +97,9 @@ export default function FaqAccordion({
                   }}
                   className={`px-4 py-2 text-xs font-bold rounded-lg transition-all duration-200 cursor-pointer ${
                     selectedCategory === cat
-                      ? "bg-[#0B1730] text-[#C59B27] shadow-sm ring-1 ring-[#C59B27]/40"
+                      ? "bg-[#12100B] text-[#C59B27] shadow-sm ring-1 ring-[#C59B27]/40"
                       : isDark
-                      ? "bg-white/5 text-slate-300 hover:bg-white/10"
+                      ? "bg-white/5 text-neutral-300 hover:bg-white/10"
                       : "bg-white text-[#475467] hover:bg-slate-100 border border-slate-200"
                   }`}
                 >
@@ -136,7 +136,7 @@ export default function FaqAccordion({
                   <span className={`text-base sm:text-lg font-bold pr-2 transition-colors ${
                     isOpen
                       ? "text-[#C59B27]"
-                      : isDark ? "text-white" : "text-[#070B14]"
+                      : isDark ? "text-white" : "text-[#080808]"
                   }`}>
                     {item.question}
                   </span>
@@ -145,7 +145,7 @@ export default function FaqAccordion({
                       isOpen
                         ? "rotate-180 bg-[#C59B27]/20 text-[#C59B27]"
                         : isDark
-                        ? "bg-white/10 text-slate-300"
+                        ? "bg-white/10 text-neutral-300"
                         : "bg-slate-100 text-slate-600"
                     }`}
                   >
@@ -158,7 +158,7 @@ export default function FaqAccordion({
                     <div
                       className={`pt-3 ${
                         isDark
-                          ? "text-slate-300 border-white/10"
+                          ? "text-neutral-300 border-white/10"
                           : "text-[#475467] border-slate-100"
                       }`}
                     >
@@ -175,21 +175,21 @@ export default function FaqAccordion({
         {showContactCta && (
           <div className={`mt-12 p-6 sm:p-8 rounded-2xl border text-center flex flex-col sm:flex-row items-center justify-between gap-6 ${
             isDark
-              ? "bg-[#0B1730]/60 border-[#C59B27]/30"
+              ? "bg-[#12100B]/60 border-[#C59B27]/30"
               : "bg-white border-slate-200 shadow-sm"
           }`}>
             <div className="text-left space-y-1">
-              <h3 className={`text-lg font-bold ${isDark ? "text-white" : "text-[#070B14]"}`}>
+              <h3 className={`text-lg font-bold ${isDark ? "text-white" : "text-[#080808]"}`}>
                 Have a specific question about your project?
               </h3>
-              <p className={`text-sm ${isDark ? "text-slate-300" : "text-[#667085]"}`}>
+              <p className={`text-sm ${isDark ? "text-neutral-300" : "text-[#667085]"}`}>
                 Speak directly with our senior technical partners. No sales pressure, just direct feasibility answers.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#C59B27] hover:bg-[#b0881e] text-[#070B14] transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#C59B27] hover:bg-[#b0881e] text-[#080808] transition-colors shadow-sm"
               >
                 <span>Ask Our Team</span>
                 <ArrowRight size={14} />
@@ -201,7 +201,7 @@ export default function FaqAccordion({
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-colors ${
                   isDark
                     ? "border-white/20 text-white hover:bg-white/10"
-                    : "border-slate-300 text-[#070B14] hover:bg-slate-50"
+                    : "border-slate-300 text-[#080808] hover:bg-slate-50"
                 }`}
               >
                 <MessageSquare size={14} />

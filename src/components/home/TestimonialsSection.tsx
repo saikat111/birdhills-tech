@@ -46,7 +46,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsProps) {
   };
 
   return (
-    <section className="py-24 bg-gradient-to-b from-white via-[#F7F9FC] to-white border-t border-[#E4E7EC] overflow-hidden">
+    <section className="py-24 bg-gradient-to-b from-white via-[#FAF8F5] to-white border-t border-[#E4E7EC] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header with Navigation Arrows */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-6">
@@ -54,7 +54,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsProps) {
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-widest text-[#B38728] uppercase bg-[#C59B27]/10 border border-[#C59B27]/30 mb-3">
               CLIENT TESTIMONIALS & PROOF
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#070B14] tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#080808] tracking-tight leading-tight">
               Trusted by leaders who expect measurable excellence.
             </h2>
           </div>
@@ -65,7 +65,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsProps) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous Testimonial"
-              className="p-3 rounded-xl border border-[#E4E7EC] bg-white text-[#070B14] hover:bg-[#C59B27] hover:text-white hover:border-[#C59B27] shadow-2xs transition-all"
+              className="p-3 rounded-xl border border-[#E4E7EC] bg-white text-[#080808] hover:bg-[#C59B27] hover:text-white hover:border-[#C59B27] shadow-2xs transition-all"
             >
               <ChevronLeft size={18} />
             </button>
@@ -73,7 +73,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsProps) {
               type="button"
               onClick={handleNext}
               aria-label="Next Testimonial"
-              className="p-3 rounded-xl border border-[#E4E7EC] bg-white text-[#070B14] hover:bg-[#C59B27] hover:text-white hover:border-[#C59B27] shadow-2xs transition-all"
+              className="p-3 rounded-xl border border-[#E4E7EC] bg-white text-[#080808] hover:bg-[#C59B27] hover:text-white hover:border-[#C59B27] shadow-2xs transition-all"
             >
               <ChevronRight size={18} />
             </button>
@@ -103,7 +103,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsProps) {
             </div>
 
             {/* Quote Typography */}
-            <blockquote className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#070B14] leading-snug tracking-tight">
+            <blockquote className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#080808] leading-snug tracking-tight">
               &ldquo;{current.quote}&rdquo;
             </blockquote>
 
@@ -126,7 +126,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsProps) {
                   </div>
                 )}
                 <div>
-                  <div className="text-base sm:text-lg font-extrabold text-[#070B14]">
+                  <div className="text-base sm:text-lg font-extrabold text-[#080808]">
                     {current.authorName}
                   </div>
                   <div className="text-xs sm:text-sm text-[#667085]">
@@ -169,10 +169,10 @@ export function TestimonialsSection({ testimonials }: TestimonialsProps) {
                 }`}
               >
                 <div className="flex items-center gap-2.5 mb-1">
-                  <span className="text-xs font-bold text-[#070B14] truncate">
+                  <span className="text-xs font-bold text-[#080808] truncate">
                     {item.authorName}
                   </span>
-                  <span className="text-[10px] text-slate-400 truncate">({item.company})</span>
+                  <span className="text-[10px] text-neutral-400 truncate">({item.company})</span>
                 </div>
                 <p className="text-[11px] text-[#667085] line-clamp-1 italic">
                   &ldquo;{item.quote}&rdquo;

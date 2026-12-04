@@ -49,12 +49,12 @@ export default function PricingCardsClient({ tiers }: Props) {
           <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
             Billing Currency:
           </span>
-          <div className="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-xs text-xs font-bold text-[#070B14]">
+          <div className="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-xs text-xs font-bold text-[#080808]">
             <span>AED (د.إ) · UAE Corporate Invoicing & VAT Compliant</span>
           </div>
         </div>
 
-        <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#0B0F19]">
+        <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#0D0D0D]">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span>Calibrated ~35%–50% below standard enterprise agency retainers</span>
         </div>
@@ -93,20 +93,20 @@ export default function PricingCardsClient({ tiers }: Props) {
               <div>
                 {/* Header */}
                 <div className="mb-6">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                  <div className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1">
                     {tier.badge && !tier.popular ? tier.badge : "Package"}
                   </div>
-                  <h3 className="text-2xl font-extrabold text-[#070B14] mb-2">{tier.name}</h3>
+                  <h3 className="text-2xl font-extrabold text-[#080808] mb-2">{tier.name}</h3>
                   <p className="text-xs text-[#667085] leading-relaxed">{tier.description}</p>
                 </div>
 
                 {/* Price Tag */}
                 <div className="p-4 rounded-2xl bg-white border border-slate-200/80 mb-6 flex items-baseline justify-between shadow-2xs">
                   <div>
-                    <div className="text-3xl font-black text-[#070B14] tracking-tight">
+                    <div className="text-3xl font-black text-[#080808] tracking-tight">
                       {displayPrice}
                     </div>
-                    <span className="text-[10px] text-slate-400 font-medium">
+                    <span className="text-[10px] text-neutral-400 font-medium">
                       {tier.billingType === "monthly" ? "Per Month (Milestone Sprints)" : "Fixed Project Investment"}
                     </span>
                   </div>
@@ -140,7 +140,7 @@ export default function PricingCardsClient({ tiers }: Props) {
                   className={`w-full py-3.5 px-4 rounded-xl text-xs font-bold transition-all text-center flex items-center justify-center gap-2 ${
                     tier.popular
                       ? "bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] hover:brightness-105 text-white shadow-md shadow-[#C59B27]/25"
-                      : "bg-[#070B14] hover:bg-[#0B0F19] text-white shadow-xs"
+                      : "bg-[#080808] hover:bg-[#0D0D0D] text-white shadow-xs"
                   }`}
                 >
                   <Calendar size={14} />
@@ -168,7 +168,7 @@ export default function PricingCardsClient({ tiers }: Props) {
           <span className="text-xs font-bold tracking-wider uppercase text-[#C59B27]">
             ONGOING GROWTH SPRINT PACKAGES
           </span>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#070B14]">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#080808]">
             Monthly Technical & Growth Retainers
           </h3>
           <p className="text-xs sm:text-sm text-[#667085]">
@@ -183,7 +183,7 @@ export default function PricingCardsClient({ tiers }: Props) {
               className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#C59B27]/40 shadow-xs transition-all space-y-4 flex flex-col justify-between"
             >
               <div className="space-y-2">
-                <h4 className="text-base font-bold text-[#070B14]">{r.title}</h4>
+                <h4 className="text-base font-bold text-[#080808]">{r.title}</h4>
                 <div className="text-xl font-extrabold text-[#C59B27]">
                   {r.price}
                 </div>
@@ -192,7 +192,7 @@ export default function PricingCardsClient({ tiers }: Props) {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#070B14] hover:text-[#C59B27] pt-2"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#080808] hover:text-[#C59B27] pt-2"
               >
                 <span>Request Custom Scope</span>
                 <ArrowRight size={13} />

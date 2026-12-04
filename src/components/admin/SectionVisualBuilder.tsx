@@ -343,11 +343,11 @@ export function SectionVisualBuilder({
     <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 sm:p-6 shadow-2xs space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E4E7EC]">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#070B14] text-[#D4AF37] flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#080808] text-[#D4AF37] flex items-center justify-center">
             <LayoutTemplate size={16} />
           </div>
           <div>
-            <h2 className="text-sm font-extrabold text-[#070B14]">
+            <h2 className="text-sm font-extrabold text-[#080808]">
               Section-by-Section Visual Page Builder
             </h2>
             <p className="text-[11px] text-slate-500">
@@ -364,7 +364,7 @@ export function SectionVisualBuilder({
               onChange(starter);
               onExpandSection(starter[0].id);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070B14] text-[#D4AF37] text-[11px] font-bold hover:opacity-90 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#080808] text-[#D4AF37] text-[11px] font-bold hover:opacity-90 cursor-pointer"
           >
             <Sparkles size={13} />
             <span>Load Starter Layout (3 Sections)</span>
@@ -375,7 +375,7 @@ export function SectionVisualBuilder({
       {/* Active Section Cards Stack */}
       {sections.length === 0 ? (
         <div className="rounded-xl border-2 border-dashed border-[#E4E7EC] bg-[#FAF8F5] p-6 text-center space-y-2">
-          <p className="text-xs font-bold text-[#070B14]">
+          <p className="text-xs font-bold text-[#080808]">
             No visual sections added to this page yet
           </p>
           <p className="text-[11px] text-slate-500 max-w-md mx-auto">
@@ -407,7 +407,7 @@ export function SectionVisualBuilder({
                     onClick={() => onExpandSection(isExpanded ? null : section.id)}
                     className="flex items-center gap-2.5 text-left flex-1 min-w-[200px] cursor-pointer"
                   >
-                    <span className="px-2 py-0.5 rounded-md bg-[#070B14] text-[#D4AF37] text-[10px] font-black shrink-0">
+                    <span className="px-2 py-0.5 rounded-md bg-[#080808] text-[#D4AF37] text-[10px] font-black shrink-0">
                       #{idx + 1}
                     </span>
                     {thumbUrl ? (
@@ -420,7 +420,7 @@ export function SectionVisualBuilder({
                       <IconComp size={15} className="text-[#C59B27] shrink-0" />
                     )}
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold text-[#070B14] truncate">
+                      <div className="text-xs font-extrabold text-[#080808] truncate">
                         {section.label || meta?.label || section.type}
                       </div>
                       <div className="text-[10px] text-slate-500 truncate">
@@ -492,7 +492,7 @@ export function SectionVisualBuilder({
                       type="button"
                       title={isExpanded ? "Collapse" : "Edit section"}
                       onClick={() => onExpandSection(isExpanded ? null : section.id)}
-                      className="p-1.5 rounded-lg bg-[#FAF8F5] border border-[#E4E7EC] text-[#070B14] ml-1 cursor-pointer"
+                      className="p-1.5 rounded-lg bg-[#FAF8F5] border border-[#E4E7EC] text-[#080808] ml-1 cursor-pointer"
                     >
                       {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                     </button>
@@ -586,7 +586,7 @@ export function SectionVisualBuilder({
                             <label className="block text-[11px] font-bold text-slate-700">
                               Section Image (Uploads to Supabase)
                             </label>
-                            <div className="aspect-[16/9] rounded-xl overflow-hidden bg-slate-900 border border-[#E4E7EC]">
+                            <div className="aspect-[16/9] rounded-xl overflow-hidden bg-[#0D0D0D] border border-[#E4E7EC]">
                               {section.image ? (
                                 <img
                                   src={section.image}
@@ -594,7 +594,7 @@ export function SectionVisualBuilder({
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <div className="w-full h-full flex items-center justify-center text-[11px] text-slate-400">
+                                <div className="w-full h-full flex items-center justify-center text-[11px] text-neutral-400">
                                   No image selected
                                 </div>
                               )}
@@ -605,7 +605,7 @@ export function SectionVisualBuilder({
                                 onClick={() =>
                                   setMediaTarget({ sectionId: section.id, mode: "section_image" })
                                 }
-                                className="flex-1 py-2 px-3 rounded-lg bg-[#FAF8F5] hover:bg-[#C59B27]/15 border border-[#C59B27]/40 text-xs font-bold text-[#070B14] flex items-center justify-center gap-1.5 cursor-pointer"
+                                className="flex-1 py-2 px-3 rounded-lg bg-[#FAF8F5] hover:bg-[#C59B27]/15 border border-[#C59B27]/40 text-xs font-bold text-[#080808] flex items-center justify-center gap-1.5 cursor-pointer"
                               >
                                 <ImageIcon size={13} className="text-[#C59B27]" />
                                 <span>Upload / Pick Image</span>
@@ -700,7 +700,7 @@ export function SectionVisualBuilder({
                     {section.type === "cards_grid" && (
                       <div className="space-y-4 pt-2 border-t border-slate-100">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-extrabold text-[#070B14]">
+                          <span className="text-xs font-extrabold text-[#080808]">
                             Cards ({(section.cards || []).length})
                           </span>
                           <button
@@ -895,7 +895,7 @@ export function SectionVisualBuilder({
 
                         {/* Child Company / BirdHost Sub-Banner inside Core Pillars */}
                         {(section.sectionKey === "core_pillars" || Boolean(section.bannerTitle)) && (
-                          <div className="p-3.5 rounded-xl bg-[#070B14] text-white space-y-2.5 border border-[#C59B27]/30">
+                          <div className="p-3.5 rounded-xl bg-[#080808] text-white space-y-2.5 border border-[#C59B27]/30">
                             <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#D4AF37]">
                               Bottom Child-Company Banner (BirdHost.cloud)
                             </div>
@@ -955,7 +955,7 @@ export function SectionVisualBuilder({
                     {Boolean(section.comparisonRows) && (
                       <div className="space-y-3 pt-2 border-t border-slate-100">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-extrabold text-[#070B14]">
+                          <span className="text-xs font-extrabold text-[#080808]">
                             Comparison Matrix Rows ({(section.comparisonRows || []).length})
                           </span>
                           <button
@@ -1050,7 +1050,7 @@ export function SectionVisualBuilder({
                     {section.type === "stats_bar" && (
                       <div className="space-y-3 pt-2 border-t border-slate-100">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-extrabold text-[#070B14]">
+                          <span className="text-xs font-extrabold text-[#080808]">
                             KPI Metrics ({(section.stats || []).length})
                           </span>
                           <button
@@ -1234,7 +1234,7 @@ export function SectionVisualBuilder({
                     {section.type === "gallery_grid" && (
                       <div className="space-y-3 pt-2 border-t border-slate-100">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-extrabold text-[#070B14]">
+                          <span className="text-xs font-extrabold text-[#080808]">
                             Gallery Images ({(section.images || []).length})
                           </span>
                           <button
@@ -1337,7 +1337,7 @@ export function SectionVisualBuilder({
                 onClick={() => addSection(item.type)}
                 className="p-2.5 rounded-xl border border-[#E4E7EC] hover:border-[#C59B27] hover:bg-[#FAF8F5] text-left transition-all cursor-pointer group"
               >
-                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#070B14] group-hover:text-[#9A7418]">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#080808] group-hover:text-[#9A7418]">
                   <Icon size={14} className="text-[#C59B27]" />
                   <span>{item.label}</span>
                 </div>

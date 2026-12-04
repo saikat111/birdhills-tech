@@ -73,7 +73,7 @@ export default async function AdminDashboardPage() {
       title: "CMS Pages Edited",
       value: totalCmsPages,
       badge: "WP Studio",
-      badgeColor: "bg-[#070B14] text-[#D4AF37] border-[#C59B27]/30",
+      badgeColor: "bg-[#080808] text-[#D4AF37] border-[#C59B27]/30",
       icon: FileText,
       href: "/admin/content",
     },
@@ -106,21 +106,21 @@ export default async function AdminDashboardPage() {
             </span>
             <span className="text-xs text-[#667085]">Welcome back, {session.name}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B0F19] mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0D0D0D] mt-1">
             WordPress Studio &amp; Executive Dashboard
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/admin/media"
-            className="px-3.5 py-2 bg-white border border-[#E4E7EC] text-[#070B14] hover:border-[#C59B27] text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 bg-white border border-[#E4E7EC] text-[#080808] hover:border-[#C59B27] text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5"
           >
             <ImageIcon size={14} className="text-[#C59B27]" />
             <span>Upload Media</span>
           </Link>
           <Link
             href="/admin/content"
-            className="px-4 py-2 bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] hover:brightness-105 text-[#070B14] text-xs font-extrabold rounded-xl shadow-md shadow-[#C59B27]/20 transition-all inline-flex items-center gap-1.5"
+            className="px-4 py-2 bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] hover:brightness-105 text-[#080808] text-xs font-extrabold rounded-xl shadow-md shadow-[#C59B27]/20 transition-all inline-flex items-center gap-1.5"
           >
             <FileText size={14} />
             <span>Edit Pages, Images &amp; SEO</span>
@@ -145,7 +145,7 @@ export default async function AdminDashboardPage() {
                 </div>
               </div>
               <div>
-                <div className="text-2xl font-extrabold text-[#0B0F19] mb-2">{kpi.value}</div>
+                <div className="text-2xl font-extrabold text-[#0D0D0D] mb-2">{kpi.value}</div>
                 <span
                   className={`text-[10px] font-bold px-2 py-0.5 rounded border uppercase tracking-wider ${kpi.badgeColor}`}
                 >
@@ -161,7 +161,7 @@ export default async function AdminDashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#0B0F19] flex items-center gap-2">
+            <h2 className="text-base font-bold text-[#0D0D0D] flex items-center gap-2">
               <Users size={18} className="text-[#C59B27]" />
               <span>Latest Inquiries &amp; Qualified Leads</span>
             </h2>
@@ -178,7 +178,7 @@ export default async function AdminDashboardPage() {
               <div key={lead.id} className="p-4 hover:bg-[#FAF8F5] transition-colors flex items-center justify-between gap-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#0B0F19] truncate">{lead.name}</span>
+                    <span className="text-xs font-bold text-[#0D0D0D] truncate">{lead.name}</span>
                     <span
                       className={`text-[10px] font-semibold px-2 py-0.2 rounded-full ${
                         lead.status === "New"
@@ -197,14 +197,14 @@ export default async function AdminDashboardPage() {
                     {lead.service || "General Inquiry"} · Source: {lead.source}
                   </div>
                 </div>
-                <div className="text-[10px] text-slate-400 shrink-0 text-right">
+                <div className="text-[10px] text-neutral-400 shrink-0 text-right">
                   {new Date(lead.createdAt).toLocaleDateString()}
                 </div>
               </div>
             ))}
 
             {recentLeads.length === 0 && (
-              <div className="p-8 text-center text-xs text-slate-400">
+              <div className="p-8 text-center text-xs text-neutral-400">
                 No inquiries recorded yet.
               </div>
             )}
@@ -213,7 +213,7 @@ export default async function AdminDashboardPage() {
 
         <div className="lg:col-span-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#0B0F19] flex items-center gap-2">
+            <h2 className="text-base font-bold text-[#0D0D0D] flex items-center gap-2">
               <Calendar size={18} className="text-[#C59B27]" />
               <span>Recent Meeting Bookings</span>
             </h2>
@@ -230,7 +230,7 @@ export default async function AdminDashboardPage() {
               <div key={b.id} className="p-4 hover:bg-[#FAF8F5] transition-colors flex items-center justify-between gap-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#0B0F19] truncate">{b.name}</span>
+                    <span className="text-xs font-bold text-[#0D0D0D] truncate">{b.name}</span>
                     <span className="text-[10px] font-semibold px-2 py-0.2 rounded-full bg-[#C59B27]/10 text-[#C59B27] border border-[#C59B27]/30">
                       {b.status}
                     </span>
@@ -244,14 +244,14 @@ export default async function AdminDashboardPage() {
                     <span>{b.date} · {b.timeSlot}</span>
                   </div>
                 </div>
-                <div className="text-[10px] text-slate-400 shrink-0 text-right">
+                <div className="text-[10px] text-neutral-400 shrink-0 text-right">
                   {new Date(b.createdAt).toLocaleDateString()}
                 </div>
               </div>
             ))}
 
             {recentBookings.length === 0 && (
-              <div className="p-8 text-center text-xs text-slate-400">
+              <div className="p-8 text-center text-xs text-neutral-400">
                 No meeting bookings yet.
               </div>
             )}
@@ -261,7 +261,7 @@ export default async function AdminDashboardPage() {
 
       {/* WordPress Studio Promo + Quick Jump */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 rounded-3xl bg-[#070B14] p-6 text-white flex flex-col justify-between border border-[#C59B27]/30 shadow-md">
+        <div className="lg:col-span-5 rounded-3xl bg-[#080808] p-6 text-white flex flex-col justify-between border border-[#C59B27]/30 shadow-md">
           <div>
             <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#C59B27]/20 text-[#D4AF37] border border-[#C59B27]/40 mb-3">
               WORDPRESS + YOAST SEO STUDIO
@@ -269,14 +269,14 @@ export default async function AdminDashboardPage() {
             <h3 className="text-lg font-bold text-white mb-2">
               Edit Any Page, Image &amp; Meta Tag Visually
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-neutral-300 leading-relaxed">
               Update headlines, upload new hero or gallery photos directly from your computer, write rich content visually, create new landing pages, and inspect live Google snippets—with zero code.
             </p>
           </div>
           <div className="pt-4 mt-4 border-t border-white/10 flex flex-wrap gap-2">
             <Link
               href="/admin/content"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] text-[#070B14] text-xs font-extrabold shadow-md hover:brightness-105 transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#C59B27] to-[#B38728] text-[#080808] text-xs font-extrabold shadow-md hover:brightness-105 transition-all"
             >
               <Sparkles size={14} />
               <span>Open Pages &amp; SEO Studio</span>
@@ -295,7 +295,7 @@ export default async function AdminDashboardPage() {
 
         <div className="lg:col-span-7 p-6 rounded-3xl bg-white border border-[#E4E7EC] shadow-2xs flex flex-col justify-between">
           <div>
-            <h3 className="text-sm font-bold text-[#0B0F19] uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-bold text-[#0D0D0D] uppercase tracking-wider mb-4">
               Quick CMS Navigation
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-semibold">

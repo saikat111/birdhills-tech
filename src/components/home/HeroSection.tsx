@@ -164,7 +164,7 @@ export function HeroSection({
   };
 
   return (
-    <section className="relative bg-[#070B14] text-white pt-28 pb-20 lg:pt-32 lg:pb-28 overflow-hidden border-b border-white/10">
+    <section className="relative bg-[#080808] text-white pt-28 pb-20 lg:pt-32 lg:pb-28 overflow-hidden border-b border-white/10">
       {/* 1. ATMOSPHERIC FULL-BLEED BACKGROUND SLIDER */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         {slides.map((slide, index) => {
@@ -173,7 +173,7 @@ export function HeroSection({
             <div
               key={`${slide.image}-${index}`}
               className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                isActive ? "opacity-25" : "opacity-0"
+                isActive ? "opacity-15" : "opacity-0"
               }`}
             >
               <Image
@@ -183,14 +183,14 @@ export function HeroSection({
                 priority={index === 0}
                 quality={80}
                 sizes="100vw"
-                className="object-cover object-center filter blur-xl scale-105"
+                className="object-cover object-center filter blur-xl scale-105 grayscale"
               />
             </div>
           );
         })}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-[#070B14]/85 to-[#070B14]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-[#080808]/85 to-[#080808]" />
         <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-radial from-[#C59B27]/15 via-transparent to-transparent blur-3xl" />
-        <div className="absolute bottom-0 right-10 w-[500px] h-[350px] bg-radial from-blue-600/10 via-transparent to-transparent blur-3xl" />
+        <div className="absolute bottom-0 right-10 w-[500px] h-[350px] bg-radial from-[#C59B27]/12 via-transparent to-transparent blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -206,7 +206,7 @@ export function HeroSection({
               {headline}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
+            <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
               {subcopy}
             </p>
 
@@ -214,7 +214,7 @@ export function HeroSection({
             <div className="flex flex-col sm:flex-row items-center gap-3 pt-2 justify-center lg:justify-start">
               <Link
                 href="/campaign"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold text-[#070B14] bg-gradient-to-r from-[#F3E7C4] via-[#D4AF37] to-[#C59B27] hover:brightness-105 transition-all shadow-lg shadow-[#C59B27]/25"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold text-[#080808] bg-gradient-to-r from-[#F3E7C4] via-[#D4AF37] to-[#C59B27] hover:brightness-105 transition-all shadow-lg shadow-[#C59B27]/25"
               >
                 <span>Claim 20% Campaign Offer</span>
                 <ArrowRight size={15} />
@@ -245,20 +245,20 @@ export function HeroSection({
                 href={BIRDHOST_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#0B1222]/90 hover:bg-[#101C36] border border-[#C59B27]/30 text-xs text-slate-300 transition-all shadow-md group"
+                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#121212]/90 hover:bg-[#1C1912] border border-[#C59B27]/30 text-xs text-neutral-300 transition-all shadow-md group"
               >
                 <Server size={14} className="text-[#D4AF37] shrink-0" />
                 <span>
                   Need <strong className="text-white">.ae / .com Domains</strong> or <strong className="text-white">Cloud Hosting</strong>? Visit{" "}
                   <strong className="text-[#D4AF37] group-hover:underline">BirdHost.cloud</strong>{" "}
-                  <span className="text-slate-400">(A Bird Hills Company)</span>
+                  <span className="text-neutral-400">(A Bird Hills Company)</span>
                 </span>
                 <ArrowUpRight size={14} className="text-[#D4AF37] shrink-0" />
               </a>
             </div>
 
             {/* Confidence Metrics Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 text-xs text-slate-400 border-t border-white/10">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 text-xs text-neutral-400 border-t border-white/10">
               <div className="flex items-center gap-1.5 justify-center lg:justify-start">
                 <CheckCircle2 size={14} className="text-[#D4AF37] shrink-0" />
                 <span>Sub-0.8s Next.js Builds</span>
@@ -288,20 +288,20 @@ export function HeroSection({
               onTouchEnd={handleTouchEnd}
             >
               <div className="relative rounded-3xl p-1.5 bg-gradient-to-br from-[#D4AF37]/50 via-white/10 to-[#C59B27]/30 shadow-2xl backdrop-blur-xl">
-                <div className="relative rounded-[22px] overflow-hidden bg-[#070B14]">
+                <div className="relative rounded-[22px] overflow-hidden bg-[#080808]">
                   {/* Slider Header Bar */}
-                  <div className="px-4 py-3 bg-[#0B1222]/90 border-b border-white/10 flex items-center justify-between gap-2">
+                  <div className="px-4 py-3 bg-[#121212]/90 border-b border-white/10 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-[#D4AF37] bg-[#C59B27]/15 border border-[#C59B27]/30">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-ping" />
                       {activeSlide.tag}
                     </span>
-                    <div className="text-[11px] font-mono text-slate-400 font-semibold">
+                    <div className="text-[11px] font-mono text-neutral-400 font-semibold">
                       0{currentSlide + 1} / 0{slides.length}
                     </div>
                   </div>
 
                   {/* Main Slider Image Viewport */}
-                  <div className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-[#070B14]">
+                  <div className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-[#080808]">
                     {slides.map((slide, index) => {
                       const isActive = index === currentSlide;
                       return (
@@ -323,9 +323,9 @@ export function HeroSection({
                       );
                     })}
 
-                    <div className="absolute inset-0 z-15 bg-gradient-to-t from-[#070B14] via-transparent to-black/30 pointer-events-none" />
+                    <div className="absolute inset-0 z-15 bg-gradient-to-t from-[#080808] via-transparent to-black/30 pointer-events-none" />
 
-                    <div className="absolute top-3 left-3 z-20 p-2 sm:p-2.5 rounded-xl bg-[#070B14]/85 backdrop-blur-md border border-[#C59B27]/40 text-xs shadow-lg flex items-center gap-2">
+                    <div className="absolute top-3 left-3 z-20 p-2 sm:p-2.5 rounded-xl bg-[#080808]/85 backdrop-blur-md border border-[#C59B27]/40 text-xs shadow-lg flex items-center gap-2">
                       {activeSlide.badgeTop.dot && (
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                       )}
@@ -333,36 +333,36 @@ export function HeroSection({
                         <div className="font-extrabold text-white text-[11px]">
                           {activeSlide.badgeTop.title}
                         </div>
-                        <div className="text-[9px] sm:text-[10px] text-slate-400">
+                        <div className="text-[9px] sm:text-[10px] text-neutral-400">
                           {activeSlide.badgeTop.subtitle}
                         </div>
                       </div>
                     </div>
 
-                    <div className="absolute top-3 right-3 z-20 p-2 sm:p-2.5 rounded-xl bg-[#070B14]/85 backdrop-blur-md border border-[#C59B27]/40 text-xs shadow-lg flex items-center gap-2">
+                    <div className="absolute top-3 right-3 z-20 p-2 sm:p-2.5 rounded-xl bg-[#080808]/85 backdrop-blur-md border border-[#C59B27]/40 text-xs shadow-lg flex items-center gap-2">
                       {renderBadgeIcon(activeSlide.badgeBottom.icon)}
                       <div>
                         <div className="font-extrabold text-white text-[11px]">
                           {activeSlide.badgeBottom.title}
                         </div>
-                        <div className="text-[9px] sm:text-[10px] text-slate-400">
+                        <div className="text-[9px] sm:text-[10px] text-neutral-400">
                           {activeSlide.badgeBottom.subtitle}
                         </div>
                       </div>
                     </div>
 
-                    <div className="absolute bottom-0 left-0 right-0 z-20 p-4 bg-gradient-to-t from-[#070B14] via-[#070B14]/90 to-transparent">
+                    <div className="absolute bottom-0 left-0 right-0 z-20 p-4 bg-gradient-to-t from-[#080808] via-[#080808]/90 to-transparent">
                       <h3 className="text-sm sm:text-base font-extrabold text-white leading-snug drop-shadow-md">
                         {activeSlide.title}
                       </h3>
-                      <p className="text-[11px] sm:text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-[11px] sm:text-xs text-neutral-300 mt-1 line-clamp-2 leading-relaxed">
                         {activeSlide.highlight}
                       </p>
                     </div>
                   </div>
 
                   {/* Slider Control Bar */}
-                  <div className="p-3 bg-[#0B1222]/95 border-t border-white/10 flex items-center justify-between gap-2">
+                  <div className="p-3 bg-[#121212]/95 border-t border-white/10 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
                       {slides.map((_, i) => (
                         <button
@@ -383,7 +383,7 @@ export function HeroSection({
                       <button
                         type="button"
                         onClick={() => setIsPaused(!isPaused)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                         aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
                       >
                         {isPaused ? <Play size={13} /> : <Pause size={13} />}
@@ -391,7 +391,7 @@ export function HeroSection({
                       <button
                         type="button"
                         onClick={handlePrev}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                         aria-label="Previous slide"
                       >
                         <ChevronLeft size={16} />
@@ -399,7 +399,7 @@ export function HeroSection({
                       <button
                         type="button"
                         onClick={handleNext}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                         aria-label="Next slide"
                       >
                         <ChevronRight size={16} />

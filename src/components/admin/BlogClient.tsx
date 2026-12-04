@@ -558,7 +558,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="text-xs font-semibold text-[#667085]">Total Articles</div>
-          <div className="text-2xl font-extrabold text-[#070B14] mt-1">{posts.length}</div>
+          <div className="text-2xl font-extrabold text-[#080808] mt-1">{posts.length}</div>
           <div className="text-[11px] text-[#B38728] mt-1 font-medium">All database records</div>
         </div>
 
@@ -577,7 +577,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
           <div>
             <div className="text-xs font-semibold text-[#667085]">Topic Categories</div>
-            <div className="text-2xl font-extrabold text-[#070B14] mt-1">{categories.length}</div>
+            <div className="text-2xl font-extrabold text-[#080808] mt-1">{categories.length}</div>
             <Link
               href="/admin/blog/categories"
               className="text-[11px] text-[#C59B27] hover:underline font-bold mt-1 inline-flex items-center gap-1"
@@ -600,7 +600,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
               WordPress-Style Studio
             </span>
           </div>
-          <h1 className="text-2xl font-extrabold text-[#070B14]">
+          <h1 className="text-2xl font-extrabold text-[#080808]">
             Articles & Thought Leadership CMS
           </h1>
           <p className="text-xs text-[#667085] mt-1">
@@ -611,7 +611,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
         <div className="flex items-center gap-2.5">
           <Link
             href="/admin/seo-tools"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E4E7EC] hover:border-[#C59B27]/40 text-[#070B14] hover:text-[#C59B27] text-xs font-semibold shadow-2xs transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E4E7EC] hover:border-[#C59B27]/40 text-[#080808] hover:text-[#C59B27] text-xs font-semibold shadow-2xs transition-all"
           >
             <Sliders size={14} className="text-[#C59B27]" />
             <span>Global SEO Tools</span>
@@ -636,8 +636,8 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
             onClick={() => setStatusFilter("all")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               statusFilter === "all"
-                ? "bg-[#070B14] text-[#D4AF37]"
-                : "text-slate-600 hover:text-[#070B14] hover:bg-slate-100"
+                ? "bg-[#080808] text-[#D4AF37]"
+                : "text-slate-600 hover:text-[#080808] hover:bg-slate-100"
             }`}
           >
             All ({posts.length})
@@ -647,8 +647,8 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
             onClick={() => setStatusFilter("published")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               statusFilter === "published"
-                ? "bg-[#070B14] text-[#D4AF37]"
-                : "text-slate-600 hover:text-[#070B14] hover:bg-slate-100"
+                ? "bg-[#080808] text-[#D4AF37]"
+                : "text-slate-600 hover:text-[#080808] hover:bg-slate-100"
             }`}
           >
             Published ({publishedCount})
@@ -658,8 +658,8 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
             onClick={() => setStatusFilter("draft")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               statusFilter === "draft"
-                ? "bg-[#070B14] text-[#D4AF37]"
-                : "text-slate-600 hover:text-[#070B14] hover:bg-slate-100"
+                ? "bg-[#080808] text-[#D4AF37]"
+                : "text-slate-600 hover:text-[#080808] hover:bg-slate-100"
             }`}
           >
             Drafts ({draftCount})
@@ -671,21 +671,21 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
           <div className="relative flex-1 sm:w-64">
             <Search
               size={15}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
             />
             <input
               type="text"
               placeholder="Search title or slug..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#FAF8F5] border border-slate-200 rounded-lg text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#FAF8F5] border border-slate-200 rounded-lg text-[#080808] focus:outline-none focus:border-[#C59B27]"
             />
           </div>
 
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-1.5 text-xs bg-[#FAF8F5] border border-slate-200 rounded-lg text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+            className="px-3 py-1.5 text-xs bg-[#FAF8F5] border border-slate-200 rounded-lg text-[#080808] focus:outline-none focus:border-[#C59B27]"
           >
             <option value="all">All Categories ({categories.length})</option>
             {categories.map((c) => (
@@ -715,7 +715,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
             <tbody className="divide-y divide-slate-100">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-slate-400">
+                  <td colSpan={7} className="py-12 text-center text-neutral-400">
                     No articles found matching your criteria. Click &quot;Write New Article&quot; to begin.
                   </td>
                 </tr>
@@ -742,7 +742,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                             />
                           </div>
                           <div className="min-w-0">
-                            <div className="font-bold text-[#070B14] truncate max-w-sm sm:max-w-md group-hover:text-[#C59B27] transition-colors">
+                            <div className="font-bold text-[#080808] truncate max-w-sm sm:max-w-md group-hover:text-[#C59B27] transition-colors">
                               {post.title}
                             </div>
                             <div className="text-[11px] font-mono text-[#667085] flex items-center gap-1 mt-0.5">
@@ -828,10 +828,10 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
 
       {/* 5. WORDPRESS / GUTENBERG-STYLE STUDIO EDITOR (FULL SCREEN OVERLAY) */}
       {isEditorOpen && (
-        <div className="fixed inset-0 z-50 bg-[#070B14]/90 backdrop-blur-sm flex items-center justify-center p-0 sm:p-3 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-[#080808]/90 backdrop-blur-sm flex items-center justify-center p-0 sm:p-3 animate-in fade-in duration-200">
           <div className="bg-white w-full h-full max-w-[1550px] max-h-[96vh] rounded-none sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-[#C59B27]/30">
             {/* Top WordPress Studio Bar */}
-            <div className="h-16 px-4 sm:px-6 bg-[#070B14] text-white flex items-center justify-between border-b border-[#C59B27]/20 shrink-0">
+            <div className="h-16 px-4 sm:px-6 bg-[#080808] text-white flex items-center justify-between border-b border-[#C59B27]/20 shrink-0">
               <div className="flex items-center gap-3">
                 {/* WordPress "W" Logo */}
                 <button
@@ -850,7 +850,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                       {editingPost ? "Editing Post" : "Drafting New Post"}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-[11px] text-neutral-400">
                     {wordCount} Words • {estimatedReadTime} • {charCount} Chars
                   </div>
                 </div>
@@ -864,7 +864,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                   className={`px-3 py-1.5 rounded-lg font-semibold transition-colors ${
                     editorMode === "visual"
                       ? "bg-gradient-to-r from-[#D4AF37] to-[#B38728] text-white shadow-sm font-bold"
-                      : "text-slate-300 hover:text-white"
+                      : "text-neutral-300 hover:text-white"
                   }`}
                 >
                   Visual Editor
@@ -875,7 +875,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                   className={`px-3 py-1.5 rounded-lg font-semibold transition-colors flex items-center gap-1.5 ${
                     editorMode === "preview"
                       ? "bg-gradient-to-r from-[#D4AF37] to-[#B38728] text-white shadow-sm font-bold"
-                      : "text-slate-300 hover:text-white"
+                      : "text-neutral-300 hover:text-white"
                   }`}
                 >
                   <Eye size={13} />
@@ -887,7 +887,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                   className={`px-3 py-1.5 rounded-lg font-semibold transition-colors flex items-center gap-1.5 ${
                     editorMode === "code"
                       ? "bg-gradient-to-r from-[#D4AF37] to-[#B38728] text-white shadow-sm font-bold"
-                      : "text-slate-300 hover:text-white"
+                      : "text-neutral-300 hover:text-white"
                   }`}
                 >
                   <Code size={13} />
@@ -930,7 +930,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                   className={`p-2 rounded-xl border transition-colors ${
                     isSidebarOpen
                       ? "bg-[#C59B27]/20 border-[#C59B27]/40 text-[#D4AF37]"
-                      : "border-white/10 text-slate-400 hover:text-white"
+                      : "border-white/10 text-neutral-400 hover:text-white"
                   }`}
                 >
                   <Settings size={17} />
@@ -940,7 +940,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                   type="button"
                   onClick={() => setIsEditorOpen(false)}
                   title="Close Studio"
-                  className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/10 transition-colors"
+                  className="p-2 text-neutral-400 hover:text-white rounded-xl hover:bg-white/10 transition-colors"
                 >
                   <X size={18} />
                 </button>
@@ -967,7 +967,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                       <button
                         type="button"
                         onClick={() => insertFormatting("## ", "\n")}
-                        className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs font-bold text-[#070B14] hover:bg-slate-100 flex items-center gap-1 shadow-2xs"
+                        className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs font-bold text-[#080808] hover:bg-slate-100 flex items-center gap-1 shadow-2xs"
                         title="Heading 2"
                       >
                         <Heading2 size={14} /> H2
@@ -975,7 +975,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                       <button
                         type="button"
                         onClick={() => insertFormatting("### ", "\n")}
-                        className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs font-bold text-[#070B14] hover:bg-slate-100 flex items-center gap-1 shadow-2xs"
+                        className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs font-bold text-[#080808] hover:bg-slate-100 flex items-center gap-1 shadow-2xs"
                         title="Heading 3"
                       >
                         <Heading3 size={14} /> H3
@@ -1062,7 +1062,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                       <button
                         type="button"
                         onClick={() => openMediaModal("content")}
-                        className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs font-bold text-[#070B14] hover:bg-slate-100 flex items-center gap-1.5 shadow-2xs hover:text-[#C59B27] transition-colors"
+                        className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E4E7EC] text-xs font-bold text-[#080808] hover:bg-slate-100 flex items-center gap-1.5 shadow-2xs hover:text-[#C59B27] transition-colors"
                         title="Upload from Device or Select from Media Library"
                       >
                         <UploadCloud size={14} className="text-[#C59B27]" />
@@ -1104,7 +1104,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                             <span>Article Title</span>
                             <span className="text-rose-500 font-extrabold">*</span>
                           </label>
-                          <span className="text-[10px] text-slate-400 font-mono">
+                          <span className="text-[10px] text-neutral-400 font-mono">
                             {form.title.length} characters
                           </span>
                         </div>
@@ -1115,7 +1115,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                           value={form.title}
                           onChange={(e) => handleTitleChange(e.target.value)}
                           placeholder="e.g. Next-Generation Cloud Architecture for Enterprises"
-                          className={`w-full text-2xl sm:text-3xl font-extrabold text-[#070B14] placeholder:text-slate-300 border rounded-2xl p-4 bg-[#FAF8F5]/60 focus:bg-white focus:outline-none transition-all leading-tight ${
+                          className={`w-full text-2xl sm:text-3xl font-extrabold text-[#080808] placeholder:text-neutral-300 border rounded-2xl p-4 bg-[#FAF8F5]/60 focus:bg-white focus:outline-none transition-all leading-tight ${
                             error && !form.title.trim()
                               ? "border-rose-400 ring-2 ring-rose-200"
                               : "border-[#E4E7EC] focus:border-[#C59B27] focus:ring-2 focus:ring-[#C59B27]/20"
@@ -1134,19 +1134,19 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                                 type="text"
                                 value={form.slug}
                                 onChange={(e) => setForm({ ...form, slug: e.target.value })}
-                                className="px-2 py-0.5 rounded bg-slate-100 text-[#070B14] border border-slate-200 focus:outline-none focus:border-[#C59B27] text-xs font-mono"
+                                className="px-2 py-0.5 rounded bg-slate-100 text-[#080808] border border-slate-200 focus:outline-none focus:border-[#C59B27] text-xs font-mono"
                               />
                               <button
                                 type="button"
                                 onClick={() => setIsEditingSlug(false)}
-                                className="px-2 py-0.5 rounded bg-[#070B14] text-white text-[10px] font-semibold"
+                                className="px-2 py-0.5 rounded bg-[#080808] text-white text-[10px] font-semibold"
                               >
                                 OK
                               </button>
                             </div>
                           ) : (
                             <div className="flex items-center gap-1.5">
-                              <span className="font-bold text-[#070B14]">{form.slug || "post-slug"}</span>
+                              <span className="font-bold text-[#080808]">{form.slug || "post-slug"}</span>
                               <button
                                 type="button"
                                 onClick={() => setIsEditingSlug(true)}
@@ -1161,7 +1161,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                                   setCopiedLink(true);
                                   setTimeout(() => setCopiedLink(false), 2000);
                                 }}
-                                className="p-1 text-slate-400 hover:text-[#070B14] rounded"
+                                className="p-1 text-neutral-400 hover:text-[#080808] rounded"
                                 title="Copy URL"
                               >
                                 {copiedLink ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
@@ -1172,13 +1172,13 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
 
                         {/* Inline Category Selector */}
                         <div className="flex items-center gap-2">
-                          <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
+                          <label className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 shrink-0">
                             Category:
                           </label>
                           <select
                             value={form.categoryId || categories[0]?.id || ""}
                             onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
-                            className="px-2.5 py-1 text-xs font-semibold bg-[#FAF8F5] border border-slate-200 rounded-lg text-[#070B14] focus:outline-none focus:border-[#C59B27]"
+                            className="px-2.5 py-1 text-xs font-semibold bg-[#FAF8F5] border border-slate-200 rounded-lg text-[#080808] focus:outline-none focus:border-[#C59B27]"
                           >
                             {categories.map((c) => (
                               <option key={c.id} value={c.id}>
@@ -1199,7 +1199,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                           value={form.excerpt}
                           onChange={(e) => setForm({ ...form, excerpt: e.target.value })}
                           placeholder="Write a concise 2-sentence summary that appears in search results and post cards..."
-                          className="w-full p-3 border border-slate-200/80 rounded-xl text-xs sm:text-sm text-[#070B14] focus:border-[#C59B27] focus:outline-none leading-relaxed bg-[#FAF8F5]"
+                          className="w-full p-3 border border-slate-200/80 rounded-xl text-xs sm:text-sm text-[#080808] focus:border-[#C59B27] focus:outline-none leading-relaxed bg-[#FAF8F5]"
                         />
                       </div>
 
@@ -1209,7 +1209,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                           <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                             Article Body (Markdown / Gutenberg Structured Content) <span className="text-rose-500">*</span>
                           </label>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-neutral-400">
                             Drop images directly here or click &ldquo;Add Media&rdquo;
                           </span>
                         </div>
@@ -1230,7 +1230,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                               handleTextareaDrop(e);
                             }}
                             placeholder="Write your article content here... Use the Gutenberg toolbar above for headings, lists, and formatting, or click 'Add Media' to upload images."
-                            className={`w-full p-4 border rounded-xl text-sm sm:text-base font-normal text-[#101828] focus:border-[#C59B27] focus:outline-none leading-relaxed font-sans transition-all ${
+                            className={`w-full p-4 border rounded-xl text-sm sm:text-base font-normal text-[#141414] focus:border-[#C59B27] focus:outline-none leading-relaxed font-sans transition-all ${
                               isDragging
                                 ? "border-[#C59B27] ring-4 ring-[#C59B27]/20 bg-[#FAF8F5]"
                                 : "border-slate-200/90 bg-white"
@@ -1239,7 +1239,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                           {isUploading && (
                             <div className="absolute inset-0 bg-white/80 backdrop-blur-2xs flex flex-col items-center justify-center rounded-xl gap-2 z-10">
                               <Loader2 size={24} className="animate-spin text-[#C59B27]" />
-                              <span className="text-xs font-bold text-[#070B14]">Uploading media asset...</span>
+                              <span className="text-xs font-bold text-[#080808]">Uploading media asset...</span>
                             </div>
                           )}
                         </div>
@@ -1255,7 +1255,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                       <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C59B27]/10 text-[#B38728] border border-[#C59B27]/30">
                         {categories.find((c) => c.id === form.categoryId)?.name || "Technology"}
                       </span>
-                      <h1 className="text-3xl sm:text-4xl font-extrabold text-[#070B14] leading-tight">
+                      <h1 className="text-3xl sm:text-4xl font-extrabold text-[#080808] leading-tight">
                         {form.title || "Untitled Article"}
                       </h1>
                       <div className="flex items-center gap-3 text-xs text-[#667085]">
@@ -1279,7 +1279,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                       {form.excerpt || "No excerpt provided yet."}
                     </div>
 
-                    <div className="prose prose-slate max-w-none text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+                    <div className="prose prose-slate max-w-none text-neutral-800 text-sm sm:text-base leading-relaxed whitespace-pre-line">
                       {form.content}
                     </div>
                   </div>
@@ -1295,7 +1295,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                       rows={25}
                       value={form.content}
                       onChange={(e) => setForm({ ...form, content: e.target.value })}
-                      className="w-full p-4 border border-slate-200/80 rounded-xl font-mono text-xs text-[#070B14] bg-[#FAF8F5] focus:border-[#C59B27] focus:outline-none leading-relaxed"
+                      className="w-full p-4 border border-slate-200/80 rounded-xl font-mono text-xs text-[#080808] bg-[#FAF8F5] focus:border-[#C59B27] focus:outline-none leading-relaxed"
                     />
                   </div>
                 )}
@@ -1311,8 +1311,8 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                       onClick={() => setSidebarTab("post")}
                       className={`flex-1 py-3 px-2 text-center border-b-2 transition-colors flex items-center justify-center gap-1.5 ${
                         sidebarTab === "post"
-                          ? "border-[#C59B27] text-[#070B14] font-bold"
-                          : "border-transparent hover:text-[#070B14]"
+                          ? "border-[#C59B27] text-[#080808] font-bold"
+                          : "border-transparent hover:text-[#080808]"
                       }`}
                     >
                       <Settings size={14} />
@@ -1323,8 +1323,8 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                       onClick={() => setSidebarTab("seo")}
                       className={`flex-1 py-3 px-2 text-center border-b-2 transition-colors flex items-center justify-center gap-1.5 ${
                         sidebarTab === "seo"
-                          ? "border-[#C59B27] text-[#070B14] font-bold"
-                          : "border-transparent hover:text-[#070B14]"
+                          ? "border-[#C59B27] text-[#080808] font-bold"
+                          : "border-transparent hover:text-[#080808]"
                       }`}
                     >
                       <Sparkles size={14} className="text-[#C59B27]" />
@@ -1346,7 +1346,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                         <select
                           value={form.status}
                           onChange={(e) => setForm({ ...form, status: e.target.value })}
-                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#080808] focus:border-[#C59B27] focus:outline-none"
                         >
                           <option value="published">Published (Live on Website)</option>
                           <option value="draft">Draft (Private Admin Only)</option>
@@ -1369,7 +1369,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                         <select
                           value={form.categoryId}
                           onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
-                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#080808] focus:border-[#C59B27] focus:outline-none"
                         >
                           {categories.map((c) => (
                             <option key={c.id} value={c.id}>
@@ -1388,7 +1388,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                           type="text"
                           value={form.author}
                           onChange={(e) => setForm({ ...form, author: e.target.value })}
-                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#080808] focus:border-[#C59B27] focus:outline-none"
                         />
                       </div>
 
@@ -1402,7 +1402,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                           value={form.readTime}
                           onChange={(e) => setForm({ ...form, readTime: e.target.value })}
                           placeholder="5 min read"
-                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#080808] focus:border-[#C59B27] focus:outline-none"
                         />
                       </div>
 
@@ -1436,7 +1436,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                             type="button"
                             onClick={() => featuredFileInputRef.current?.click()}
                             disabled={isUploading}
-                            className="px-2.5 py-2 rounded-xl bg-white border border-[#E4E7EC] text-xs font-bold text-[#070B14] hover:bg-slate-50 flex items-center justify-center gap-1.5 shadow-2xs hover:border-[#C59B27] transition-all disabled:opacity-50"
+                            className="px-2.5 py-2 rounded-xl bg-white border border-[#E4E7EC] text-xs font-bold text-[#080808] hover:bg-slate-50 flex items-center justify-center gap-1.5 shadow-2xs hover:border-[#C59B27] transition-all disabled:opacity-50"
                           >
                             <UploadCloud size={14} className="text-[#C59B27]" />
                             <span>{isUploading ? "Uploading..." : "Upload Image"}</span>
@@ -1444,7 +1444,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                           <button
                             type="button"
                             onClick={() => openMediaModal("featured")}
-                            className="px-2.5 py-2 rounded-xl bg-white border border-[#E4E7EC] text-xs font-bold text-[#070B14] hover:bg-slate-50 flex items-center justify-center gap-1.5 shadow-2xs hover:border-[#C59B27] transition-all"
+                            className="px-2.5 py-2 rounded-xl bg-white border border-[#E4E7EC] text-xs font-bold text-[#080808] hover:bg-slate-50 flex items-center justify-center gap-1.5 shadow-2xs hover:border-[#C59B27] transition-all"
                           >
                             <ImageIcon size={14} className="text-[#C59B27]" />
                             <span>Media Library</span>
@@ -1470,7 +1470,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                             value={form.coverImage}
                             onChange={(e) => setForm({ ...form, coverImage: e.target.value })}
                             placeholder="https://images.unsplash.com/... or /uploads/..."
-                            className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                            className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#080808] focus:border-[#C59B27] focus:outline-none"
                           />
                         </div>
 
@@ -1496,7 +1496,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                                   className="w-full h-full object-cover"
                                 />
                               </div>
-                              <div className="text-[10px] font-semibold text-[#070B14] truncate">
+                              <div className="text-[10px] font-semibold text-[#080808] truncate">
                                 {preset.name}
                               </div>
                             </button>
@@ -1506,25 +1506,25 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
 
                       {/* Statistics */}
                       <div className="pt-4 border-t border-slate-200">
-                        <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                        <div className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider mb-2">
                           Document Metrics
                         </div>
                         <div className="space-y-1.5 text-xs text-slate-600">
                           <div className="flex justify-between">
                             <span>Words:</span>
-                            <span className="font-bold text-[#070B14]">{wordCount}</span>
+                            <span className="font-bold text-[#080808]">{wordCount}</span>
                           </div>
                           <div className="flex justify-between">
                             <span>Characters:</span>
-                            <span className="font-bold text-[#070B14]">{charCount}</span>
+                            <span className="font-bold text-[#080808]">{charCount}</span>
                           </div>
                           <div className="flex justify-between">
                             <span>Paragraphs:</span>
-                            <span className="font-bold text-[#070B14]">{paragraphCount}</span>
+                            <span className="font-bold text-[#080808]">{paragraphCount}</span>
                           </div>
                           <div className="flex justify-between">
                             <span>Headings (H2/H3):</span>
-                            <span className="font-bold text-[#070B14]">{headingCount}</span>
+                            <span className="font-bold text-[#080808]">{headingCount}</span>
                           </div>
                         </div>
                       </div>
@@ -1537,7 +1537,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                       {/* Overall Health Score Card */}
                       <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+                          <span className="text-xs font-bold text-[#080808] uppercase tracking-wider">
                             SEO Health Grade
                           </span>
                           <span className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${getScoreColor(seoScore)}`}>
@@ -1576,9 +1576,9 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                           value={focusKeyword}
                           onChange={(e) => setFocusKeyword(e.target.value)}
                           placeholder="e.g. Enterprise Web Development"
-                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#070B14] focus:border-[#C59B27] focus:outline-none"
+                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#080808] focus:border-[#C59B27] focus:outline-none"
                         />
-                        <p className="text-[10px] text-slate-400 mt-1">
+                        <p className="text-[10px] text-neutral-400 mt-1">
                           The target query users type to find this article.
                         </p>
                       </div>
@@ -1595,8 +1595,8 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                               onClick={() => setDevicePreview("desktop")}
                               className={`p-1 rounded ${
                                 devicePreview === "desktop"
-                                  ? "bg-slate-100 text-[#070B14]"
-                                  : "text-slate-400"
+                                  ? "bg-slate-100 text-[#080808]"
+                                  : "text-neutral-400"
                               }`}
                               title="Desktop Preview"
                             >
@@ -1607,8 +1607,8 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                               onClick={() => setDevicePreview("mobile")}
                               className={`p-1 rounded ${
                                 devicePreview === "mobile"
-                                  ? "bg-slate-100 text-[#070B14]"
-                                  : "text-slate-400"
+                                  ? "bg-slate-100 text-[#080808]"
+                                  : "text-neutral-400"
                               }`}
                               title="Mobile Preview"
                             >
@@ -1647,7 +1647,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                           value={form.seoTitle}
                           onChange={(e) => setForm({ ...form, seoTitle: e.target.value })}
                           placeholder={form.title || "Custom Google title..."}
-                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#070B14] focus:border-[#C59B27] focus:outline-none mb-1.5"
+                          className="w-full px-3 py-2 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#080808] focus:border-[#C59B27] focus:outline-none mb-1.5"
                         />
                         <div className="w-full bg-slate-100 rounded-full h-1 overflow-hidden">
                           <div
@@ -1680,7 +1680,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                           value={form.seoDescription}
                           onChange={(e) => setForm({ ...form, seoDescription: e.target.value })}
                           placeholder={form.excerpt || "Custom Google description..."}
-                          className="w-full p-3 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#070B14] focus:border-[#C59B27] focus:outline-none leading-relaxed mb-1.5"
+                          className="w-full p-3 border border-[#E4E7EC] rounded-xl text-xs bg-white text-[#080808] focus:border-[#C59B27] focus:outline-none leading-relaxed mb-1.5"
                         />
                         <div className="w-full bg-slate-100 rounded-full h-1 overflow-hidden">
                           <div
@@ -1811,7 +1811,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                     <UploadCloud size={18} />
                   </div>
                   <div>
-                    <h2 className="text-sm sm:text-base font-bold text-[#070B14]">
+                    <h2 className="text-sm sm:text-base font-bold text-[#080808]">
                       {mediaModalTarget === "featured" ? "Set Featured Cover Image" : "Add Media Asset"}
                     </h2>
                     <p className="text-[11px] text-slate-500 hidden sm:block">
@@ -1827,8 +1827,8 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                     onClick={() => setMediaTab("upload")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       mediaTab === "upload"
-                        ? "bg-white text-[#070B14] shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
+                        ? "bg-white text-[#080808] shadow-xs"
+                        : "text-slate-600 hover:text-neutral-900"
                     }`}
                   >
                     Upload Files
@@ -1838,8 +1838,8 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                     onClick={() => setMediaTab("library")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       mediaTab === "library"
-                        ? "bg-white text-[#070B14] shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
+                        ? "bg-white text-[#080808] shadow-xs"
+                        : "text-slate-600 hover:text-neutral-900"
                     }`}
                   >
                     Media Library ({mediaLibrary.length})
@@ -1849,8 +1849,8 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                     onClick={() => setMediaTab("url")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       mediaTab === "url"
-                        ? "bg-white text-[#070B14] shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
+                        ? "bg-white text-[#080808] shadow-xs"
+                        : "text-slate-600 hover:text-neutral-900"
                     }`}
                   >
                     Insert from URL
@@ -1861,7 +1861,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
               <button
                 type="button"
                 onClick={() => setIsMediaModalOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+                className="p-1.5 text-neutral-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
               >
                 <X size={20} />
               </button>
@@ -1903,7 +1903,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                         <UploadCloud size={32} />
                       )}
                     </div>
-                    <h3 className="text-base font-bold text-[#070B14] mb-1">
+                    <h3 className="text-base font-bold text-[#080808] mb-1">
                       {isUploading ? "Uploading to Server..." : "Drop image files here to upload"}
                     </h3>
                     <p className="text-xs text-slate-500 mb-6">
@@ -1935,7 +1935,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                   <div className="flex-1 flex flex-col p-4 overflow-hidden border-r border-slate-200 bg-white">
                     <div className="flex items-center justify-between mb-3 gap-3">
                       <div className="relative flex-1 max-w-sm">
-                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
                         <input
                           type="text"
                           value={mediaSearch}
@@ -1991,10 +1991,10 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                         })}
 
                       {mediaLibrary.length === 0 && (
-                        <div className="col-span-full py-16 text-center text-slate-400">
+                        <div className="col-span-full py-16 text-center text-neutral-400">
                           <ImageIcon size={40} className="mx-auto mb-2 opacity-50" />
                           <p className="text-xs font-semibold">No media assets in library yet.</p>
-                          <p className="text-[11px] text-slate-400 mt-0.5">Click below to upload an image from your device.</p>
+                          <p className="text-[11px] text-neutral-400 mt-0.5">Click below to upload an image from your device.</p>
                           <button
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
@@ -2010,7 +2010,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
 
                   {/* Attachment Details Sidebar */}
                   <div className="w-full md:w-72 p-4 bg-[#FAF8F5] overflow-y-auto space-y-4 shrink-0 border-t md:border-t-0 md:border-l border-slate-200">
-                    <h3 className="text-xs font-bold text-[#070B14] uppercase tracking-wider">
+                    <h3 className="text-xs font-bold text-[#080808] uppercase tracking-wider">
                       Attachment Details
                     </h3>
 
@@ -2075,7 +2075,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
                         </div>
                       </div>
                     ) : (
-                      <p className="text-xs text-slate-400 italic">
+                      <p className="text-xs text-neutral-400 italic">
                         Select an image from the library grid to view details and insert options.
                       </p>
                     )}
@@ -2087,7 +2087,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
               {mediaTab === "url" && (
                 <div className="flex-1 p-6 sm:p-10 flex flex-col items-center justify-center overflow-y-auto">
                   <div className="w-full max-w-lg bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-                    <h3 className="text-sm font-bold text-[#070B14]">
+                    <h3 className="text-sm font-bold text-[#080808]">
                       Insert Image via External URL
                     </h3>
                     <div>
@@ -2149,7 +2149,7 @@ export function BlogClient({ initialPosts, categories }: BlogClientProps) {
             <div className="px-6 py-3.5 border-t border-slate-200 bg-white flex items-center justify-between shrink-0">
               <div className="text-xs text-slate-500">
                 {selectedMediaUrl ? (
-                  <span className="font-semibold text-[#070B14]">Asset ready to insert</span>
+                  <span className="font-semibold text-[#080808]">Asset ready to insert</span>
                 ) : (
                   <span>Choose or upload an image to continue</span>
                 )}

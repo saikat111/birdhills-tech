@@ -181,7 +181,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-[#101828]">
+      <body className="min-h-full flex flex-col bg-white text-[#141414]">
         <NavigationProgress />
         <Header />
         <main className="flex-1 min-w-0 w-full">{children}</main>

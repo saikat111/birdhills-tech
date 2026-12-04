@@ -18,7 +18,7 @@ export default function BookMeetingPage() {
   return (
     <div className="flex flex-col min-h-screen pt-24">
       {/* 1. VISUAL HERO WITH EXECUTIVE BACKGROUND */}
-      <section className="relative py-24 md:py-32 bg-[#070B14] text-white overflow-hidden">
+      <section className="relative py-24 md:py-32 bg-[#080808] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/generated/page_contact_hero.jpg"
@@ -28,8 +28,8 @@ export default function BookMeetingPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/80 to-[#070B14]/50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/90 via-transparent to-[#070B14]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/80 to-[#080808]/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/90 via-transparent to-[#080808]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -40,7 +40,7 @@ export default function BookMeetingPage() {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
               Book a Strategic Consultation.
             </h1>
-            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
+            <p className="text-lg sm:text-xl text-neutral-300 leading-relaxed font-normal">
               Schedule a dedicated 45-minute briefing with our senior technology directors and growth consultants. In-person or via secure video conference.
             </p>
           </div>
@@ -59,7 +59,7 @@ export default function BookMeetingPage() {
             {/* Sidebar Context */}
             <div className="lg:col-span-5 space-y-8">
               <div className="p-8 rounded-3xl bg-white border border-[#E4E7EC] space-y-6 shadow-sm">
-                <h3 className="text-lg font-bold text-[#070B14]">
+                <h3 className="text-lg font-bold text-[#080808]">
                   What to Expect from the Session
                 </h3>
 
@@ -67,21 +67,21 @@ export default function BookMeetingPage() {
                   <li className="flex items-start gap-3">
                     <CheckCircle2 size={18} className="text-[#C59B27] shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-bold text-[#070B14]">Commercial Architecture Audit:</span>{" "}
+                      <span className="font-bold text-[#080808]">Commercial Architecture Audit:</span>{" "}
                       We review your current website, conversion funnel, and technical bottlenecks.
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <CheckCircle2 size={18} className="text-[#C59B27] shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-bold text-[#070B14]">Tailored Technical Scope:</span> Clear
+                      <span className="font-bold text-[#080808]">Tailored Technical Scope:</span> Clear
                       recommendations on framework selection, timelines, and realistic milestones.
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <CheckCircle2 size={18} className="text-[#C59B27] shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-bold text-[#070B14]">Confidential & Direct:</span> You
+                      <span className="font-bold text-[#080808]">Confidential & Direct:</span> You
                       speak directly with senior practitioners, not junior sales representatives.
                     </div>
                   </li>
@@ -100,11 +100,11 @@ export default function BookMeetingPage() {
               </div>
 
               {/* Office Callout */}
-              <div className="p-8 rounded-3xl bg-[#070B14] border border-[#C59B27]/25 text-white space-y-4 shadow-lg">
+              <div className="p-8 rounded-3xl bg-[#080808] border border-[#C59B27]/25 text-white space-y-4 shadow-lg">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
                   In-Person Consultations & Executive Briefings
                 </div>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
                   We welcome meetings at our corporate offices or can arrange an executive briefing at your enterprise headquarters.
                 </p>
                 <div className="pt-2 flex items-center justify-between">
