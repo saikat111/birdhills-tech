@@ -425,18 +425,25 @@ export function VisualSectionsRenderer({
 interface CmsRichContentProps {
   data?: ManagedPageContentData | null;
   theme?: "light" | "dark";
+  excludeSectionKeys?: string[];
 }
 
-export function CmsRichContent({ data, theme = "light" }: CmsRichContentProps) {
+export function CmsRichContent({
+  data,
+  theme = "light",
+  excludeSectionKeys = [],
+}: CmsRichContentProps) {
   if (!data) return null;
+  const excludeSet = new Set(excludeSectionKeys);
+  const filteredSections = (data.sections || []).filter(
+    (s) => s.visible !== false && (!s.sectionKey || !excludeSet.has(s.sectionKey))
+  );
   const hasBody = Boolean(
     data.bodyHtml && data.bodyHtml.replace(/<[^>]+>/g, "").trim().length > 0
   );
   const hasSecondary = Boolean(data.secondaryImage);
   const hasGallery = Boolean(data.galleryImages && data.galleryImages.length > 0);
-  const hasSections = Boolean(
-    data.sections && data.sections.some((s) => s.visible !== false)
-  );
+  const hasSections = filteredSections.length > 0;
 
   if (!hasBody && !hasSecondary && !hasGallery && !hasSections) {
     return null;
@@ -446,7 +453,7 @@ export function CmsRichContent({ data, theme = "light" }: CmsRichContentProps) {
 
   return (
     <div className="w-full">
-      {hasSections && <VisualSectionsRenderer sections={data.sections} />}
+      {hasSections && <VisualSectionsRenderer sections={filteredSections} />}
 
       {(hasBody || hasSecondary || hasGallery) && (
         <section

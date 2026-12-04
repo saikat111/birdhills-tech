@@ -24,6 +24,7 @@ import FaqAccordion, { FaqItem } from "@/components/common/FaqAccordion";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 import CmsRichContent from "@/components/common/CmsRichContent";
 import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
+import { findManagedSection } from "@/lib/defaultSections";
 
 export const revalidate = 60;
 
@@ -74,6 +75,8 @@ const ABOUT_FAQS: FaqItem[] = [
 
 export default async function AboutPage() {
   const cmsData = await getManagedPageData("about", "ae");
+  const philosophySec = findManagedSection(cmsData?.sections, "about_philosophy");
+  const finalCtaSec = findManagedSection(cmsData?.sections, "final_cta");
   const capabilities = [
     {
       domain: "Technology",
@@ -213,21 +216,27 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <CmsRichContent data={cmsData} theme="light" />
+      <CmsRichContent
+        data={cmsData}
+        theme="light"
+        excludeSectionKeys={["about_philosophy", "final_cta"]}
+      />
 
       {/* 2. PHILOSOPHY & STORY */}
+      {(!philosophySec || philosophySec.visible !== false) && (
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="text-xs font-bold tracking-widest text-[#C59B27] uppercase">
-                OUR PHILOSOPHY
+                {philosophySec?.eyebrow || "OUR PHILOSOPHY"}
               </div>
               <blockquote className="text-2xl sm:text-3xl font-bold text-[#070B14] leading-snug border-l-4 border-[#C59B27] pl-6 italic">
-                &ldquo;Technology should not simply exist. It should create commercial momentum for the business behind it.&rdquo;
+                &ldquo;{philosophySec?.headline || "Technology should not simply exist. It should create commercial momentum for the business behind it."}&rdquo;
               </blockquote>
               <p className="text-base text-[#667085] leading-relaxed">
-                Too many companies find themselves navigating fragmented partners: IT firms that lack creative sophistication, design studios that disregard technical performance, and digital marketing agencies that cannot write a single line of clean code.
+                {philosophySec?.subcopy ||
+                  "Too many companies find themselves navigating fragmented partners: IT firms that lack creative sophistication, design studios that disregard technical performance, and digital marketing agencies that cannot write a single line of clean code."}
               </p>
               <p className="text-base text-[#667085] leading-relaxed">
                 Bird Hills Tech was built to eliminate that friction. By uniting software engineering, creative design, and data-driven customer acquisition under one senior team, we give ambitious businesses the complete digital capability they need to lead their markets.
@@ -237,8 +246,8 @@ export default async function AboutPage() {
             <div className="lg:col-span-6">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-slate-900 border border-slate-200">
                 <Image
-                  src="/images/generated/hero_software_squad.jpg"
-                  alt="Bird Hills Tech engineering and creative leadership team collaborating on enterprise digital platforms"
+                  src={philosophySec?.image || "/images/generated/hero_software_squad.jpg"}
+                  alt={philosophySec?.imageAlt || "Bird Hills Tech engineering and creative leadership team collaborating on enterprise digital platforms"}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
@@ -260,6 +269,7 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 3. THE COMBINATION ADVANTAGE (TECH × CREATIVE × GROWTH) */}
       <section className="py-24 bg-[#FAF8F5] border-t border-[#E4E7EC]">
@@ -453,7 +463,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <FinalCtaSection />
+      <FinalCtaSection sectionData={finalCtaSec} />
     </div>
   );
 }

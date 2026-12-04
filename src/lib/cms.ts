@@ -32,6 +32,10 @@ export interface VisualSectionCardItem {
   badge?: string;
   image?: string;
   link?: string;
+  ctaText?: string;
+  price?: string;
+  billing?: string;
+  bullets?: string[];
 }
 
 export interface VisualSectionStatItem {
@@ -41,8 +45,16 @@ export interface VisualSectionStatItem {
   note?: string;
 }
 
+export interface VisualComparisonRow {
+  id: string;
+  criterion: string;
+  traditional: string;
+  birdhills: string;
+}
+
 export interface VisualSectionBlock {
   id: string;
+  sectionKey?: string;
   type: VisualSectionType;
   label: string;
   visible: boolean;
@@ -57,9 +69,15 @@ export interface VisualSectionBlock {
   ctaText?: string;
   ctaLink?: string;
   showWhatsApp?: boolean;
+  bannerEyebrow?: string;
+  bannerTitle?: string;
+  bannerCopy?: string;
+  bannerCtaText?: string;
+  bannerCtaLink?: string;
   cards?: VisualSectionCardItem[];
   stats?: VisualSectionStatItem[];
   images?: ManagedImageBlock[];
+  comparisonRows?: VisualComparisonRow[];
 }
 
 export interface ManagedPageContentData {

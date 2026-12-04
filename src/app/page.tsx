@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getSiteSettings } from "@/lib/settings";
 import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
+import { findManagedSection } from "@/lib/defaultSections";
 import HeroSection from "@/components/home/HeroSection";
 import CmsRichContent from "@/components/common/CmsRichContent";
 import CorePillarsHome from "@/components/home/CorePillarsHome";
@@ -130,20 +131,37 @@ export default async function HomePage() {
         heroImage={cmsData?.heroImage}
       />
 
-      {/* OPTIONAL CLIENT-EDITED RICH VISUAL CONTENT / UPLOADED IMAGES */}
-      <CmsRichContent data={cmsData} theme="light" />
+      {/* OPTIONAL CLIENT-EDITED EXTRA CUSTOM SECTIONS */}
+      <CmsRichContent
+        data={cmsData}
+        theme="light"
+        excludeSectionKeys={[
+          "core_pillars",
+          "campaign_banner",
+          "comparison_matrix",
+          "final_cta",
+        ]}
+      />
 
       {/* SECTION 02 — 3 AGENCY PILLARS + BIRDHOST CHILD COMPANY */}
-      <CorePillarsHome region="ae" />
+      <CorePillarsHome
+        region="ae"
+        sectionData={findManagedSection(cmsData?.sections, "core_pillars")}
+      />
 
       {/* SECTION 03 — LIMITED SOFTWARE & MARKETING CAMPAIGN BANNER */}
-      <CampaignPromoBanner region="ae" />
+      <CampaignPromoBanner
+        region="ae"
+        sectionData={findManagedSection(cmsData?.sections, "campaign_banner")}
+      />
 
       {/* SECTION 04 — SELECTED ENTERPRISE CASE STUDIES */}
       <SelectedWorkSection projects={projects} />
 
       {/* SECTION 05 — COMPARISON MATRIX */}
-      <ComparisonMatrixSection />
+      <ComparisonMatrixSection
+        sectionData={findManagedSection(cmsData?.sections, "comparison_matrix")}
+      />
 
       {/* SECTION 06 — CLIENT TESTIMONIALS */}
       <TestimonialsSection testimonials={testimonials} />
@@ -159,7 +177,7 @@ export default async function HomePage() {
       />
 
       {/* SECTION 08 — EXECUTIVE FINAL CONVERSION CTA */}
-      <FinalCtaSection />
+      <FinalCtaSection sectionData={findManagedSection(cmsData?.sections, "final_cta")} />
     </div>
   );
 }

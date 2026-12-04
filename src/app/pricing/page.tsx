@@ -14,6 +14,7 @@ import FaqAccordion from "@/components/common/FaqAccordion";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 import CmsRichContent from "@/components/common/CmsRichContent";
 import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
+import { findManagedSection } from "@/lib/defaultSections";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildManagedMetadata({
@@ -173,7 +174,7 @@ export default async function PricingPage() {
         </div>
       </section>
 
-      <CmsRichContent data={cmsData} theme="light" />
+      <CmsRichContent data={cmsData} theme="light" excludeSectionKeys={["final_cta"]} />
 
       {/* 2. THREE CORE ENGAGEMENT MODELS */}
       <section className="py-16 bg-[#FAF8F5] border-b border-[#E4E7EC]">
@@ -301,7 +302,7 @@ export default async function PricingPage() {
         includeSchema={true}
       />
 
-      <FinalCtaSection />
+      <FinalCtaSection sectionData={findManagedSection(cmsData?.sections, "final_cta")} />
     </div>
   );
 }

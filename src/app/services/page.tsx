@@ -26,6 +26,7 @@ import FinalCtaSection from "@/components/home/FinalCtaSection";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import CmsRichContent from "@/components/common/CmsRichContent";
 import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
+import { findManagedSection } from "@/lib/defaultSections";
 import { BIRDHOST_URL } from "@/lib/whmcs";
 
 export const revalidate = 60;
@@ -384,7 +385,7 @@ export default async function ServicesHubPage() {
       </section>
 
       {/* 1.5 CLIENT-EDITED RICH VISUAL CONTENT / UPLOADED IMAGES */}
-      <CmsRichContent data={cmsData} theme="light" />
+      <CmsRichContent data={cmsData} theme="light" excludeSectionKeys={["final_cta"]} />
 
       {/* 2. SERVICES CATALOG (ATTRACTIVE CARDS WITH DIRECT WHATSAPP & BOOKING CTAS) */}
       <section className="py-24 bg-[#FAF8F5]" id="all-services">
@@ -678,7 +679,7 @@ export default async function ServicesHubPage() {
       />
 
       {/* 7. FINAL CONVERSION CTA */}
-      <FinalCtaSection />
+      <FinalCtaSection sectionData={findManagedSection(cmsData?.sections, "final_cta")} />
     </div>
   );
 }

@@ -3,46 +3,77 @@
 import React from "react";
 import Link from "next/link";
 import { Check, X, Shield, ArrowRight, Zap, Trophy } from "lucide-react";
+import type { VisualSectionBlock } from "@/lib/cms";
 
-export function ComparisonMatrixSection() {
-  const comparisonItems = [
-    {
-      criterion: "Code & Asset Ownership",
-      traditional: "Proprietary lock-in, withheld code repositories, recurring licensing fees.",
-      birdhills: "Complete ownership transfer. You retain your code, databases, design tokens, and Git repos permanently.",
-      highlight: true,
-    },
-    {
-      criterion: "Speed & User Experience",
-      traditional: "Bloated 3-5s load times on mobile due to 40+ third-party WordPress plugins.",
-      birdhills: "Ultra-fast loading (99+ Lighthouse performance). Built on Next.js with zero runtime bloat.",
-      highlight: true,
-    },
-    {
-      criterion: "Marketing & Growth Attribution",
-      traditional: "Reports vanity impressions, superficial clicks, and unverifiable bounce rates.",
-      birdhills: "Closed-loop revenue tracking. Every dollar tied to verified leads in your CRM.",
-      highlight: true,
-    },
-    {
-      criterion: "Hosting & Server Latency",
-      traditional: "Shared legacy offshore servers with sluggish multi-second latency.",
-      birdhills: "Pure NVMe edge cloud infrastructure with ultra-low global latency.",
-      highlight: false,
-    },
-    {
-      criterion: "Senior Technical Accountability",
-      traditional: "Outsourced offshore teams hiding behind impersonal ticket support queues.",
-      birdhills: "Direct senior engineering advisory and dedicated strategic project directors worldwide.",
-      highlight: false,
-    },
-    {
-      criterion: "AI & Automation Capabilities",
-      traditional: "Generic robotic chatbots that fail to understand domain logic or business context.",
-      birdhills: "Autonomous AI agents & WhatsApp Cloud API workflows trained strictly on your knowledge base.",
-      highlight: false,
-    },
-  ];
+interface ComparisonMatrixSectionProps {
+  sectionData?: VisualSectionBlock;
+}
+
+const DEFAULT_COMPARISON_ITEMS = [
+  {
+    criterion: "Code & Asset Ownership",
+    traditional: "Proprietary lock-in, withheld code repositories, recurring licensing fees.",
+    birdhills:
+      "Complete ownership transfer. You retain your code, databases, design tokens, and Git repos permanently.",
+    highlight: true,
+  },
+  {
+    criterion: "Speed & User Experience",
+    traditional: "Bloated 3-5s load times on mobile due to 40+ third-party WordPress plugins.",
+    birdhills:
+      "Ultra-fast loading (99+ Lighthouse performance). Built on Next.js with zero runtime bloat.",
+    highlight: true,
+  },
+  {
+    criterion: "Marketing & Growth Attribution",
+    traditional: "Reports vanity impressions, superficial clicks, and unverifiable bounce rates.",
+    birdhills: "Closed-loop revenue tracking. Every dollar tied to verified leads in your CRM.",
+    highlight: true,
+  },
+  {
+    criterion: "Hosting & Server Latency",
+    traditional: "Shared legacy offshore servers with sluggish multi-second latency.",
+    birdhills: "Pure NVMe edge cloud infrastructure with ultra-low global latency.",
+    highlight: false,
+  },
+  {
+    criterion: "Senior Technical Accountability",
+    traditional: "Outsourced offshore teams hiding behind impersonal ticket support queues.",
+    birdhills:
+      "Direct senior engineering advisory and dedicated strategic project directors worldwide.",
+    highlight: false,
+  },
+  {
+    criterion: "AI & Automation Capabilities",
+    traditional: "Generic robotic chatbots that fail to understand domain logic or business context.",
+    birdhills:
+      "Autonomous AI agents & WhatsApp Cloud API workflows trained strictly on your knowledge base.",
+    highlight: false,
+  },
+];
+
+export function ComparisonMatrixSection({ sectionData }: ComparisonMatrixSectionProps) {
+  if (sectionData && sectionData.visible === false) {
+    return null;
+  }
+
+  const comparisonItems =
+    sectionData?.comparisonRows && sectionData.comparisonRows.length > 0
+      ? sectionData.comparisonRows.map((row, idx) => ({
+          criterion: row.criterion,
+          traditional: row.traditional,
+          birdhills: row.birdhills,
+          highlight: idx < 3,
+        }))
+      : DEFAULT_COMPARISON_ITEMS;
+
+  const eyebrow = sectionData?.eyebrow || "EXECUTIVE ADVANTAGE & COMPARISON";
+  const headline =
+    sectionData?.headline ||
+    "Why Global Enterprises Choose Bird Hills Tech Over Traditional Agencies";
+  const subcopy =
+    sectionData?.subcopy ||
+    "See the concrete difference between generic outsourced agencies and a dedicated technology, creative, and digital growth partner worldwide.";
 
   return (
     <section className="py-24 md:py-32 bg-white text-[#070B14] relative overflow-hidden border-t border-[#E4E7EC]">
@@ -51,15 +82,12 @@ export function ComparisonMatrixSection() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#C59B27] uppercase bg-[#C59B27]/10 border border-[#C59B27]/25 mb-4">
             <Trophy size={13} className="text-[#C59B27]" />
-            EXECUTIVE ADVANTAGE & COMPARISON
+            <span>{eyebrow}</span>
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#070B14] leading-tight">
-            Why Global Enterprises Choose
-            <span className="block text-[#1D68BD] mt-1">Bird Hills Tech Over Traditional Agencies</span>
+            {headline}
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[#475467] leading-relaxed">
-            See the concrete difference between generic outsourced agencies and a dedicated technology, creative, and digital growth partner worldwide.
-          </p>
+          <p className="mt-4 text-base sm:text-lg text-[#475467] leading-relaxed">{subcopy}</p>
         </div>
 
         {/* Comparison Table / Cards */}
@@ -70,7 +98,7 @@ export function ComparisonMatrixSection() {
               Evaluation Criteria
             </div>
             <div className="md:col-span-4 text-sm font-semibold text-slate-400 mt-2 md:mt-0">
-              Traditional Agencies & Freelancers
+              Traditional Agencies &amp; Freelancers
             </div>
             <div className="md:col-span-4 text-lg font-black text-[#D4AF37] mt-2 md:mt-0 flex items-center gap-2">
               <Zap size={18} className="text-[#D4AF37]" />
@@ -87,13 +115,11 @@ export function ComparisonMatrixSection() {
                   item.highlight ? "bg-amber-50/20" : ""
                 }`}
               >
-                {/* Column 1: Criteria */}
                 <div className="md:col-span-4 font-extrabold text-[#070B14] text-base flex items-center gap-2.5">
                   <span className="w-2 h-2 rounded-full bg-[#C59B27]" />
                   <span>{item.criterion}</span>
                 </div>
 
-                {/* Column 2: Traditional */}
                 <div className="md:col-span-4 text-sm text-slate-500 flex items-start gap-3">
                   <div className="w-5 h-5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
                     <X size={12} strokeWidth={3} />
@@ -101,7 +127,6 @@ export function ComparisonMatrixSection() {
                   <span className="leading-relaxed">{item.traditional}</span>
                 </div>
 
-                {/* Column 3: Bird Hills Tech */}
                 <div className="md:col-span-4 text-sm font-semibold text-[#070B14] flex items-start gap-3 bg-amber-500/5 p-3 rounded-xl border border-amber-500/10">
                   <div className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
                     <Check size={12} strokeWidth={3} />

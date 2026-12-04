@@ -15,17 +15,23 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { BIRDHOST_URL } from "@/lib/whmcs";
+import type { VisualSectionBlock } from "@/lib/cms";
 
 interface CorePillarsProps {
   region?: "global" | "ae";
+  sectionData?: VisualSectionBlock;
 }
 
-export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
+export function CorePillarsHome({ region = "ae", sectionData }: CorePillarsProps) {
+  if (sectionData && sectionData.visible === false) {
+    return null;
+  }
+
   const isAe = region === "ae";
 
-  const PILLARS = [
+  const DEFAULT_PILLARS = [
     {
-      id: "software",
+      id: "pillar-software",
       title: "Custom Software & Web Apps",
       tagline: isAe
         ? "Enterprise Next.js web applications, custom CRMs, and e-commerce with Apple Pay in Dubai."
@@ -47,11 +53,11 @@ export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
       ctaText: "Explore Custom Software",
     },
     {
-      id: "marketing",
-      title: "Growth Marketing & Local SEO",
+      id: "pillar-marketing",
+      title: isAe ? "Growth Marketing & Local SEO" : "Growth Marketing & SEO",
       tagline: isAe
         ? "Google Search Ads, Dubai Maps 3-Pack, and Generative AI Search (AEO/GEO)."
-        : "High-intent Google Search Ads, authority SEO, and Generative AI Search (AEO/GEO).",
+        : "High-intent Google Ads, B2B lead generation, and generative AI search optimization.",
       image: "/images/generated/hero_marketing_telemetry.jpg",
       icon: TrendingUp,
       badge: "High ROAS",
@@ -69,7 +75,7 @@ export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
       ctaText: isAe ? "Explore UAE Marketing Campaigns" : "Explore Marketing Campaigns",
     },
     {
-      id: "ai-automation",
+      id: "pillar-ai",
       title: "AI Agents & CRM Automation",
       tagline: "24/7 autonomous WhatsApp sales bots, CRM pipelines, and automated n8n workflows.",
       image: "/images/generated/hero_ai_automation.jpg",
@@ -90,6 +96,48 @@ export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
     },
   ];
 
+  const PILLARS =
+    sectionData?.cards && sectionData.cards.length > 0
+      ? sectionData.cards.map((card, index) => {
+          const fallback = DEFAULT_PILLARS[index % DEFAULT_PILLARS.length];
+          return {
+            id: card.id || fallback.id,
+            title: card.title || fallback.title,
+            tagline: card.subtitle ?? fallback.tagline,
+            image: card.image || fallback.image,
+            icon: fallback.icon,
+            badge: card.badge || fallback.badge,
+            badgeColor: fallback.badgeColor,
+            price: card.price ?? fallback.price,
+            billing: card.billing ?? fallback.billing,
+            href: card.link || fallback.href,
+            deliverables:
+              card.bullets && card.bullets.length > 0 ? card.bullets : fallback.deliverables,
+            ctaText: card.ctaText || fallback.ctaText,
+          };
+        })
+      : DEFAULT_PILLARS;
+
+  const eyebrow =
+    sectionData?.eyebrow ||
+    (isAe ? "OUR 3 CORE PRACTICE AREAS IN UAE" : "OUR 3 CORE PRACTICE AREAS");
+  const headline = sectionData?.headline || "Built for Sub-Second Speed & Revenue";
+  const subcopy =
+    sectionData?.subcopy ||
+    "We focus exclusively on the disciplines that scale ambitious businesses: bespoke software engineering, high-ROAS commercial marketing, and autonomous AI lead systems.";
+
+  const bannerEyebrow = sectionData?.bannerEyebrow || "BIRDHOST.CLOUD · A BIRD HILLS TECH COMPANY";
+  const bannerTitle =
+    sectionData?.bannerTitle ||
+    "Looking to Buy Domains, Corporate Email, or NVMe Cloud Hosting?";
+  const bannerCopy =
+    sectionData?.bannerCopy ||
+    `Our dedicated cloud infrastructure company BirdHost handles all domain registrations (${
+      isAe ? ".ae, " : ""
+    }.com, .ai), VPS nodes, SSL certificates, and managed hosting plans with instant automated provisioning.`;
+  const bannerCtaText = sectionData?.bannerCtaText || "Buy on BirdHost.cloud";
+  const bannerCtaLink = sectionData?.bannerCtaLink || BIRDHOST_URL;
+
   return (
     <section className="py-24 bg-[#FAF8F5] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -97,14 +145,12 @@ export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-widest text-[#B38728] uppercase bg-[#C59B27]/15 border border-[#C59B27]/30">
             <Zap size={13} className="text-[#C59B27]" />
-            <span>{isAe ? "OUR 3 CORE PRACTICE AREAS IN UAE" : "OUR 3 CORE PRACTICE AREAS"}</span>
+            <span>{eyebrow}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#070B14] tracking-tight">
-            Built for Sub-Second Speed &amp; Revenue
+            {headline}
           </h2>
-          <p className="text-base text-slate-600 max-w-2xl mx-auto">
-            We focus exclusively on the disciplines that scale ambitious businesses: bespoke software engineering, high-ROAS commercial marketing, and autonomous AI lead systems.
-          </p>
+          <p className="text-base text-slate-600 max-w-2xl mx-auto">{subcopy}</p>
         </div>
 
         {/* 3 Pillars Cards */}
@@ -134,9 +180,7 @@ export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
                       <span>{pillar.badge}</span>
                     </span>
                     <div className="absolute bottom-4 left-4 right-4 text-white">
-                      <h3 className="text-xl font-extrabold leading-tight">
-                        {pillar.title}
-                      </h3>
+                      <h3 className="text-xl font-extrabold leading-tight">{pillar.title}</h3>
                     </div>
                   </div>
 
@@ -156,8 +200,8 @@ export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
                     </div>
 
                     <div className="space-y-2">
-                      {pillar.deliverables.map((item) => (
-                        <div key={item} className="flex items-start gap-2 text-xs text-slate-700">
+                      {pillar.deliverables.map((item, idx) => (
+                        <div key={`${pillar.id}-b-${idx}`} className="flex items-start gap-2 text-xs text-slate-700">
                           <CheckCircle2 size={14} className="text-[#C59B27] shrink-0 mt-0.5" />
                           <span className="font-medium leading-tight">{item}</span>
                         </div>
@@ -192,24 +236,20 @@ export function CorePillarsHome({ region = "ae" }: CorePillarsProps) {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-[#D4AF37]">
                 <ShieldCheck size={13} />
-                <span>BIRDHOST.CLOUD · A BIRD HILLS TECH COMPANY</span>
+                <span>{bannerEyebrow}</span>
               </div>
-              <h3 className="text-lg sm:text-xl font-extrabold text-white">
-                Looking to Buy Domains, Corporate Email, or NVMe Cloud Hosting?
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
-                Our dedicated cloud infrastructure company <strong>BirdHost</strong> handles all domain registrations ({isAe ? ".ae, " : ""}.com, .ai), VPS nodes, SSL certificates, and managed hosting plans with instant automated provisioning.
-              </p>
+              <h3 className="text-lg sm:text-xl font-extrabold text-white">{bannerTitle}</h3>
+              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">{bannerCopy}</p>
             </div>
           </div>
 
           <a
-            href={BIRDHOST_URL}
+            href={bannerCtaLink}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full lg:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#F3E7C4] via-[#D4AF37] to-[#C59B27] hover:brightness-105 text-[#070B14] font-extrabold text-xs sm:text-sm shadow-lg shadow-[#C59B27]/25 transition-all"
           >
-            <span>Buy on BirdHost.cloud</span>
+            <span>{bannerCtaText}</span>
             <ArrowUpRight size={16} />
           </a>
         </div>

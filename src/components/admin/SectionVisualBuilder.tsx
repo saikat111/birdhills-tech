@@ -36,6 +36,7 @@ interface SectionVisualBuilderProps {
   onChange: (sections: VisualSectionBlock[]) => void;
   expandedSectionId: string | null;
   onExpandSection: (id: string | null) => void;
+  onPreviewSection?: (id: string) => void;
 }
 
 const SECTION_CATALOG: {
@@ -53,7 +54,7 @@ const SECTION_CATALOG: {
   {
     type: "cards_grid",
     label: "Cards Grid",
-    desc: "2-3 column service, product, or benefit cards with images",
+    desc: "2-3 column cards with uploaded image, price, bullets & CTA",
     icon: LayoutGrid,
   },
   {
@@ -120,7 +121,11 @@ export function createStarterSections(pageTitle: string): VisualSectionBlock[] {
           title: "Custom Web & Software",
           subtitle: "Fast, scalable applications tailored to your operations and brand.",
           image: "/images/generated/service_web_development.jpg",
+          price: "$1,250",
+          billing: "custom scope",
+          ctaText: "Explore Custom Software",
           link: "/services/web-development",
+          bullets: ["Sub-0.8s LCP Speed", "100% Code Ownership"],
         },
         {
           id: uid("card"),
@@ -128,7 +133,11 @@ export function createStarterSections(pageTitle: string): VisualSectionBlock[] {
           title: "Google Ads & Local SEO",
           subtitle: "Capture high-intent search leads and dominate regional maps.",
           image: "/images/generated/service_digital_marketing.jpg",
+          price: "$760",
+          billing: "/ month",
+          ctaText: "Explore Marketing",
           link: "/services/digital-marketing",
+          bullets: ["High-Intent Keywords", "Weekly Revenue Reporting"],
         },
         {
           id: uid("card"),
@@ -136,7 +145,11 @@ export function createStarterSections(pageTitle: string): VisualSectionBlock[] {
           title: "AI WhatsApp Lead Desk",
           subtitle: "Instant automated qualification and CRM routing 24/7.",
           image: "/images/generated/service_ai_automation.jpg",
+          price: "$950",
+          billing: "turnkey setup",
+          ctaText: "Explore AI Automation",
           link: "/services/ai-automation",
+          bullets: ["24/7 WhatsApp Qualification", "CRM Webhook Sync"],
         },
       ],
     },
@@ -193,7 +206,11 @@ function createDefaultSection(type: VisualSectionType): VisualSectionBlock {
             title: "Bespoke Engineering",
             subtitle: "Clean, high-speed web and portal architecture.",
             image: "/images/generated/service_web_development.jpg",
+            price: "$1,250",
+            billing: "custom scope",
+            ctaText: "Explore Engineering",
             link: "/contact",
+            bullets: ["Sub-0.8s Load Times", "Full Source Ownership"],
           },
           {
             id: uid("card"),
@@ -201,7 +218,11 @@ function createDefaultSection(type: VisualSectionType): VisualSectionBlock {
             title: "ROI Marketing",
             subtitle: "Targeted campaigns focused on qualified WhatsApp and form leads.",
             image: "/images/generated/service_digital_marketing.jpg",
+            price: "$760",
+            billing: "/ month",
+            ctaText: "Explore Marketing",
             link: "/campaign",
+            bullets: ["Google Ads + Maps 3-Pack", "Conversion Tracking"],
           },
         ],
       };
@@ -257,7 +278,8 @@ function createDefaultSection(type: VisualSectionType): VisualSectionBlock {
         theme: "light",
         eyebrow: "DETAILED SECTION",
         headline: "Comprehensive Overview",
-        bodyHtml: "<p>Write formatted paragraphs, bullet points, links, or click <strong>Add Media</strong> to insert uploaded images.</p>",
+        bodyHtml:
+          "<p>Write formatted paragraphs, bullet points, links, or click <strong>Add Media</strong> to insert uploaded images.</p>",
       };
   }
 }
@@ -273,6 +295,7 @@ export function SectionVisualBuilder({
   onChange,
   expandedSectionId,
   onExpandSection,
+  onPreviewSection,
 }: SectionVisualBuilderProps) {
   const [mediaTarget, setMediaTarget] = useState<SectionMediaTarget>(null);
 
@@ -300,6 +323,7 @@ export function SectionVisualBuilder({
     const clone: VisualSectionBlock = {
       ...JSON.parse(JSON.stringify(src)),
       id: uid("sec"),
+      sectionKey: undefined,
       label: `${src.label} (Copy)`,
     };
     const copy = [...sections];
@@ -327,7 +351,7 @@ export function SectionVisualBuilder({
               Section-by-Section Visual Page Builder
             </h2>
             <p className="text-[11px] text-slate-500">
-              Add, reorder, show/hide, upload images, and edit modular sections like WordPress Blocks / Elementor.
+              Every live section on this page is loaded below. Click any section to edit text, images, prices &amp; bullets, or switch to Live Visual Preview.
             </p>
           </div>
         </div>
@@ -364,6 +388,8 @@ export function SectionVisualBuilder({
             const isExpanded = expandedSectionId === section.id;
             const meta = SECTION_CATALOG.find((c) => c.type === section.type);
             const IconComp = meta?.icon || LayoutTemplate;
+            const thumbUrl =
+              section.image || section.cards?.find((c) => Boolean(c.image))?.image;
 
             return (
               <div
@@ -381,30 +407,52 @@ export function SectionVisualBuilder({
                     onClick={() => onExpandSection(isExpanded ? null : section.id)}
                     className="flex items-center gap-2.5 text-left flex-1 min-w-[200px] cursor-pointer"
                   >
-                    <span className="px-2 py-0.5 rounded-md bg-[#070B14] text-[#D4AF37] text-[10px] font-black">
+                    <span className="px-2 py-0.5 rounded-md bg-[#070B14] text-[#D4AF37] text-[10px] font-black shrink-0">
                       #{idx + 1}
                     </span>
-                    <IconComp size={15} className="text-[#C59B27] shrink-0" />
+                    {thumbUrl ? (
+                      <img
+                        src={thumbUrl}
+                        alt={section.label}
+                        className="w-9 h-7 rounded object-cover border border-[#E4E7EC] shrink-0"
+                      />
+                    ) : (
+                      <IconComp size={15} className="text-[#C59B27] shrink-0" />
+                    )}
                     <div className="min-w-0">
                       <div className="text-xs font-extrabold text-[#070B14] truncate">
                         {section.label || meta?.label || section.type}
                       </div>
                       <div className="text-[10px] text-slate-500 truncate">
-                        {meta?.label} · Theme: {section.theme || "light"}
+                        {section.headline || meta?.label}
                         {!section.visible ? " · HIDDEN" : ""}
                       </div>
                     </div>
                   </button>
 
-                  {/* Reorder / Visibility / Duplicate / Delete Controls */}
+                  {/* Preview / Visibility / Reorder / Duplicate / Delete Controls */}
                   <div className="flex items-center gap-1">
+                    {onPreviewSection && (
+                      <button
+                        type="button"
+                        onClick={() => onPreviewSection(section.id)}
+                        className="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[10px] font-bold cursor-pointer mr-1"
+                        title="Preview this exact live section"
+                      >
+                        Visual Preview
+                      </button>
+                    )}
                     <button
                       type="button"
                       title={section.visible ? "Hide section" : "Show section"}
                       onClick={() => updateSection(section.id, { visible: !section.visible })}
                       className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 cursor-pointer"
                     >
-                      {section.visible ? <Eye size={14} /> : <EyeOff size={14} className="text-amber-600" />}
+                      {section.visible ? (
+                        <Eye size={14} />
+                      ) : (
+                        <EyeOff size={14} className="text-amber-600" />
+                      )}
                     </button>
                     <button
                       type="button"
@@ -497,7 +545,7 @@ export function SectionVisualBuilder({
                           type="text"
                           value={section.eyebrow || ""}
                           onChange={(e) => updateSection(section.id, { eyebrow: e.target.value })}
-                          placeholder="e.g. WHY BIRD HILLS TECH"
+                          placeholder="e.g. OUR 3 CORE PRACTICE AREAS"
                           className="w-full px-3 py-1.5 rounded-lg border border-[#E4E7EC] text-xs"
                         />
                       </div>
@@ -515,7 +563,7 @@ export function SectionVisualBuilder({
                       </div>
                     </div>
 
-                    {section.type !== "rich_text" && (
+                    {(section.type !== "rich_text" || Boolean(section.comparisonRows)) && (
                       <div>
                         <label className="block text-[11px] font-bold text-slate-700 mb-1">
                           Section Subtitle / Description
@@ -648,9 +696,9 @@ export function SectionVisualBuilder({
                       </div>
                     )}
 
-                    {/* Cards Grid Controls */}
+                    {/* Cards Grid Controls (incl. Core Pillars Pricing, Bullets, CTA) */}
                     {section.type === "cards_grid" && (
-                      <div className="space-y-3 pt-2 border-t border-slate-100">
+                      <div className="space-y-4 pt-2 border-t border-slate-100">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-extrabold text-[#070B14]">
                             Cards ({(section.cards || []).length})
@@ -663,7 +711,11 @@ export function SectionVisualBuilder({
                                 badge: "Feature",
                                 title: "New Card Title",
                                 subtitle: "Short explanation of this offer or capability.",
+                                price: "$950",
+                                billing: "custom scope",
+                                ctaText: "Explore Details",
                                 link: "/contact",
+                                bullets: ["High-speed Next.js delivery", "Direct expert support"],
                               };
                               updateSection(section.id, {
                                 cards: [...(section.cards || []), nextCard],
@@ -719,7 +771,9 @@ export function SectionVisualBuilder({
                                 className="w-full py-1.5 px-2.5 rounded-lg bg-white border border-[#C59B27]/40 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
                               >
                                 <ImageIcon size={12} className="text-[#C59B27]" />
-                                <span>{card.image ? "Change Card Image" : "Upload / Add Card Image"}</span>
+                                <span>
+                                  {card.image ? "Change Card Image" : "Upload / Add Card Image"}
+                                </span>
                               </button>
 
                               <div className="grid grid-cols-2 gap-2">
@@ -773,6 +827,219 @@ export function SectionVisualBuilder({
                                 placeholder="Card description..."
                                 className="w-full px-2.5 py-1.5 rounded border border-[#E4E7EC] bg-white text-[11px]"
                               />
+
+                              <div className="grid grid-cols-2 gap-2">
+                                <input
+                                  type="text"
+                                  value={card.price || ""}
+                                  onChange={(e) => {
+                                    const updated = (section.cards || []).map((c) =>
+                                      c.id === card.id ? { ...c, price: e.target.value } : c
+                                    );
+                                    updateSection(section.id, { cards: updated });
+                                  }}
+                                  placeholder="Price (e.g. $1,250)"
+                                  className="px-2 py-1 rounded border border-[#E4E7EC] bg-white text-[11px] font-bold"
+                                />
+                                <input
+                                  type="text"
+                                  value={card.billing || ""}
+                                  onChange={(e) => {
+                                    const updated = (section.cards || []).map((c) =>
+                                      c.id === card.id ? { ...c, billing: e.target.value } : c
+                                    );
+                                    updateSection(section.id, { cards: updated });
+                                  }}
+                                  placeholder="Billing (/ month)"
+                                  className="px-2 py-1 rounded border border-[#E4E7EC] bg-white text-[11px]"
+                                />
+                              </div>
+
+                              <input
+                                type="text"
+                                value={card.ctaText || ""}
+                                onChange={(e) => {
+                                  const updated = (section.cards || []).map((c) =>
+                                    c.id === card.id ? { ...c, ctaText: e.target.value } : c
+                                  );
+                                  updateSection(section.id, { cards: updated });
+                                }}
+                                placeholder="Button label (e.g. Explore Custom Software)"
+                                className="w-full px-2 py-1 rounded border border-[#E4E7EC] bg-white text-[11px]"
+                              />
+
+                              <div>
+                                <label className="block text-[10px] font-bold text-slate-500 mb-0.5">
+                                  Checklist Bullets (1 item per line)
+                                </label>
+                                <textarea
+                                  rows={3}
+                                  value={(card.bullets || []).join("\n")}
+                                  onChange={(e) => {
+                                    const bullets = e.target.value
+                                      .split("\n")
+                                      .map((line) => line.trim())
+                                      .filter(Boolean);
+                                    const updated = (section.cards || []).map((c) =>
+                                      c.id === card.id ? { ...c, bullets } : c
+                                    );
+                                    updateSection(section.id, { cards: updated });
+                                  }}
+                                  placeholder="Bullet 1&#10;Bullet 2&#10;Bullet 3"
+                                  className="w-full px-2 py-1 rounded border border-[#E4E7EC] bg-white text-[11px]"
+                                />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Child Company / BirdHost Sub-Banner inside Core Pillars */}
+                        {(section.sectionKey === "core_pillars" || Boolean(section.bannerTitle)) && (
+                          <div className="p-3.5 rounded-xl bg-[#070B14] text-white space-y-2.5 border border-[#C59B27]/30">
+                            <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#D4AF37]">
+                              Bottom Child-Company Banner (BirdHost.cloud)
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              <input
+                                type="text"
+                                value={section.bannerEyebrow || ""}
+                                onChange={(e) =>
+                                  updateSection(section.id, { bannerEyebrow: e.target.value })
+                                }
+                                placeholder="Banner Eyebrow"
+                                className="px-2.5 py-1.5 rounded bg-white/10 border border-white/15 text-xs text-white"
+                              />
+                              <input
+                                type="text"
+                                value={section.bannerCtaText || ""}
+                                onChange={(e) =>
+                                  updateSection(section.id, { bannerCtaText: e.target.value })
+                                }
+                                placeholder="Banner Button Text"
+                                className="px-2.5 py-1.5 rounded bg-white/10 border border-white/15 text-xs text-white"
+                              />
+                            </div>
+                            <input
+                              type="text"
+                              value={section.bannerTitle || ""}
+                              onChange={(e) =>
+                                updateSection(section.id, { bannerTitle: e.target.value })
+                              }
+                              placeholder="Banner Heading"
+                              className="w-full px-2.5 py-1.5 rounded bg-white/10 border border-white/15 text-xs font-bold text-white"
+                            />
+                            <textarea
+                              rows={2}
+                              value={section.bannerCopy || ""}
+                              onChange={(e) =>
+                                updateSection(section.id, { bannerCopy: e.target.value })
+                              }
+                              placeholder="Banner description..."
+                              className="w-full px-2.5 py-1.5 rounded bg-white/10 border border-white/15 text-[11px] text-slate-200"
+                            />
+                            <input
+                              type="text"
+                              value={section.bannerCtaLink || ""}
+                              onChange={(e) =>
+                                updateSection(section.id, { bannerCtaLink: e.target.value })
+                              }
+                              placeholder="https://birdhost.cloud/"
+                              className="w-full px-2.5 py-1.5 rounded bg-white/10 border border-white/15 text-xs font-mono text-[#D4AF37]"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Comparison Matrix Rows Editor */}
+                    {Boolean(section.comparisonRows) && (
+                      <div className="space-y-3 pt-2 border-t border-slate-100">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-extrabold text-[#070B14]">
+                            Comparison Matrix Rows ({(section.comparisonRows || []).length})
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateSection(section.id, {
+                                comparisonRows: [
+                                  ...(section.comparisonRows || []),
+                                  {
+                                    id: uid("cmp"),
+                                    criterion: "New Comparison Criterion",
+                                    traditional: "Typical slow agency approach.",
+                                    birdhills: "Bird Hills Tech verified standard.",
+                                  },
+                                ],
+                              })
+                            }
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-[#C59B27]/40 text-[11px] font-bold cursor-pointer"
+                          >
+                            <Plus size={12} className="text-[#C59B27]" />
+                            <span>Add Row</span>
+                          </button>
+                        </div>
+                        <div className="space-y-2">
+                          {(section.comparisonRows || []).map((row) => (
+                            <div
+                              key={row.id}
+                              className="p-3 rounded-xl border border-[#E4E7EC] bg-[#F8FAFC] space-y-2"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <input
+                                  type="text"
+                                  value={row.criterion}
+                                  onChange={(e) =>
+                                    updateSection(section.id, {
+                                      comparisonRows: (section.comparisonRows || []).map((r) =>
+                                        r.id === row.id ? { ...r, criterion: e.target.value } : r
+                                      ),
+                                    })
+                                  }
+                                  className="flex-1 px-2.5 py-1 rounded border border-[#E4E7EC] bg-white text-xs font-bold"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    updateSection(section.id, {
+                                      comparisonRows: (section.comparisonRows || []).filter(
+                                        (r) => r.id !== row.id
+                                      ),
+                                    })
+                                  }
+                                  className="p-1 text-rose-500 cursor-pointer"
+                                >
+                                  <Trash2 size={13} />
+                                </button>
+                              </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <textarea
+                                  rows={2}
+                                  value={row.traditional}
+                                  onChange={(e) =>
+                                    updateSection(section.id, {
+                                      comparisonRows: (section.comparisonRows || []).map((r) =>
+                                        r.id === row.id ? { ...r, traditional: e.target.value } : r
+                                      ),
+                                    })
+                                  }
+                                  placeholder="Traditional Agencies..."
+                                  className="px-2 py-1 rounded border border-rose-200 bg-white text-[11px]"
+                                />
+                                <textarea
+                                  rows={2}
+                                  value={row.birdhills}
+                                  onChange={(e) =>
+                                    updateSection(section.id, {
+                                      comparisonRows: (section.comparisonRows || []).map((r) =>
+                                        r.id === row.id ? { ...r, birdhills: e.target.value } : r
+                                      ),
+                                    })
+                                  }
+                                  placeholder="Bird Hills Standard..."
+                                  className="px-2 py-1 rounded border border-emerald-200 bg-white text-[11px]"
+                                />
+                              </div>
                             </div>
                           ))}
                         </div>
@@ -889,7 +1156,7 @@ export function SectionVisualBuilder({
                           </div>
                           <div>
                             <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                              Button Destination URL
+                              Primary Button URL
                             </label>
                             <input
                               type="text"
@@ -900,7 +1167,41 @@ export function SectionVisualBuilder({
                               className="w-full px-3 py-1.5 rounded-lg border border-[#E4E7EC] text-xs font-mono"
                             />
                           </div>
+                          <div>
+                            <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                              Secondary Button Label (Optional)
+                            </label>
+                            <input
+                              type="text"
+                              value={section.bannerCtaText || ""}
+                              onChange={(e) =>
+                                updateSection(section.id, { bannerCtaText: e.target.value })
+                              }
+                              placeholder="Book a Meeting / BirdHost"
+                              className="w-full px-3 py-1.5 rounded-lg border border-[#E4E7EC] text-xs"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                              Secondary Button URL
+                            </label>
+                            <input
+                              type="text"
+                              value={section.bannerCtaLink || ""}
+                              onChange={(e) =>
+                                updateSection(section.id, { bannerCtaLink: e.target.value })
+                              }
+                              className="w-full px-3 py-1.5 rounded-lg border border-[#E4E7EC] text-xs font-mono"
+                            />
+                          </div>
                         </div>
+                        {section.image && (
+                          <img
+                            src={section.image}
+                            alt={section.headline || "Banner"}
+                            className="w-full max-h-36 object-cover rounded-xl border border-[#E4E7EC]"
+                          />
+                        )}
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <button
                             type="button"
@@ -911,7 +1212,7 @@ export function SectionVisualBuilder({
                           >
                             <ImageIcon size={13} className="text-[#C59B27]" />
                             <span>
-                              {section.image ? "Change Background Image" : "Upload / Pick Background Image"}
+                              {section.image ? "Change Banner Image" : "Upload / Pick Banner Image"}
                             </span>
                           </button>
                           <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
@@ -1003,8 +1304,8 @@ export function SectionVisualBuilder({
                       </div>
                     )}
 
-                    {/* Rich Text Block */}
-                    {section.type === "rich_text" && (
+                    {/* Rich Text Block (when not Comparison Matrix) */}
+                    {section.type === "rich_text" && !section.comparisonRows && (
                       <div className="pt-2 border-t border-slate-100">
                         <WordPressVisualEditor
                           value={section.bodyHtml || ""}

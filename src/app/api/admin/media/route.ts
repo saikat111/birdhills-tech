@@ -9,7 +9,9 @@ export const dynamic = "force-dynamic";
 function scanStudioAssets() {
   const dirsToCheck = [
     { dir: path.join(process.cwd(), "public", "images", "generated"), prefix: "/images/generated/" },
+    { dir: path.join(process.cwd(), ".next", "standalone", "public", "images", "generated"), prefix: "/images/generated/" },
     { dir: path.join(process.cwd(), "public", "images"), prefix: "/images/" },
+    { dir: path.join(process.cwd(), ".next", "standalone", "public", "images"), prefix: "/images/" },
   ];
 
   const assets: { id: string; name: string; url: string; mimeType: string; size: number | null; source: "studio" }[] = [];

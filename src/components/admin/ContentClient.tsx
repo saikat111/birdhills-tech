@@ -35,6 +35,11 @@ import WordPressVisualEditor from "./WordPressVisualEditor";
 import MediaPickerModal from "./MediaPickerModal";
 import SectionVisualBuilder, { createStarterSections } from "./SectionVisualBuilder";
 import { VisualSectionsRenderer } from "@/components/common/CmsRichContent";
+import { getDefaultPageSections } from "@/lib/defaultSections";
+import CorePillarsHome from "@/components/home/CorePillarsHome";
+import CampaignPromoBanner from "@/components/home/CampaignPromoBanner";
+import { ComparisonMatrixSection } from "@/components/home/ComparisonMatrixSection";
+import FinalCtaSection from "@/components/home/FinalCtaSection";
 
 interface DbPageRecord {
   id: string;
@@ -111,7 +116,12 @@ function buildInitialForm(
     bodyHtml: parsed.bodyHtml || "",
     ctaText: parsed.ctaText || "",
     ctaLink: parsed.ctaLink || "",
-    sections: Array.isArray(parsed.sections) ? parsed.sections : [],
+    sections:
+      Array.isArray(parsed.sections) && parsed.sections.length > 0
+        ? parsed.sections
+        : !cleanSlug.startsWith("page:")
+        ? getDefaultPageSections(cleanSlug, siteScope, reg)
+        : [],
     galleryImages: Array.isArray(parsed.galleryImages) ? parsed.galleryImages : [],
     faqs: Array.isArray(parsed.faqs) ? parsed.faqs : [],
     seoTitle: dbMatch?.seoTitle || parsed.seoTitle || reg?.defaultSeoTitle || "",
@@ -666,7 +676,7 @@ export function ContentClient({
                 </div>
               </div>
 
-              {/* Section-by-Section Interactive Preview */}
+              {/* Section-by-Section Interactive Preview (Renders Real Live Components) */}
               <div className="w-full">
                 {form.sections
                   .filter((s) => s.visible !== false)
@@ -679,14 +689,24 @@ export function ContentClient({
                       }}
                       className={`relative cursor-pointer group ${
                         expandedSectionId === sec.id
-                          ? "ring-2 ring-[#C59B27] ring-inset"
-                          : "hover:ring-2 hover:ring-[#C59B27]/50 hover:ring-inset"
+                          ? "ring-4 ring-[#C59B27] ring-inset"
+                          : "hover:ring-2 hover:ring-[#C59B27]/60 hover:ring-inset"
                       }`}
                     >
-                      <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#070B14]/90 text-[#D4AF37] border border-[#C59B27]/40 text-[10px] font-extrabold uppercase tracking-wider shadow-md">
-                        #{idx + 1} · {sec.label || sec.type} (Click to Edit)
+                      <div className="absolute top-3 right-3 z-20 px-3 py-1 rounded-full bg-[#070B14]/95 text-[#D4AF37] border border-[#C59B27]/50 text-[10px] font-extrabold uppercase tracking-wider shadow-lg">
+                        #{idx + 1} · {sec.label || sec.type} — Click to Edit Section
                       </div>
-                      <VisualSectionsRenderer sections={[sec]} />
+                      {sec.sectionKey === "core_pillars" ? (
+                        <CorePillarsHome region={siteScope} sectionData={sec} />
+                      ) : sec.sectionKey === "campaign_banner" ? (
+                        <CampaignPromoBanner region={siteScope} sectionData={sec} />
+                      ) : sec.sectionKey === "comparison_matrix" ? (
+                        <ComparisonMatrixSection sectionData={sec} />
+                      ) : sec.sectionKey === "final_cta" ? (
+                        <FinalCtaSection sectionData={sec} />
+                      ) : (
+                        <VisualSectionsRenderer sections={[sec]} />
+                      )}
                     </div>
                   ))}
               </div>
@@ -787,6 +807,10 @@ export function ContentClient({
             onChange={(sections) => setForm((prev) => ({ ...prev, sections }))}
             expandedSectionId={expandedSectionId}
             onExpandSection={setExpandedSectionId}
+            onPreviewSection={(secId) => {
+              setExpandedSectionId(secId);
+              setWorkspaceMode("preview");
+            }}
           />
 
           {/* All Page Images & Visual Banners Card */}

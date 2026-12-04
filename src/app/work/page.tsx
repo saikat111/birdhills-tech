@@ -8,6 +8,7 @@ import FaqAccordion, { FaqItem } from "@/components/common/FaqAccordion";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 import CmsRichContent from "@/components/common/CmsRichContent";
 import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
+import { findManagedSection } from "@/lib/defaultSections";
 import { Zap, ShieldCheck, TrendingUp, Award, Calendar, MessageCircle, CheckCircle2, Lock, FileCode2 } from "lucide-react";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -69,12 +70,16 @@ export default async function WorkPage() {
     console.error("Error fetching projects:", err);
   }
 
-  const impactStats = [
-    { value: "$25M+", label: "Global Transaction Volume Powered" },
-    { value: "99+", label: "Average Performance & Speed Score" },
-    { value: "4.2x", label: "Average B2B Campaign Return on Ad Spend" },
-    { value: "99.98%", label: "Platform SLA Uptime Across Cloud Deployments" },
-  ];
+  const metricsSection = findManagedSection(cmsData?.sections, "work_metrics");
+  const impactStats =
+    metricsSection?.stats && metricsSection.stats.length > 0
+      ? metricsSection.stats.map((st) => ({ value: st.value, label: st.label }))
+      : [
+          { value: "$25M+", label: "Global Transaction Volume Powered" },
+          { value: "99+", label: "Average Performance & Speed Score" },
+          { value: "4.2x", label: "Average B2B Campaign Return on Ad Spend" },
+          { value: "99.98%", label: "Platform SLA Uptime Across Cloud Deployments" },
+        ];
 
   return (
     <div className="flex flex-col min-h-screen pt-24">
@@ -114,7 +119,11 @@ export default async function WorkPage() {
         </div>
       </section>
 
-      <CmsRichContent data={cmsData} theme="light" />
+      <CmsRichContent
+        data={cmsData}
+        theme="light"
+        excludeSectionKeys={["work_metrics", "final_cta"]}
+      />
 
       {/* 2. QUANTIFIABLE IMPACT METRICS BANNER */}
       <section className="py-12 bg-white border-b border-[#E4E7EC]">
@@ -206,7 +215,7 @@ export default async function WorkPage() {
         includeSchema={true}
       />
 
-      <FinalCtaSection />
+      <FinalCtaSection sectionData={findManagedSection(cmsData?.sections, "final_cta")} />
     </div>
   );
 }
