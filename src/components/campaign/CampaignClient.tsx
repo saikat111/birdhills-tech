@@ -33,12 +33,18 @@ interface CampaignClientProps {
   region?: "global" | "ae";
   currency?: "USD" | "AED";
   currencySymbol?: string;
+  heroEyebrow?: string;
+  heroHeadline?: string;
+  heroSubcopy?: string;
 }
 
 export function CampaignClient({
   region = "ae",
   currency = "AED",
   currencySymbol = "AED ",
+  heroEyebrow,
+  heroHeadline,
+  heroSubcopy,
 }: CampaignClientProps) {
   const isAe = region === "ae";
   const waNumber = "971524405785";
@@ -174,26 +180,34 @@ Please share the proposal and quote.`;
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C59B27]/15 border border-[#C59B27]/30 text-[#D4AF37] text-xs font-extrabold tracking-widest uppercase shadow-inner">
               <Zap size={14} className="text-[#D4AF37]" />
               <span>
-                {isAe
-                  ? "UAE SOFTWARE ENGINEERING × PERFORMANCE MARKETING · 2026 CAMPAIGN"
-                  : "ENTERPRISE SOFTWARE ENGINEERING × GROWTH MARKETING · 2026 CAMPAIGN"}
+                {heroEyebrow ||
+                  (isAe
+                    ? "UAE SOFTWARE ENGINEERING × PERFORMANCE MARKETING · 2026 CAMPAIGN"
+                    : "ENTERPRISE SOFTWARE ENGINEERING × GROWTH MARKETING · 2026 CAMPAIGN")}
               </span>
             </div>
 
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
-              {isAe ? "Scale Your UAE Revenue with " : "Scale Your Global Revenue with "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F3E7C4] via-[#D4AF37] to-[#C59B27]">
-                Custom Software
-              </span>{" "}
-              &amp; High-ROI Marketing
+              {heroHeadline ? (
+                heroHeadline
+              ) : (
+                <>
+                  {isAe ? "Scale Your UAE Revenue with " : "Scale Your Global Revenue with "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F3E7C4] via-[#D4AF37] to-[#C59B27]">
+                    Custom Software
+                  </span>{" "}
+                  &amp; High-ROI Marketing
+                </>
+              )}
             </h1>
 
             {/* Subcopy */}
             <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl mx-auto font-normal">
-              {isAe
-                ? "We engineer bespoke Next.js 16 web applications, custom CRM portals, and run hyper-targeted Google Search & Meta Ads campaigns tailored to capture high-ticket clients across Dubai and the GCC."
-                : "We engineer bespoke Next.js 16 web applications, custom CRM platforms, and execute hyper-targeted Google Search & Meta Ads campaigns tailored to drive verified commercial revenue worldwide."}
+              {heroSubcopy ||
+                (isAe
+                  ? "We engineer bespoke Next.js 16 web applications, custom CRM portals, and run hyper-targeted Google Search & Meta Ads campaigns tailored to capture high-ticket clients across Dubai and the GCC."
+                  : "We engineer bespoke Next.js 16 web applications, custom CRM platforms, and execute hyper-targeted Google Search & Meta Ads campaigns tailored to drive verified commercial revenue worldwide.")}
             </p>
 
             {/* DIRECT WHATSAPP ACTION BUTTONS */}

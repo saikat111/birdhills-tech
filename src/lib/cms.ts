@@ -114,7 +114,9 @@ export interface PageRegistryEntry {
   title: string;
   group: "Core Pages" | "Services" | "Sub-Services";
   defaultHeroImage?: string;
+  defaultEyebrow?: string;
   defaultHeadline?: string;
+  defaultSubcopy?: string;
   defaultSeoTitle?: string;
   defaultSeoDescription?: string;
 }
@@ -139,7 +141,10 @@ export const CORE_MANAGED_PAGES: PageRegistryEntry[] = [
     title: "Homepage",
     group: "Core Pages",
     defaultHeroImage: "/images/generated/hero_web_dev.jpg",
-    defaultHeadline: "Dominate in Dubai with Custom Software & High-ROI Marketing",
+    defaultEyebrow: "TECHNOLOGY × CREATIVE × GROWTH",
+    defaultHeadline: "Your Dubai Digital Growth Partner",
+    defaultSubcopy:
+      "We combine web development, creative design and digital marketing to build powerful digital experiences and measurable business growth.",
     defaultSeoTitle: "Bird Hills Tech Dubai | Custom Software, Performance Marketing & AI Automation",
     defaultSeoDescription:
       "Bespoke Next.js 16 web applications, custom CRM & ERP portals, Google Maps 3-Pack SEO, and 24/7 AI WhatsApp automation in Dubai & UAE.",
@@ -150,7 +155,10 @@ export const CORE_MANAGED_PAGES: PageRegistryEntry[] = [
     title: "About Us",
     group: "Core Pages",
     defaultHeroImage: "/images/generated/page_about_hero.jpg",
-    defaultHeadline: "Engineering Digital Advantage in the UAE & Globally",
+    defaultEyebrow: "ABOUT BIRD HILLS TECH",
+    defaultHeadline: "Built to bridge the divide between technology and growth.",
+    defaultSubcopy:
+      "Bird Hills Tech is a modern technology, creative, and digital growth firm. We engineer digital assets that command commercial authority and generate real business revenue worldwide.",
     defaultSeoTitle: "About Us | Bird Hills Tech Dubai",
     defaultSeoDescription:
       "Learn about Bird Hills Tech, uniting senior software engineers, creative designers, and performance marketing specialists.",
@@ -160,8 +168,11 @@ export const CORE_MANAGED_PAGES: PageRegistryEntry[] = [
     publicPath: "/campaign",
     title: "Ads Campaign Landing Page",
     group: "Core Pages",
-    defaultHeroImage: "/images/generated/hero_web_dev.jpg",
+    defaultHeroImage: "/images/generated/bird_hills_tech_banner_3d.jpg",
+    defaultEyebrow: "ENTERPRISE SOFTWARE ENGINEERING × GROWTH MARKETING · UAE 2026 CAMPAIGN",
     defaultHeadline: "Scale Your Revenue with Custom Software & High-ROI Marketing",
+    defaultSubcopy:
+      "We engineer bespoke Next.js 16 web applications, custom CRM platforms, and execute hyper-targeted Google Search & Meta Ads campaigns tailored to drive verified commercial revenue in Dubai & UAE.",
     defaultSeoTitle: "Custom Software & Performance Marketing Campaign | Bird Hills Tech",
     defaultSeoDescription:
       "Claim 20% off bespoke Next.js 16 software engineering, custom CRM portals, and high-ROI Google Ads with direct WhatsApp consultation.",
@@ -171,8 +182,11 @@ export const CORE_MANAGED_PAGES: PageRegistryEntry[] = [
     publicPath: "/services",
     title: "Services Hub",
     group: "Core Pages",
-    defaultHeroImage: "/images/generated/hero_dubai_tech.jpg",
-    defaultHeadline: "Digital Services & Practice Areas",
+    defaultHeroImage: "/images/generated/hero_web_dev.jpg",
+    defaultEyebrow: "CORE PRACTICE DISCIPLINES · UAE & GCC",
+    defaultHeadline: "Precision technology, bold creative & verified commercial growth.",
+    defaultSubcopy:
+      "From custom software and AI search to automated CRM pipelines and performance marketing—we build market-dominating digital operations for ambitious enterprises.",
     defaultSeoTitle: "Digital Services & Practice Areas | Bird Hills Tech Dubai",
     defaultSeoDescription:
       "Explore custom software development, Google Ads, Local SEO, AI automation, CRM pipelines, branding, and CRO analytics.",
@@ -183,7 +197,10 @@ export const CORE_MANAGED_PAGES: PageRegistryEntry[] = [
     title: "Pricing Packages",
     group: "Core Pages",
     defaultHeroImage: "/images/generated/visual_executive_growth.jpg",
-    defaultHeadline: "Transparent Corporate Pricing Packages",
+    defaultEyebrow: "TRANSPARENT COMMERCIAL PRICING",
+    defaultHeadline: "Predictable investments. Exceptional digital returns.",
+    defaultSubcopy:
+      "No hidden agency fees, bloated markups, or vendor lock-in. Explore our transparent investment tiers designed for ambitious businesses worldwide.",
     defaultSeoTitle: "Transparent Corporate Pricing (AED) | Bird Hills Tech Dubai",
     defaultSeoDescription:
       "Clear investment tiers for enterprise Next.js web development, custom software, and performance growth marketing.",
@@ -194,7 +211,10 @@ export const CORE_MANAGED_PAGES: PageRegistryEntry[] = [
     title: "Case Studies & Work",
     group: "Core Pages",
     defaultHeroImage: "/images/generated/page_work_hero.jpg",
-    defaultHeadline: "Selected Work & Case Studies",
+    defaultEyebrow: "PROVEN RESULTS & CASE STUDIES",
+    defaultHeadline: "Real engineering. Measurable commercial impact.",
+    defaultSubcopy:
+      "Explore selected digital experiences and custom platforms engineered across technology, creative brand architecture, and performance acquisition for ambitious global enterprises.",
     defaultSeoTitle: "Selected Work & Case Studies | Bird Hills Tech Dubai",
     defaultSeoDescription:
       "Explore our portfolio of enterprise web platforms, e-commerce stores, brand identities, and AI automation systems.",
@@ -205,7 +225,10 @@ export const CORE_MANAGED_PAGES: PageRegistryEntry[] = [
     title: "Contact & Inquiry",
     group: "Core Pages",
     defaultHeroImage: "/images/generated/page_contact_hero.jpg",
+    defaultEyebrow: "DIRECT ENGAGEMENT",
     defaultHeadline: "Let's talk about your next digital milestone.",
+    defaultSubcopy:
+      "Whether you are planning an enterprise web application, corporate rebrand, or high-intent customer acquisition campaign, our team is ready to assist.",
     defaultSeoTitle: "Contact Us | Start a Project | Bird Hills Tech Dubai",
     defaultSeoDescription:
       "Get in touch with Bird Hills Tech. Discuss web development, custom software, or high-ROI digital marketing with our senior team.",
@@ -215,8 +238,11 @@ export const CORE_MANAGED_PAGES: PageRegistryEntry[] = [
     publicPath: "/book-a-meeting",
     title: "Book a Strategy Meeting",
     group: "Core Pages",
-    defaultHeroImage: "/images/generated/hero_dubai_tech.jpg",
-    defaultHeadline: "Book a Strategy Consultation",
+    defaultHeroImage: "/images/generated/page_contact_hero.jpg",
+    defaultEyebrow: "EXECUTIVE BRIEFING & STRATEGY",
+    defaultHeadline: "Book a Strategic Consultation.",
+    defaultSubcopy:
+      "Schedule a dedicated 45-minute briefing with our senior technology directors and solution architects at our Dubai offices or via secure video conference.",
     defaultSeoTitle: "Book a Consultation | Bird Hills Tech Dubai",
     defaultSeoDescription:
       "Schedule an executive consultation with our senior software engineering and performance marketing leads.",

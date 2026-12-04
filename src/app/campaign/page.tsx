@@ -24,7 +24,14 @@ export default async function CampaignPage() {
 
   return (
     <main className="pt-20">
-      <CampaignClient region="ae" currency="AED" currencySymbol="AED " />
+      <CampaignClient
+        region="ae"
+        currency="AED"
+        currencySymbol="AED "
+        heroEyebrow={cmsData?.heroEyebrow}
+        heroHeadline={cmsData?.heroHeadline}
+        heroSubcopy={cmsData?.heroSubcopy}
+      />
       <CmsRichContent data={cmsData} theme="dark" />
     </main>
   );

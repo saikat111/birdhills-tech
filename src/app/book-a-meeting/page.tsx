@@ -4,25 +4,34 @@ import Image from "next/image";
 import { Calendar, Clock, Video, MapPin, CheckCircle2, Shield, MessageCircle } from "lucide-react";
 import BookingForm from "@/components/booking/BookingForm";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import CmsRichContent from "@/components/common/CmsRichContent";
+import { buildManagedMetadata, getManagedPageData } from "@/lib/cms";
 
-export const metadata: Metadata = {
-  title: "Book a Strategic Consultation | Bird Hills Tech",
-  description:
-    "Schedule a 45-minute strategic consultation with Bird Hills Tech. In-person at our corporate headquarters or via Google Meet.",
-  alternates: {
-    canonical: "https://birdhillstech.com/book-a-meeting",
-  },
-};
+export const revalidate = 60;
 
-export default function BookMeetingPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildManagedMetadata({
+    slug: "book-a-meeting",
+    fallbackTitle: "Book a Strategic Consultation | Bird Hills Tech",
+    fallbackDescription:
+      "Schedule a 45-minute strategic consultation with Bird Hills Tech. In-person at our corporate headquarters or via Google Meet.",
+    fallbackImage: "/images/generated/page_contact_hero.jpg",
+    canonicalPath: "/book-a-meeting",
+    region: "ae",
+  });
+}
+
+export default async function BookMeetingPage() {
+  const cmsData = await getManagedPageData("book-a-meeting", "ae");
+
   return (
     <div className="flex flex-col min-h-screen pt-24">
       {/* 1. VISUAL HERO WITH EXECUTIVE BACKGROUND */}
       <section className="relative py-24 md:py-32 bg-[#080808] text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/generated/page_contact_hero.jpg"
-            alt="Executive corporate meeting room"
+            src={cmsData?.heroImage || "/images/generated/page_contact_hero.jpg"}
+            alt={cmsData?.heroHeadline || "Executive corporate meeting room"}
             fill
             priority
             sizes="100vw"
@@ -35,17 +44,20 @@ export default function BookMeetingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-6">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#D4AF37] uppercase bg-[#C59B27]/15 border border-[#C59B27]/30 backdrop-blur-md">
-              EXECUTIVE BRIEFING & STRATEGY
+              {cmsData?.heroEyebrow || "EXECUTIVE BRIEFING & STRATEGY"}
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-              Book a Strategic Consultation.
+              {cmsData?.heroHeadline || "Book a Strategic Consultation."}
             </h1>
             <p className="text-lg sm:text-xl text-neutral-300 leading-relaxed font-normal">
-              Schedule a dedicated 45-minute briefing with our senior technology directors and growth consultants. In-person or via secure video conference.
+              {cmsData?.heroSubcopy ||
+                "Schedule a dedicated 45-minute briefing with our senior technology directors and growth consultants. In-person or via secure video conference."}
             </p>
           </div>
         </div>
       </section>
+
+      <CmsRichContent data={cmsData} theme="light" />
 
       {/* 2. MAIN FORM & CONTEXT GRID */}
       <section className="py-20 bg-[#FAF8F5]">

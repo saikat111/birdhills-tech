@@ -18,8 +18,41 @@ export default async function AdminContentPage({
   }
 
   const params = await searchParams;
-  const pages = await prisma.pageContent.findMany({
-    orderBy: { updatedAt: "desc" },
+  const [pages, settings, projects, testimonials, faqs, pricingTiers] = await Promise.all([
+    prisma.pageContent.findMany({ orderBy: { updatedAt: "desc" } }),
+    prisma.siteSetting.findMany().catch(() => []),
+    prisma.project
+      .findMany({
+        where: { status: "published" },
+        orderBy: { featured: "desc" },
+        take: 6,
+      })
+      .catch(() => []),
+    prisma.testimonial
+      .findMany({
+        where: { active: true },
+        orderBy: { sortOrder: "asc" },
+        take: 6,
+      })
+      .catch(() => []),
+    prisma.fAQ
+      .findMany({
+        where: { active: true },
+        orderBy: { sortOrder: "asc" },
+        take: 6,
+      })
+      .catch(() => []),
+    prisma.pricingTier
+      .findMany({
+        where: { active: true },
+        orderBy: { sortOrder: "asc" },
+      })
+      .catch(() => []),
+  ]);
+
+  const settingsMap: Record<string, string> = {};
+  settings.forEach((s) => {
+    settingsMap[s.key] = s.value;
   });
 
   const registryPages = getAllManagedPageRegistry();
@@ -31,6 +64,13 @@ export default async function AdminContentPage({
       registryPages={registryPages}
       defaultRegion={defaultRegion}
       initialEditSlug={params.page || undefined}
+      siteContext={{
+        settings: settingsMap,
+        projects,
+        testimonials,
+        faqs,
+        pricingTiers,
+      }}
     />
   );
 }
