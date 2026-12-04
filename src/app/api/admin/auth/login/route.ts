@@ -22,42 +22,25 @@ export async function POST(req: NextRequest) {
         where: { email: normalizedEmail },
       });
     } catch (dbError: any) {
-      console.error("Database lookup error during admin authentication:", dbError?.message || dbError);
-
-      // Auto-healing: If SQLite tables are missing on live deployment
-      if (dbError?.message?.includes("does not exist") || dbError?.code === "P2021") {
-        try {
-          console.warn("Tables missing, attempting emergency database push...");
-          const { execSync } = require("child_process");
-          execSync("npx prisma db push --skip-generate --accept-data-loss", {
-            cwd: process.cwd(),
-            env: process.env,
-            timeout: 15000,
-          });
-          user = await prisma.adminUser.findUnique({
-            where: { email: normalizedEmail },
-          });
-        } catch (repairErr: any) {
-          console.error("Emergency DB push failed:", repairErr?.message);
-        }
-      }
+      console.error("Supabase Postgres lookup error during admin authentication:", dbError?.message || dbError);
     }
 
-    // Auto-seed: If database is connected but has 0 admin accounts
-    if (!user && normalizedEmail === "admin@birdhillstech.com") {
+    // Auto-seed: If Supabase Postgres is connected but has 0 admin accounts
+    const defaultAdminEmail = (process.env.ADMIN_EMAIL || "admin@birdhillstech.com").toLowerCase().trim();
+    if (!user && normalizedEmail === defaultAdminEmail) {
       try {
         const totalAdmins = await prisma.adminUser.count().catch(() => 0);
         if (totalAdmins === 0) {
           const defaultHash = await bcrypt.hash(process.env.ADMIN_PASSWORD || "GlobalTech2026!", 10);
           user = await prisma.adminUser.create({
             data: {
-              email: "admin@birdhillstech.com",
+              email: defaultAdminEmail,
               name: "Super Administrator",
               passwordHash: defaultHash,
               role: "admin",
             },
           });
-          console.log("Successfully auto-seeded default admin account:", user.email);
+          console.log("Successfully auto-seeded default admin account in Supabase:", user.email);
         }
       } catch (seedErr: any) {
         console.warn("Auto-seed check failed:", seedErr?.message);

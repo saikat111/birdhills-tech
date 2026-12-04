@@ -237,7 +237,7 @@ export function getAllManagedPageRegistry(): PageRegistryEntry[] {
       subPages.push({
         slug: `services/${serviceSlug}/${subSlug}`,
         publicPath: `/services/${serviceSlug}/${subSlug}`,
-        title: `${detail.title} (${detail.parentService})`,
+        title: `${detail.title} (${detail.parentName})`,
         group: "Sub-Services",
         defaultHeroImage: detail.heroImage,
         defaultHeadline: detail.title,

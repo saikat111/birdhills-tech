@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAdminSessionFromRequest } from "@/lib/auth";
+import {
+  isSupabaseStorageConfigured,
+  uploadToSupabaseStorage,
+} from "@/lib/supabase";
 import fs from "fs";
 import path from "path";
 
@@ -45,7 +49,10 @@ const EXT_TO_MIME: Record<string, string> = {
 export async function POST(req: NextRequest) {
   const session = await getAdminSessionFromRequest(req);
   if (!session) {
-    return NextResponse.json({ error: "Unauthorized session. Please log in again." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Unauthorized session. Please log in again." },
+      { status: 401 }
+    );
   }
 
   try {
@@ -58,7 +65,10 @@ export async function POST(req: NextRequest) {
 
     const MAX_SIZE = 20 * 1024 * 1024; // 20MB
     if (file.size > MAX_SIZE) {
-      return NextResponse.json({ error: "File exceeds maximum size limit of 20MB" }, { status: 400 });
+      return NextResponse.json(
+        { error: "File exceeds maximum size limit of 20MB" },
+        { status: 400 }
+      );
     }
 
     const ext = path.extname(file.name || "").toLowerCase();
@@ -67,7 +77,10 @@ export async function POST(req: NextRequest) {
 
     if (!isImageMime && !isAllowedExt) {
       return NextResponse.json(
-        { error: "Unsupported format. Supported image types: JPG, PNG, WebP, GIF, SVG, AVIF, ICO, BMP, TIFF, HEIC." },
+        {
+          error:
+            "Unsupported format. Supported image types: JPG, PNG, WebP, GIF, SVG, AVIF, ICO, BMP, TIFF, HEIC.",
+        },
         { status: 400 }
       );
     }
@@ -78,33 +91,45 @@ export async function POST(req: NextRequest) {
       .replace(/[^a-zA-Z0-9.-]/g, "_")
       .toLowerCase();
     const filename = `media-${timestamp}-${randomSuffix}-${safeOriginalName}`;
+    const resolvedMime =
+      (file.type && file.type.startsWith("image/") ? file.type : EXT_TO_MIME[ext]) ||
+      "image/jpeg";
 
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
-    const targetDirs = [
-      path.join(process.cwd(), "public", "uploads"),
-      path.join(process.cwd(), ".next", "standalone", "public", "uploads"),
-      path.join(process.cwd(), "..", "public", "uploads"),
-      path.join(process.cwd(), "..", ".next", "standalone", "public", "uploads"),
-    ];
+    let publicUrl = "";
+    let storageProvider: "supabase" | "local" = "local";
 
-    for (const dir of targetDirs) {
-      try {
-        const parentDir = path.dirname(/*turbopackIgnore: true*/ dir);
-        if (fs.existsSync(/*turbopackIgnore: true*/ parentDir)) {
-          if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
-            fs.mkdirSync(/*turbopackIgnore: true*/ dir, { recursive: true });
+    if (isSupabaseStorageConfigured()) {
+      const folder = (process.env.NEXT_PUBLIC_REGION || "shared")
+        .toLowerCase()
+        .replace(/[^a-z0-9-_]/g, "");
+      const objectPath = `${folder || "shared"}/${filename}`;
+      const uploaded = await uploadToSupabaseStorage(objectPath, buffer, resolvedMime);
+      publicUrl = uploaded.publicUrl;
+      storageProvider = "supabase";
+    } else {
+      const targetDirs = [
+        path.join(process.cwd(), "public", "uploads"),
+        path.join(process.cwd(), ".next", "standalone", "public", "uploads"),
+      ];
+
+      for (const dir of targetDirs) {
+        try {
+          const parentDir = path.dirname(/*turbopackIgnore: true*/ dir);
+          if (fs.existsSync(/*turbopackIgnore: true*/ parentDir)) {
+            if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
+              fs.mkdirSync(/*turbopackIgnore: true*/ dir, { recursive: true });
+            }
+            fs.writeFileSync(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ dir, filename), buffer);
           }
-          fs.writeFileSync(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ dir, filename), buffer);
+        } catch (writeErr) {
+          console.warn("Notice: could not write to directory:", dir, writeErr);
         }
-      } catch (writeErr) {
-        console.warn("Notice: could not write to directory:", dir, writeErr);
       }
+      publicUrl = `/uploads/${filename}`;
     }
-
-    const publicUrl = `/uploads/${filename}`;
-    const resolvedMime = (file.type && file.type.startsWith("image/") ? file.type : EXT_TO_MIME[ext]) || "image/jpeg";
 
     const media = await prisma.media.create({
       data: {
@@ -118,6 +143,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       url: publicUrl,
+      storage: storageProvider,
       media,
     });
   } catch (error: any) {

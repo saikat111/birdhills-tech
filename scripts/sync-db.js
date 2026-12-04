@@ -1,18 +1,5 @@
-const fs = require('fs');
-const path = require('path');
-
-function copyFileSafe(src, dest) {
-  try {
-    const destDir = path.dirname(dest);
-    if (!fs.existsSync(destDir)) {
-      fs.mkdirSync(destDir, { recursive: true });
-    }
-    fs.copyFileSync(src, dest);
-    console.log(`[sync-db] Copied ${src} -> ${dest}`);
-  } catch (err) {
-    console.warn(`[sync-db] Notice: Could not copy ${src} -> ${dest}:`, err.message);
-  }
-}
+const fs = require("fs");
+const path = require("path");
 
 function copyDirSafe(src, dest) {
   try {
@@ -30,42 +17,20 @@ function copyDirSafe(src, dest) {
         fs.copyFileSync(srcPath, destPath);
       }
     }
-    console.log(`[sync-db] Synced directory ${src} -> ${dest}`);
+    console.log(`[sync-assets] Synced directory ${src} -> ${dest}`);
   } catch (err) {
-    console.warn(`[sync-db] Notice: Could not copy dir ${src} -> ${dest}:`, err.message);
+    console.warn(`[sync-assets] Notice: Could not copy dir ${src} -> ${dest}:`, err.message);
   }
 }
 
 function main() {
-  const rootDir = path.resolve(__dirname, '..');
-  const prismaDb = path.join(rootDir, 'prisma', 'dev.db');
-  const rootDb = path.join(rootDir, 'dev.db');
+  const rootDir = path.resolve(__dirname, "..");
+  const standaloneDir = path.join(rootDir, ".next", "standalone");
 
-  // 1. Ensure root dev.db and prisma/dev.db are in sync
-  if (fs.existsSync(prismaDb) && (!fs.existsSync(rootDb) || fs.statSync(rootDb).size === 0)) {
-    copyFileSafe(prismaDb, rootDb);
-  } else if (fs.existsSync(rootDb) && (!fs.existsSync(prismaDb) || fs.statSync(prismaDb).size === 0)) {
-    copyFileSafe(rootDb, prismaDb);
-  }
-
-  // 2. If .next/standalone exists, sync db and assets
-  const standaloneDir = path.join(rootDir, '.next', 'standalone');
+  // Sync public and .next/static assets into standalone output when present
   if (fs.existsSync(standaloneDir)) {
-    const activeDb = fs.existsSync(prismaDb) ? prismaDb : rootDb;
-    if (fs.existsSync(activeDb)) {
-      copyFileSafe(activeDb, path.join(standaloneDir, 'dev.db'));
-      copyFileSafe(activeDb, path.join(standaloneDir, 'prisma', 'dev.db'));
-    }
-
-    // Sync public folder
-    const publicDir = path.join(rootDir, 'public');
-    const standalonePublic = path.join(standaloneDir, 'public');
-    copyDirSafe(publicDir, standalonePublic);
-
-    // Sync .next/static folder
-    const staticDir = path.join(rootDir, '.next', 'static');
-    const standaloneStatic = path.join(standaloneDir, '.next', 'static');
-    copyDirSafe(staticDir, standaloneStatic);
+    copyDirSafe(path.join(rootDir, "public"), path.join(standaloneDir, "public"));
+    copyDirSafe(path.join(rootDir, ".next", "static"), path.join(standaloneDir, ".next", "static"));
   }
 }
 

@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model AdminUser {
@@ -30,7 +31,7 @@ model PageContent {
   id             String   @id @default(uuid())
   slug           String   @unique
   title          String
-  contentJson    String   @db.LongText
+  contentJson    String   @db.Text
   seoTitle       String?
   seoDescription String?  @db.Text
   updatedAt      DateTime @updatedAt
@@ -63,7 +64,7 @@ model Project {
   industry       String
   category       String
   shortDesc      String         @db.Text
-  description    String         @db.LongText
+  description    String         @db.Text
   challenge      String         @db.Text
   approach       String         @db.Text
   solution       String         @db.Text
@@ -103,7 +104,7 @@ model BlogPost {
   title          String
   slug           String       @unique
   excerpt        String       @db.Text
-  content        String       @db.LongText
+  content        String       @db.Text
   coverImage     String       @db.Text
   categoryId     String
   category       BlogCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)

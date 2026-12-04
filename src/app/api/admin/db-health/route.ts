@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { prisma, resolveDatabaseUrl } from "@/lib/prisma";
-import fs from "fs";
-import path from "path";
+import { checkSupabaseStorageHealth } from "@/lib/supabase";
+import bcrypt from "bcryptjs";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   try {
@@ -9,60 +11,52 @@ export async function GET(request: Request) {
     const doRepair = url.searchParams.get("repair") === "true";
 
     const resolvedUrl = resolveDatabaseUrl();
-    const cleanPath = resolvedUrl.replace(/^file:/, "");
-    const fileExists = fs.existsSync(cleanPath);
-    const fileSize = fileExists ? fs.statSync(cleanPath).size : 0;
+    const maskedDbUrl = resolvedUrl
+      ? resolvedUrl.replace(/:\/\/([^:]+):([^@]+)@/, "://$1:***@")
+      : "NOT_SET";
 
     let tables: string[] = [];
     let adminCount = 0;
-    let dbError = null;
+    let dbError: string | null = null;
 
     try {
       const rawTables = (await prisma.$queryRawUnsafe(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';"
+        "SELECT tablename AS name FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;"
       )) as Array<{ name: string }>;
       tables = rawTables.map((t) => t.name);
 
       if (tables.includes("AdminUser")) {
         adminCount = await prisma.adminUser.count();
       }
+
+      if (doRepair && tables.includes("AdminUser") && adminCount === 0) {
+        const defaultEmail = (process.env.ADMIN_EMAIL || "admin@birdhillstech.com").toLowerCase().trim();
+        const defaultPass = process.env.ADMIN_PASSWORD || "GlobalTech2026!";
+        const passwordHash = await bcrypt.hash(defaultPass, 10);
+        await prisma.adminUser.create({
+          data: {
+            email: defaultEmail,
+            name: "Super Administrator",
+            passwordHash,
+            role: "admin",
+          },
+        });
+        adminCount = await prisma.adminUser.count();
+      }
     } catch (err: any) {
       dbError = err?.message || String(err);
     }
 
-    if (doRepair || (!tables.includes("AdminUser") && fileExists)) {
-      try {
-        const { execSync } = require("child_process");
-        execSync("npx prisma db push --skip-generate --accept-data-loss", {
-          cwd: process.cwd(),
-          env: process.env,
-          timeout: 20000,
-        });
-        execSync("npx prisma db seed", {
-          cwd: process.cwd(),
-          env: process.env,
-          timeout: 20000,
-        });
-        const recheckTables = (await prisma.$queryRawUnsafe(
-          "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';"
-        )) as Array<{ name: string }>;
-        tables = recheckTables.map((t) => t.name);
-        adminCount = await prisma.adminUser.count();
-        dbError = null;
-      } catch (repairErr: any) {
-        dbError = "Repair attempted but failed: " + repairErr.message;
-      }
-    }
+    const storageHealth = await checkSupabaseStorageHealth();
 
     return NextResponse.json({
       status: tables.includes("AdminUser") && adminCount > 0 ? "healthy" : "attention_needed",
-      resolvedDatabaseUrl: resolvedUrl,
-      fileExistsOnDisk: fileExists,
-      fileSizeBytes: fileSize,
-      workingDirectory: process.cwd(),
+      provider: "supabase-postgresql",
+      databaseUrl: maskedDbUrl,
       tablesCount: tables.length,
       tables,
       adminUserCount: adminCount,
+      supabaseStorage: storageHealth,
       dbError,
       timestamp: new Date().toISOString(),
     });
@@ -70,7 +64,7 @@ export async function GET(request: Request) {
     return NextResponse.json(
       {
         status: "error",
-        error: err.message,
+        error: err?.message || String(err),
         timestamp: new Date().toISOString(),
       },
       { status: 500 }
