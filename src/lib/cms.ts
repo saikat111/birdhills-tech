@@ -17,6 +17,51 @@ export interface ManagedImageBlock {
   caption?: string;
 }
 
+export type VisualSectionType =
+  | "split_feature"
+  | "cards_grid"
+  | "stats_bar"
+  | "cta_banner"
+  | "gallery_grid"
+  | "rich_text";
+
+export interface VisualSectionCardItem {
+  id: string;
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  image?: string;
+  link?: string;
+}
+
+export interface VisualSectionStatItem {
+  id: string;
+  value: string;
+  label: string;
+  note?: string;
+}
+
+export interface VisualSectionBlock {
+  id: string;
+  type: VisualSectionType;
+  label: string;
+  visible: boolean;
+  theme?: "light" | "dark" | "cream";
+  eyebrow?: string;
+  headline?: string;
+  subcopy?: string;
+  bodyHtml?: string;
+  image?: string;
+  imageAlt?: string;
+  imagePosition?: "left" | "right";
+  ctaText?: string;
+  ctaLink?: string;
+  showWhatsApp?: boolean;
+  cards?: VisualSectionCardItem[];
+  stats?: VisualSectionStatItem[];
+  images?: ManagedImageBlock[];
+}
+
 export interface ManagedPageContentData {
   slug: string;
   title: string;
@@ -30,6 +75,7 @@ export interface ManagedPageContentData {
   bodyHtml?: string;
   ctaText?: string;
   ctaLink?: string;
+  sections?: VisualSectionBlock[];
   galleryImages?: ManagedImageBlock[];
   faqs?: ManagedFaqItem[];
   seoTitle?: string;
@@ -288,6 +334,7 @@ export function parsePageRecord(record: {
     bodyHtml: parsed.bodyHtml || undefined,
     ctaText: parsed.ctaText || undefined,
     ctaLink: parsed.ctaLink || undefined,
+    sections: Array.isArray(parsed.sections) ? parsed.sections : undefined,
     galleryImages: Array.isArray(parsed.galleryImages) ? parsed.galleryImages : undefined,
     faqs: Array.isArray(parsed.faqs) ? parsed.faqs : undefined,
     seoTitle: record.seoTitle || parsed.seoTitle || undefined,

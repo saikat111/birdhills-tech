@@ -184,7 +184,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-white text-[#101828]">
         <NavigationProgress />
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 min-w-0 w-full">{children}</main>
         <Footer settings={settings} />
         <FloatingChatbot settings={settings} />
         <WhatsAppButton whatsappNumber={settings.whatsapp} />

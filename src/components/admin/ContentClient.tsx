@@ -21,10 +21,20 @@ import {
   X,
   Share2,
   Sliders,
+  Eye,
+  LayoutTemplate,
 } from "lucide-react";
-import type { PageRegistryEntry, ManagedFaqItem, ManagedImageBlock, SiteRegion } from "@/lib/cms";
+import type {
+  PageRegistryEntry,
+  ManagedFaqItem,
+  ManagedImageBlock,
+  VisualSectionBlock,
+  SiteRegion,
+} from "@/lib/cms";
 import WordPressVisualEditor from "./WordPressVisualEditor";
 import MediaPickerModal from "./MediaPickerModal";
+import SectionVisualBuilder, { createStarterSections } from "./SectionVisualBuilder";
+import { VisualSectionsRenderer } from "@/components/common/CmsRichContent";
 
 interface DbPageRecord {
   id: string;
@@ -55,6 +65,7 @@ interface EditorFormState {
   bodyHtml: string;
   ctaText: string;
   ctaLink: string;
+  sections: VisualSectionBlock[];
   galleryImages: ManagedImageBlock[];
   faqs: ManagedFaqItem[];
   seoTitle: string;
@@ -100,6 +111,7 @@ function buildInitialForm(
     bodyHtml: parsed.bodyHtml || "",
     ctaText: parsed.ctaText || "",
     ctaLink: parsed.ctaLink || "",
+    sections: Array.isArray(parsed.sections) ? parsed.sections : [],
     galleryImages: Array.isArray(parsed.galleryImages) ? parsed.galleryImages : [],
     faqs: Array.isArray(parsed.faqs) ? parsed.faqs : [],
     seoTitle: dbMatch?.seoTitle || parsed.seoTitle || reg?.defaultSeoTitle || "",
@@ -141,6 +153,9 @@ export function ContentClient({
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [serpMode, setSerpMode] = useState<"desktop" | "mobile">("desktop");
+  const [workspaceMode, setWorkspaceMode] = useState<"builder" | "preview">("builder");
+  const [previewViewport, setPreviewViewport] = useState<"desktop" | "mobile">("desktop");
+  const [expandedSectionId, setExpandedSectionId] = useState<string | null>(null);
 
   // New Custom Page Modal
   const [isNewPageOpen, setIsNewPageOpen] = useState(false);
@@ -218,15 +233,18 @@ export function ContentClient({
     if (!newPageTitle.trim() || !clean) return;
 
     const fullSlug = `page:${clean}`;
+    const starterSections = createStarterSections(newPageTitle.trim());
     setIsNewPageOpen(false);
     setActiveSlug(fullSlug);
+    setExpandedSectionId(starterSections[0]?.id || null);
     setForm({
       ...buildInitialForm(fullSlug, siteScope, dbRecords, allPages),
       title: newPageTitle.trim(),
       isCustomPage: true,
       heroHeadline: newPageTitle.trim(),
       seoTitle: `${newPageTitle.trim()} | Bird Hills Tech`,
-      bodyHtml: `<h2>${newPageTitle.trim()}</h2><p>Write your custom page content here, or click <strong>Add Media</strong> above to upload images.</p>`,
+      sections: starterSections,
+      bodyHtml: "",
     });
     setNewPageTitle("");
     setNewPageSlug("");
@@ -249,6 +267,7 @@ export function ContentClient({
       bodyHtml: form.bodyHtml,
       ctaText: form.ctaText,
       ctaLink: form.ctaLink,
+      sections: form.sections,
       galleryImages: form.galleryImages,
       faqs: form.faqs,
       seoTitle: form.seoTitle,
@@ -384,8 +403,8 @@ export function ContentClient({
       ),
     },
     {
-      label: "Custom Visual Content or Copy edited",
-      ok: bodyPlain.length > 40 || form.heroHeadline.length > 10,
+      label: "Custom Visual Sections or Copy edited",
+      ok: bodyPlain.length > 40 || form.sections.length > 0 || form.heroHeadline.length > 10,
     },
   ];
   const passedCount = seoChecks.filter((c) => c.ok).length;
@@ -401,7 +420,7 @@ export function ContentClient({
   const liveFullUrl = `${liveDomain}${publicPath === "/" ? "" : publicPath}`;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w-full min-w-0 overflow-x-clip">
       {/* Top Executive WordPress Studio Header */}
       <div className="bg-[#070B14] text-white rounded-3xl p-5 sm:p-6 border border-[#C59B27]/40 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
@@ -418,8 +437,35 @@ export function ContentClient({
           </h1>
         </div>
 
-        {/* Site Switcher + Add New Page */}
+        {/* Site Switcher + Workspace Mode + Add New Page */}
         <div className="flex flex-wrap items-center gap-2.5">
+          <div className="inline-flex rounded-xl bg-white/10 p-1 border border-white/15">
+            <button
+              type="button"
+              onClick={() => setWorkspaceMode("builder")}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                workspaceMode === "builder"
+                  ? "bg-white text-[#070B14]"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              <LayoutTemplate size={13} />
+              <span>Section Builder</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setWorkspaceMode("preview")}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                workspaceMode === "preview"
+                  ? "bg-emerald-500 text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              <Eye size={13} />
+              <span>Live Visual Preview ({form.sections.filter((s) => s.visible !== false).length})</span>
+            </button>
+          </div>
+
           <div className="inline-flex rounded-xl bg-white/10 p-1 border border-white/15">
             <button
               type="button"
@@ -473,7 +519,7 @@ export function ContentClient({
       {/* Main Layout: Page Selector + WordPress Editor Canvas + Yoast Sidebar */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN (3 cols): Page Directory */}
-        <div className="xl:col-span-3 bg-white rounded-2xl border border-[#E4E7EC] p-4 shadow-2xs space-y-3 xl:sticky xl:top-6">
+        <div className="xl:col-span-3 min-w-0 bg-white rounded-2xl border border-[#E4E7EC] p-4 shadow-2xs space-y-3 xl:sticky xl:top-6">
           <div className="relative">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
@@ -545,8 +591,113 @@ export function ContentClient({
           </div>
         </div>
 
-        {/* CENTER COLUMN (6 cols): WordPress Visual Page & Images Editor */}
-        <form onSubmit={handleSave} className="xl:col-span-6 space-y-5">
+        {/* CENTER COLUMN (6 cols): WordPress Section-by-Section Builder OR Live Visual Preview */}
+        {workspaceMode === "preview" ? (
+          <div className="xl:col-span-6 min-w-0 space-y-4">
+            <div className="bg-white rounded-2xl border border-[#E4E7EC] p-4 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+              <div>
+                <div className="text-xs font-extrabold text-[#070B14]">
+                  Live Visual Page Preview (Click any section to edit it)
+                </div>
+                <div className="text-[11px] text-slate-500">{liveFullUrl}</div>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="inline-flex rounded-lg bg-slate-100 p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewViewport("desktop")}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${
+                      previewViewport === "desktop" ? "bg-white shadow-2xs text-[#070B14]" : "text-slate-500"
+                    }`}
+                  >
+                    <Monitor size={12} />
+                    <span>Desktop</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewViewport("mobile")}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${
+                      previewViewport === "mobile" ? "bg-white shadow-2xs text-[#070B14]" : "text-slate-500"
+                    }`}
+                  >
+                    <Smartphone size={12} />
+                    <span>Mobile</span>
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setWorkspaceMode("builder")}
+                  className="px-3 py-1.5 rounded-lg bg-[#070B14] text-[#D4AF37] text-[11px] font-bold cursor-pointer"
+                >
+                  Back to Editor
+                </button>
+              </div>
+            </div>
+
+            <div
+              className={`mx-auto rounded-3xl overflow-hidden border border-[#E4E7EC] shadow-xl bg-white transition-all ${
+                previewViewport === "mobile" ? "max-w-[390px]" : "w-full"
+              }`}
+            >
+              {/* Hero Live Preview */}
+              <div
+                onClick={() => setWorkspaceMode("builder")}
+                className="relative py-16 px-6 bg-[#070B14] text-white text-center overflow-hidden cursor-pointer group"
+              >
+                {form.heroImage && (
+                  <img
+                    src={form.heroImage}
+                    alt={form.heroHeadline || form.title}
+                    className="absolute inset-0 w-full h-full object-cover opacity-30"
+                  />
+                )}
+                <div className="relative z-10 max-w-2xl mx-auto space-y-4">
+                  {form.heroEyebrow && (
+                    <span className="inline-block px-3 py-1 rounded-full bg-[#C59B27]/20 border border-[#C59B27]/40 text-[#D4AF37] text-[10px] font-extrabold uppercase tracking-widest">
+                      {form.heroEyebrow}
+                    </span>
+                  )}
+                  <h2 className="text-2xl sm:text-4xl font-extrabold">
+                    {form.heroHeadline || form.title}
+                  </h2>
+                  {form.heroSubcopy && (
+                    <p className="text-sm text-slate-300">{form.heroSubcopy}</p>
+                  )}
+                </div>
+              </div>
+
+              {/* Section-by-Section Interactive Preview */}
+              <div className="w-full">
+                {form.sections
+                  .filter((s) => s.visible !== false)
+                  .map((sec, idx) => (
+                    <div
+                      key={sec.id}
+                      onClick={() => {
+                        setExpandedSectionId(sec.id);
+                        setWorkspaceMode("builder");
+                      }}
+                      className={`relative cursor-pointer group ${
+                        expandedSectionId === sec.id
+                          ? "ring-2 ring-[#C59B27] ring-inset"
+                          : "hover:ring-2 hover:ring-[#C59B27]/50 hover:ring-inset"
+                      }`}
+                    >
+                      <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#070B14]/90 text-[#D4AF37] border border-[#C59B27]/40 text-[10px] font-extrabold uppercase tracking-wider shadow-md">
+                        #{idx + 1} · {sec.label || sec.type} (Click to Edit)
+                      </div>
+                      <VisualSectionsRenderer sections={[sec]} />
+                    </div>
+                  ))}
+              </div>
+
+              {form.bodyHtml && form.bodyHtml.replace(/<[^>]+>/g, "").trim().length > 0 && (
+                <div className="p-8 prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: form.bodyHtml }} />
+              )}
+            </div>
+          </div>
+        ) : (
+        <form onSubmit={handleSave} className="xl:col-span-6 min-w-0 space-y-5">
           {/* Page Header & Hero Text Card */}
           <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 sm:p-6 shadow-2xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E4E7EC]">
@@ -629,6 +780,14 @@ export function ContentClient({
               />
             </div>
           </div>
+
+          {/* Section-by-Section WordPress Visual Builder */}
+          <SectionVisualBuilder
+            sections={form.sections}
+            onChange={(sections) => setForm((prev) => ({ ...prev, sections }))}
+            expandedSectionId={expandedSectionId}
+            onExpandSection={setExpandedSectionId}
+          />
 
           {/* All Page Images & Visual Banners Card */}
           <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 sm:p-6 shadow-2xs space-y-4">
@@ -886,9 +1045,10 @@ export function ContentClient({
             )}
           </div>
         </form>
+        )}
 
         {/* RIGHT COLUMN (3 cols): WordPress Publish + Yoast/RankMath SEO Sidebar */}
-        <div className="xl:col-span-3 space-y-5 xl:sticky xl:top-6">
+        <div className="xl:col-span-3 min-w-0 space-y-5 xl:sticky xl:top-6">
           {/* 1. WordPress Publish Box */}
           <div className="bg-white rounded-2xl border border-[#E4E7EC] p-5 shadow-2xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">

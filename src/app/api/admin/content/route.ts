@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
           : `/${cleanSlug}`;
 
       revalidatePath(publicPath);
-      revalidatePath("/");
+      revalidatePath("/", "layout");
       revalidatePath("/sitemap.xml");
     } catch {}
 
